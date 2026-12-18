@@ -1,4 +1,4 @@
-# 4.1 A Migration Guide for Windows Users
+# 4.1 Migration Guide for Windows Users
 
 Migrating between operating systems involves multidimensional differences in concepts such as file systems, character encoding, line-ending conventions, and time-zone handling. Users migrating from Windows to FreeBSD first need to understand these differences in order to transition smoothly.
 

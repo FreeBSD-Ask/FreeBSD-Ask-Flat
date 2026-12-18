@@ -1,4 +1,4 @@
-# 4.3 A Migration Guide for macOS Users
+# 4.3 Migration Guide for macOS Users
 
 macOS shares a great deal of BSD infrastructure with FreeBSD, so moving from macOS to FreeBSD makes getting started with the command line easier than moving from Windows.
 

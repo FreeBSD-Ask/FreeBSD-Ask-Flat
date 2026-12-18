@@ -1,4 +1,4 @@
-# 4.2 A Migration Guide for Linux Users
+# 4.2 Migration Guide for Linux Users
 
 Linux is a UNIX-like operating system that incorporates a great deal of System V thinking, while BSD is a derivative system that grew out of research into UNIX v7. The two therefore differ fundamentally in kernel architecture, package-management philosophy, and system-design philosophy. It is not easy to deeply understand how BSD is built and why, and the resulting disappointment is inevitable.
 
