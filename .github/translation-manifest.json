@@ -106,6 +106,21 @@
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.5-jie-dragonfly-bsd-gai-lun.md",
       "sha256": "0a34e1bdce18f78f401246555af6dac87dc75dea91eaf9635559e1695e1baad7"
     },
+    "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
+      "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
+      "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
+      "sha256": "14a898f9dd16ce1463cff42843e57e6af2920d077421e3f9c22c560872fcd34a"
+    },
+    "di-4-zhang-qian-yi-zhi-nan/di-4.2-jie-linux-yong-hu-qian-yi-zhi-nan.md": {
+      "source": "di-4-zhang-qian-yi-zhi-nan/di-4.2-jie-linux-yong-hu-qian-yi-zhi-nan.md",
+      "target": "di-4-zhang-qian-yi-zhi-nan/di-4.2-jie-linux-yong-hu-qian-yi-zhi-nan.md",
+      "sha256": "98725333db0b7a176379daea2fd47bc17afd2f0751646e970f1109864d6ce972"
+    },
+    "di-4-zhang-qian-yi-zhi-nan/di-4.3-jie-macos-yong-hu-qian-yi-zhi-nan.md": {
+      "source": "di-4-zhang-qian-yi-zhi-nan/di-4.3-jie-macos-yong-hu-qian-yi-zhi-nan.md",
+      "target": "di-4-zhang-qian-yi-zhi-nan/di-4.3-jie-macos-yong-hu-qian-yi-zhi-nan.md",
+      "sha256": "2635f5ba0241084459904f11e28d9ffec9905cd5edaffc94e432fb1da0d38eb1"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
