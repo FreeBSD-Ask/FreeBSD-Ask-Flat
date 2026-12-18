@@ -121,6 +121,26 @@
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.3-jie-macos-yong-hu-qian-yi-zhi-nan.md",
       "sha256": "2635f5ba0241084459904f11e28d9ffec9905cd5edaffc94e432fb1da0d38eb1"
     },
+    "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md": {
+      "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
+      "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
+      "sha256": "0b114491250a89eabf87f117fbb06c12a2cc7e4fe2f9fda4cce3692797e46419"
+    },
+    "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.2-jie-freebsd-15-an-zhuang-zhi-nan-amd64.md": {
+      "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.2-jie-freebsd-15-an-zhuang-zhi-nan-amd64.md",
+      "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.2-jie-freebsd-15-an-zhuang-zhi-nan-amd64.md",
+      "sha256": "c9d87c54989a9bb8783fcc2d806d3c21e457692cc0d63b9987b0396503de7b4b"
+    },
+    "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.3-jie-an-zhuang-gu-zhang-pai-chu.md": {
+      "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.3-jie-an-zhuang-gu-zhang-pai-chu.md",
+      "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.3-jie-an-zhuang-gu-zhang-pai-chu.md",
+      "sha256": "74e0666f54c4d34f2eec68d05baaa9e2c822d76564d2960fa18694e9e652ea80"
+    },
+    "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.4-jie-zai-windows-zhong-jiang-usb-qi-dong-pan-hui-fu-wei-pu-tong-cun-chu-she-bei.md": {
+      "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.4-jie-zai-windows-zhong-jiang-usb-qi-dong-pan-hui-fu-wei-pu-tong-cun-chu-she-bei.md",
+      "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.4-jie-zai-windows-zhong-jiang-usb-qi-dong-pan-hui-fu-wei-pu-tong-cun-chu-she-bei.md",
+      "sha256": "2587bd67e83c3e74910c6c6f1dc670bbf1a9e4a533fff37505908b1d0b0f421a"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
