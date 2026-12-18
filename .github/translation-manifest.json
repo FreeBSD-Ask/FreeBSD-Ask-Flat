@@ -81,6 +81,31 @@
       "target": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
       "sha256": "0d3178909c5591f5176d4c1b09dbef682b2dd6a393dc0d7b8e5d3075f446bf4e"
     },
+    "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
+      "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
+      "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
+      "sha256": "4fd0889d694329def938fe8bfb8620d37c46592bcee4b756e8af2029c87b83c7"
+    },
+    "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.2-jie-bsd-xu-ke-zheng-gai-lan.md": {
+      "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.2-jie-bsd-xu-ke-zheng-gai-lan.md",
+      "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.2-jie-bsd-xu-ke-zheng-gai-lan.md",
+      "sha256": "a7bbbbda86621bc2627abcc7e46c8b252e661302bb32f6a4a8986ba985a3dda7"
+    },
+    "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.3-jie-netbsd-gai-lun.md": {
+      "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.3-jie-netbsd-gai-lun.md",
+      "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.3-jie-netbsd-gai-lun.md",
+      "sha256": "c90c43b3745d916c594e4448eaa5f6a488e41aa94743b0621a6e5d924e825925"
+    },
+    "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.4-jie-openbsd-gai-lun.md": {
+      "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.4-jie-openbsd-gai-lun.md",
+      "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.4-jie-openbsd-gai-lun.md",
+      "sha256": "1f1ddaddd431932e0a104810e8533cf4fa218f625230f6a755555f3609c5dc52"
+    },
+    "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.5-jie-dragonfly-bsd-gai-lun.md": {
+      "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.5-jie-dragonfly-bsd-gai-lun.md",
+      "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.5-jie-dragonfly-bsd-gai-lun.md",
+      "sha256": "0a34e1bdce18f78f401246555af6dac87dc75dea91eaf9635559e1695e1baad7"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
