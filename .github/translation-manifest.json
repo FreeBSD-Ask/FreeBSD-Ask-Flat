@@ -6,6 +6,41 @@
     "synced_at": "2026-12-18"
   },
   "files": {
+    "AGENTS.md": {
+      "source": "AGENTS.md",
+      "target": "AGENTS.md",
+      "sha256": "f275cc33cdfc6b31f46202d8013da744c3e2fb0e501dd6eec55f8f8797aa9605"
+    },
+    "CHANGELOG.md": {
+      "source": "CHANGELOG.md",
+      "target": "CHANGELOG.md",
+      "sha256": "f189bae7d6372225ef867f18e5ca66e1d81659669adabe953ce3778d25b397b0"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "source": "CODE_OF_CONDUCT.md",
+      "target": "CODE_OF_CONDUCT.md",
+      "sha256": "f1cdb0018a9f2edcb2d37ac6103b5335dea19eca924636a8484f90c33f038a95"
+    },
+    "CONTRIBUTING.md": {
+      "source": "CONTRIBUTING.md",
+      "target": "CONTRIBUTING.md",
+      "sha256": "19f31d59a129bd35920692a6ee954a858be33f2f55c8c69b4e4049944ace5281"
+    },
+    "README.md": {
+      "source": "README.md",
+      "target": "README.md",
+      "sha256": "617aed1ecb43e0a6c3230fa1e6c992c18e966ebc68ae9982c8ccce7a6dffcd48"
+    },
+    "SECURITY.md": {
+      "source": "SECURITY.md",
+      "target": "SECURITY.md",
+      "sha256": "ed2e716dee720e638ff6ccfd371e6222fefa775bbf301286a1662cd961af7371"
+    },
+    "SUMMARY.md": {
+      "source": "SUMMARY.md",
+      "target": "SUMMARY.md",
+      "sha256": "9f6093e5c5a02efecced3bc352133a077b8ffe2fc95998e55b638fb364bb2124"
+    },
     "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md": {
       "source": "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md",
       "target": "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md",
@@ -45,6 +80,46 @@
       "source": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
       "sha256": "0d3178909c5591f5176d4c1b09dbef682b2dd6a393dc0d7b8e5d3075f446bf4e"
+    },
+    "mu-lu.md": {
+      "source": "mu-lu.md",
+      "target": "mu-lu.md",
+      "sha256": "73b459298df4af09191369de4773a37b5ac1cda985d2616cab332af1b1108a99"
+    },
+    "qian-yan/qian-yan1.md": {
+      "source": "qian-yan/qian-yan1.md",
+      "target": "qian-yan/qian-yan1.md",
+      "sha256": "78c1a618d6f4fae6e3a1d4c5b858ebf6af5aa484c788a77ba00b5073ab5a8c19"
+    },
+    "qian-yan/qian-yan2.md": {
+      "source": "qian-yan/qian-yan2.md",
+      "target": "qian-yan/qian-yan2.md",
+      "sha256": "40fcad16092651f1c9128ce993e3ca258fdddbdc6ad54a1df153ac51c9c80b1b"
+    },
+    "qian-yan/qian-yan3.md": {
+      "source": "qian-yan/qian-yan3.md",
+      "target": "qian-yan/qian-yan3.md",
+      "sha256": "48fd0f046bbd1a52786b7bfce09aa797dcc2f9cb23f50df3d72fd348fb268964"
+    },
+    "qian-yan/qian-yan4.md": {
+      "source": "qian-yan/qian-yan4.md",
+      "target": "qian-yan/qian-yan4.md",
+      "sha256": "71de8a19fb3edb4d25e87699952416a6c5890f41f0dbb48df3280d5d4cc37a87"
+    },
+    "qian-yan/xu-lun.md": {
+      "source": "qian-yan/xu-lun.md",
+      "target": "qian-yan/xu-lun.md",
+      "sha256": "7b3b0fd7170cec7d4c75fab9bba85897267006fbff51797ab6a54840e0efe42d"
+    },
+    "qian-yan/zhi-du-zhe-jie-fang-si-xiang-hui-gui-ben-zhen-gao-yang-ren-dao-zhu-yi-bu-zou-ku-nan-zhe-xue-de-xie-lu.md": {
+      "source": "qian-yan/zhi-du-zhe-jie-fang-si-xiang-hui-gui-ben-zhen-gao-yang-ren-dao-zhu-yi-bu-zou-ku-nan-zhe-xue-de-xie-lu.md",
+      "target": "qian-yan/zhi-du-zhe-jie-fang-si-xiang-hui-gui-ben-zhen-gao-yang-ren-dao-zhu-yi-bu-zou-ku-nan-zhe-xue-de-xie-lu.md",
+      "sha256": "fc5fe324bb58a8974f9a42349283c90ec50826e8a2af770c2b8fb4bb9436526e"
+    },
+    "qian-yan/zhi-xie.md": {
+      "source": "qian-yan/zhi-xie.md",
+      "target": "qian-yan/zhi-xie.md",
+      "sha256": "7a967883a833b0dc04c88ae272090fac900eed06817d36f7272fe1f7e420e0d4"
     }
   }
 }
