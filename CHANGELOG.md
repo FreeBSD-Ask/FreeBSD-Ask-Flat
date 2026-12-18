@@ -1,11 +1,53 @@
 # Changelog
 
+## Q4 2026
+
+- 2026.11.28
+  - Fixed the dead links in the November 2026 link-check report (see [#2384](https://github.com/FreeBSD-Ask/FreeBSD-Ask/issues/2384)): updated the MANIFEST example in the Tencent Cloud chapter and the virtual-machine image and RISC-V image examples in the QEMU installation chapter to the current release; pointed the mfsBSD checksums and links at the image directory; switched the HMCL platform-support documentation to the upstream's current filename; replaced the iTWire citation with an Internet Archive snapshot
+  - Section 43.3 now cites the RADclock project home page via the `ffclock(4)` manual page, and the OpenWrt discussion note states that the original site is gone; removed the inaccessible GitLab reference from Section 36.9; removed the delisted Prism Launcher offline-login-bypass link from Section 38.3; updated the kernel-source-acquisition example in Section 43.6; corrected the port-specification example in Section 18.3. Reason: the references were all dead, the official mirror site no longer archives source tarballs of development branches, and the original examples did not match the client's actual behavior
+  - Corrected the erroneous statement in Section 3.4 about OpenBSD supporting the `nouveau` driver, and removed the corresponding entry from the references. Reason: `nouveau` was never ported to OpenBSD, and the original text contradicted the facts
+  - Changed the link for VZstless in the contributor list to their current account; the Sayunosyjou account has been closed, so their name is kept and the link removed
+  - Changed the README contributor image from contrib.nn.ci to contrib.rocks. Reason: the original service was returning 500 frequently
+  - Removed the reference to the nonexistent Projects page from CONTRIBUTING. Reason: GitHub has removed repository-level Projects pages
+  - Adjusted the exclusion scope of the lychee link check so that anti-hotlinking, anti-scraping, response timeouts, and example placeholders inside code blocks are not reported as dead links. Reason: these items are not actually dead links, and they were producing false positives continuously
+- 2026.11.19
+  - Renamed "13.1 KDE 6 Desktop Environment (X11 Session)" to "13.1 KDE 6 Desktop Environment", removed "13.2 KDE 6 Desktop Environment (Wayland Session)", and shifted the former 13.3 through 13.9 up to 13.2 through 13.8. Reason: the KDE 6 desktop environment is no longer listed separately by X11 and Wayland sessions; session differences are now covered within a single section
+  - Removed the "Desktop Theming (WhiteSur)" section from 13.1. Reason: the original steps were written for the X11 session and have not been verified under the Wayland session; they will be added once re-tested
+  - Unified the pinyin slugs of the chapter file names so they correspond verbatim to the titles: removed george-berkeley, which does not exist in the title, from 3.1; added ji-chu to 7.2; added pkg to 8.8; added x11 to 10.4; removed x11-hui-hua from 13.1, which was dropped from the title; changed the capital R in 38.5 to lowercase r. Reason: AGENTS.md requires file names to use lowercase pinyin and hyphens only and to match the title. The old paths are dead, and the old GitBook and PDF links need to be updated accordingly
+  - AGENTS.md added two sections, "Pinyin Transliteration Rules" and "Renaming and Reordering", codifying the above conventions into executable rules
+- 2026.10.27
+  - Removed "13.9 CDE (to be removed)". Reason: after the CDE maintainer accepted the Chinese patch, no new version was released, see [#2157](https://github.com/FreeBSD-Ask/FreeBSD-Ask/pull/2157)
+  - Restored "13.9 Budgie" (formerly "6.10 Budgie"), because [Bug 289898 x11/budgie: After logging in with LightDM, it crashes and then shows a black screen](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289898) was fixed on 2026-10-26 and x11/budgie has been restored to Ports
+- 2026.10.19
+  - Added "19.5 Cross-Version Upgrades with PkgBase"
+- 2026.10.18
+  - Added "8.8 Building FreeBSD Binary Packages (pkg)"
+
+## Q3 2026
+
+- 2026.8.15
+  - Fixed the bug preventing KDE 6 Wayland from logging in <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=296052>
+- 2026.7.2
+  - Formatting cleanup (spacing, case unification, unified formatting)
+
 ## Q2 2026
+
+- 2026.6.27
+  - Restructured the table of contents
+- 2026.6.25
+  - Split "Chapter 3: BSD Culture and an Overview of BSD Distributions" out of the migration guide
+- 2026.6.24
+  - X11 content stays with X11, Wayland content stays with Wayland
+  - Added Mermaid diagrams throughout the book
+- 2026.6.22
+  - Added "Starting the Desktop via Ly" to "10.2 KDE 6 Desktop Environment (Wayland Session)"
+  - Reorganized "22.1 code-server and clangd Development Environment" using the Port **www/code-server**
 
 ---
 
 - 2025.4.21-2026.6.22
   - "FreeBSD Ask" third edition completed (TAG 2026.6.22)
+
 ---
 
 - 2026.6.14
@@ -51,19 +93,19 @@
   - Completely rewrote "13.5 Slackware Linux Compatibility Layer"
   - Added "23.2 Thick Jail"
 - 2026.6.3
-  - Completely rewrote "13.3 Ubuntu/Debian Compatibility Layer"; updated to Ubuntu 26.04 LTS, Debian 13
+  - Completely rewrote: "13.3 Ubuntu/Debian Compatibility Layer"; updated to Ubuntu 26.04 LTS, Debian 13
   - Added Kali Linux Compatibility Layer
   - Removed "13.6 openSUSE Compatibility Layer" because SELinux is now fully enabled and not supported
-  - Completely rewrote "13.6 Gentoo Linux Compatibility Layer"; updated to version 2026.6.1 (auto-built)
+  - Completely rewrote: "13.6 Gentoo Linux Compatibility Layer"; updated to version 2026.6.1 (auto-built)
 - 2026.6.2
-  - "13.2 Rocky Linux Compatibility Layer": completely rewrote "Installing Rocky Linux 10 Compatibility Layer via Shell Script"; now directly references the WSL compatibility layer
+  - "13.2 Rocky Linux Compatibility Layer": completely rewrote "Installing the Rocky Linux 10 Compatibility Layer via Shell Script"; now directly references the WSL compatibility layer
 - 2026.6.1
   - Added chapter "Chapter 7: FreeBSD System Updates", split from other chapters
   - Submitted [Port lang/python version display incorrect, should use Mk/bsd.default-versions.mk
  #659](https://github.com/FreshPorts/freshports/issues/659)
 - 2026.5.31
-  - Updated "19.8 ZFS Tuning" from the Handbook
-  - Updated "10.7 Document Viewers" from the Handbook
+  - Updated from the Handbook: "19.8 ZFS Tuning"
+  - Updated from the Handbook: "10.7 Document Viewers"
 - 2026.5.30
   - Renamed Chapter 16 "Storage and File System Management" to "Storage Management"
   - "17.1 Windows File Systems": completely rewrote "NTFS File System"
@@ -86,9 +128,9 @@
 - 2026.5.26
   - Over the past 2 months, some content has been merged from FreeBSD, marking this book as essentially a superset of the Handbook. It can be said that the Handbook has now completely lost its value.
 - 2026.5.25
-  - Updated "Based on Rocky Linux Compatibility Layer (FreeBSD Port)" in "11.11 WPS Office (Linux Version)"
+  - Updated "Based on the Rocky Linux Compatibility Layer (FreeBSD Port)" in "11.11 WPS Office (Linux Edition)"
   - Added "Managing Python via uv" to "27.4 Python Development Environment"
-  - Split "1.4 Introduction to FreeBSD" into Chapter 2 "Introduction to FreeBSD" and "1.4 What is FreeBSD"
+  - Split "1.4 Introduction to FreeBSD" into Chapter 2 "Introduction to FreeBSD" and "1.4 What Is FreeBSD"
 - 2026.5.24
   - Updated "Identifying Network Adapters via ifconfig Command" in "6.1 Basic Networking"
   - Updated "21.4 MySQL" to MySQL 8.4
@@ -112,7 +154,7 @@
   - Split Chapter 22 "File Transfer Protocol (FTP)" from "23.1 FTP Server"
   - Removed "21.4 MySQL 5.x Series"; outdated and unusable
   - Separated "27.6 Go Development Environment" as an independent section
-  - Updated "20.4 Installing VirtualBox on FreeBSD" from the Handbook
+  - Updated from the Handbook: "20.4 Installing VirtualBox on FreeBSD"
 - 2026.5.21
   - Split "16.2 ZFS Features and Terminology" from "16.1 ZFS History and Reality"
   - Added "17.1 Information Security Overview"
@@ -172,14 +214,14 @@
   - Added: "24.10 DTrace"
   - Added "UFS File System Snapshots" and "UFS File System Disk Quotas" to "8.1 UFS File System"
   - Supplemented and rewrote: "5.6 OpenSSH"
-  - Supplemented and rewrote: "Privilege Elevation Tools (sudo, doas, etc.)"
+  - Supplemented and rewrote: "Privilege-Elevation Tools (sudo, doas, etc.)"
   - Added "18.1 Account Authentication Security"
 - 2026.4.30
   - Added: 18.6 Zero-Configuration Networking (mDNS/DNS-SD)
 - 2026.4.28
   - Supplemented Chapters 5-7 from the Handbook
 - 2026.4.27
-  - Supplemented Preface and Chapters 1-4 from the Handbook
+  - Supplemented the Preface and Chapters 1-4 from the Handbook
   - Updated 7.3 Clash for FreeBSD
 - 2026.4.23
   - Separated "UEFI/BIOS Notes (AMI BIOS)" as an independent section
@@ -223,7 +265,7 @@
 - 2026.3.24
   - Further reviewed the entire book
 - 2026.3.22
-  - Added table of contents diagrams for the entire book
+  - Added table-of-contents diagrams for the entire book
 - 2026.3.21
   - Added annotations to all reference materials
   - Added exercises to the entire book
@@ -237,23 +279,23 @@
 - 2026.3.10
   - Added "loader.conf System Boot Configuration Information" to "13.1 Bootloader and Configuration Files (loader.conf)"
   - Added "13.8 Device Resource Hints File (device.hints)"
-  - Renamed "13.2 Managing Services in FreeBSD" to "13.2 init.rc Services"; non-rc service portions split into subsequent sections
+  - Renamed "13.2 Managing Services in FreeBSD" to "13.2 init.rc Services"; the non-rc service portions were split into subsequent sections
   - "13.2 init.rc Services": completely rewritten
   - Added "13.9 crontab and Periodic Task Files (periodic.conf)"
   - Added "13.10 Kernel State Default Configuration File (sysctl.conf)"
 - 2026.3.9
-  - Merged "4.10 System Directory Structure" into "4.1 Windows User Migration Guide"; content overlapped
+  - Merged "4.10 System Directory Structure" into "4.1 Windows User Migration Guide"; the content overlapped
   - Added "Appendix: OpenSSH Server Configuration Details" to "13.4 SSH Configuration and Related Tools"
 - 2026.3.8
   - Added "18.5 Embedded Development"
 - 2026.3.3
-  - Removed "16.2 MinIO Object Storage Service"; reason: upstream no longer maintains it, removed from Ports
+  - Removed "16.2 MinIO Object Storage Service"; reason: upstream no longer maintains it, and it was removed from Ports
 - 2026.3.2
   - Merged "22.4 LLVM / Clang Overview" into "22.15 Developing C/C++ on FreeBSD", becoming "22.4 Developing C/C++ on FreeBSD"
   - Merged "22.2 How to Develop a Port" and "22.14 Automatically Generating BSD libc Library Text with Scripts" into "22.3 How to Participate in FreeBSD Development"
   - Split "20.1 Ren'Py and Godot Game Engines" into "20.1 Ren'Py Visual Novel Engine" and "20.2 Godot Open-Source Game Engine"
   - Merged "18.1 Introduction to Raspberry Pi" into "18.2 Configuring FreeBSD on Raspberry Pi"
-  - Split "1.1 The History of Operating Systems and Open Source" into "1.1 What is UNIX?", "1.2 The GNU Operating System and the Free Software Movement", and "1.3 Linux and Unix-like Systems"
+  - Split "1.1 The History of Operating Systems and Open Source" into "1.1 What Is UNIX?", "1.2 The GNU Operating System and the Free Software Movement", and "1.3 Linux and UNIX-like Systems"
   - Updated "Introduction"
   - Comprehensively restructured chapter organization
 - 2026.3.1
@@ -274,10 +316,10 @@
   - Renamed "Chapter 7 Window Managers" to "Chapter 7 Artificial Intelligence (AI)"
   - Split "22.4 C/C++ Environment Configuration" into "vim Programming Environment Configuration" and "22.4 LLVM / Clang Overview"
 - 2026.2.18
-  - Added "Rocky Linux Version Number Overview" to "21.2 Installing Rocky Linux Compatibility Layer via FreeBSD Ports"
+  - Added "Rocky Linux Version Number Overview" to "21.2 Installing the Rocky Linux Compatibility Layer via FreeBSD Ports"
   - Per <https://reviews.freebsd.org/D55303> and <https://cgit.freebsd.org/src/commit/?id=62fba0054d9eb2303116f54be1f9bc0e7b75cc15>, the ee editor in FreeBSD 16-CURRENT now has UTF-8 support, including Chinese. Local testing passed
 - 2026.2.15
-  - Added: "Understanding that FreeBSD is an Operating System, Not a Distribution" to "4.2 Linux User Migration Guide"
+  - Added: "Understanding That FreeBSD Is an Operating System, Not a Distribution" to "4.2 Linux User Migration Guide"
 - 2026.2.14
   - Completely rewrote "5.2 Changing FreeBSD Software Mirrors"
 - 2026.2.4
@@ -288,14 +330,14 @@
   - Added important warning to "23.5 Swap Partitions": "On systems with extreme memory pressure, using a zvol as a swap device may cause the system to lock up, regardless of remaining swap space."
   - Supplemented "Using ZFS Volumes as Swap" in "23.5 Swap Partitions" based on upstream documentation
 - 2026.1.19
-  - Supplemented "6.2 NVIDIA Graphics Drivers"; tested on a desktop with 3060 GPU
+  - Supplemented "6.2 NVIDIA Graphics Drivers"; tested on a desktop with a 3060 GPU
   - Added some archives for remaining links
 - 2026.1.18
   - Introduced archival CI; added some archives for remaining links
 - 2026.1.17
   - Added "OpenBSD Automatic Partitioning Source Code Analysis" to "26.2 Installing OpenBSD"
 - 2026.1.16
-  - Let this ever-changing network world find its home: Added Internet Archive backup links for the main external links in the book. Since some projects mostly deploy anti-AI measures and typically have no need for crawling, bug reports, man pages, and FreshPorts were skipped. The FreeBSD forum itself goes down, and this has happened multiple times. This approach presupposes that the Internet Archive itself won't go down, which is also unreliable, but perhaps this is a balance. Most content, including the projects themselves, essentially lacks the significance and necessity of such archiving.
+  - Let this ever-changing network world find its home: added Internet Archive backup links for the main external links in the book. Since some projects mostly deploy anti-AI measures and typically have no need for crawling, bug reports, man pages, and FreshPorts were skipped. The FreeBSD forum itself goes down, and this has happened multiple times. This approach presupposes that the Internet Archive itself will not go down, which is also unreliable, but perhaps this is a balance. Most content, including the projects themselves, essentially lacks the significance and necessity of such archiving.
 - 2026.1.11
   - Supplemented and rearranged "2.1 Pre-Installation Preparation"
 - 2026.1.10
@@ -309,7 +351,7 @@
   - Added "3.12 Installing FreeBSD on Alibaba Cloud Lightweight Application Server (UEFI and GPT Partition Table)"
   - Reviewed "26.1 OpenBSD Overview"
   - Reviewed "27.1 NetBSD Overview"
-  - Adjusted fonts in book code blocks to use IBM Plex Mono
+  - Adjusted the fonts in book code blocks to use IBM Plex Mono
   - Added mirror site <https://doc.bsdcn.org> for this project; faster access within China. Note the domain is `doc`, without `s`.
 - 2026.1.2
   - Added "What Makes a GNU/Linux Distribution" to "4.2 Linux User Migration Guide"
@@ -383,9 +425,9 @@
   - Reviewed "Chapter 2: Installing FreeBSD"
   - Reviewed "Preface"
 - 2025.12.17
-  - "Bibliography": compressed table columns, added 3 Oracle reference books, rewrote "not recommended for reading" as "read with caution", supplemented Wang Bo section
+  - "Bibliography": compressed table columns, added 3 Oracle reference books, rewrote "not recommended for reading" as "read with caution", supplemented the Wang Bo section
 - 2025.12.16
-  - Added "To Readers: Emancipate the Mind, Return to Authenticity, Uphold Humanism, and Reject the Misguided Path of Suffering Philosophy"
+  - Added "To Readers: Emancipate the Mind, Return to Authenticity, Uphold Humanism, and Reject the Wrong Path of the Philosophy of Suffering"
 - 2025.12.14
   - Added "13.7 User Classification and Resource Quotas (login.conf)".
     - Based on editorial findings, submitted [Bug 291649 Submitted – COPYRIGHT in login classes/login.conf(5) does not work](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=291649)
@@ -399,11 +441,11 @@
   - Added "Analysis of Possible Reasons for Refusing to Open" to "5.1 FreeBSD Mirror Site Status"
 - 2025.12.7
   - Completely rewrote: "25.5 Updating ZFS zpool"
-  - Completely rewrote: "5.7 Updating FreeBSD with freebsd-update". Note: When using freebsd-update to upgrade from 14.3 or earlier, you must first update to the latest patch version before upgrading the major version. Otherwise, it will fail. Method: `freebsd-update fetch && freebsd-update install` See <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289769> and <https://www.freebsd.org/releases/15.0R/installation/#upgrade-binary>
+  - Completely rewrote: "5.7 Updating FreeBSD with freebsd-update". Note: when using freebsd-update to upgrade from 14.3 or earlier, you must first update to the latest patch version before upgrading the major version. Otherwise, it will fail. Method: `freebsd-update fetch && freebsd-update install` See <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289769> and <https://www.freebsd.org/releases/15.0R/installation/#upgrade-binary>
 - 2025.12.6
   - Completely rewrote "5.9 Updating FreeBSD with pkgbase" as "5.9 Updating FreeBSD with ZFS Boot Environments and Achieving Multi-Version Coexistence"
 - 2025.12.5
-  - Added ZFS script for viewing, creating, deleting, and restoring ZFS snapshots. [FreeBSD-Ask/zfs-snap project repository](https://github.com/FreeBSD-Ask/zfs-snap)
+  - Added a ZFS script for viewing, creating, deleting, and restoring ZFS snapshots. [FreeBSD-Ask/zfs-snap project repository](https://github.com/FreeBSD-Ask/zfs-snap)
   - Also deployed the ZFS script to <https://docs.bsdcn.org/zfs.sh> for convenient direct `fetch` download and use
   - Added "Appendix: ZFS Version Issues with Multi-Version/System Coexistence" to "25.4 ZFS Boot Environments"
 - 2025.12.4
@@ -424,14 +466,14 @@
   - Introduced 100% of "24.3 Machine-Independent Kernel Options"
   - Fixed "21.7 Gentoo Linux Compatibility Layer". Tested on 15.0-RELEASE.
   - "21.4 ArchLinux Compatibility Layer (based on ArchLinux bootstrap)": resolved download errors caused by sandboxing.
-    - After the current ArchLinux compatibility layer finishes building chroot, it appears to hang, but it is actually a bash line with no display; normal input still works.
+    - After the current ArchLinux compatibility layer finishes building the chroot, it appears to hang, but it is actually a bash line with no display; normal input still works.
     - It seems impossible to install fakeroot-tcp via pacman anymore; switching to AUR leads to a chicken-and-egg paradox, but this issue has low priority; the above issue needs to be resolved first.
 - 2025.11.28
   - Supplemented "To Readers"
   - Introduced 85% of "24.3 Machine-Independent Kernel Options" (by line count)
 - 2025.11.27
   - Introduced 82% of "24.3 Machine-Independent Kernel Options" (by line count)
-  - docs: Added two-character indentation at the beginning of paragraphs for typesetting compliance
+  - docs: added two-character indentation at the beginning of paragraphs for typesetting compliance
 - 2025.11.26
   - Completely rewrote "To Readers"
   - Introduced 75% of "24.3 Machine-Independent Kernel Options" (by line count)
@@ -455,7 +497,7 @@
   - Added "22.16 FreeBSD Kernel Configuration Options"; introduced i386/amd64 machine-dependent kernel options
   - Added "Solaris Performance and Tools" to "References"
 - 2025.11.21
-  - Rewrote "Installing Software with pkg" in "5.4 Managing Binary Packages with pkg"
+  - Rewrote "Using Software with pkg" in "5.4 Managing Binary Packages with pkg"
 - 2025.11.17
   - Added "Further Reading" to "4.1 Windows User Migration Guide"
   - FreeBSD installation images lack offline kmod packages; submitted [Bug 291052 - Request to offline-distribute kernel modules and pkg(8) repositories in iso and img images.](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=291052)
@@ -493,15 +535,15 @@
   - Switched the overall font of <https://book.bsdcn.org> (hereafter referred to as book) to "LXGW WenKai"
   - <https://docs.bsdcn.org> now supports clicking images to view larger versions
 - 2025.10.28
-  - Note: A branch must be specified for submodules `git submodule add -b main --force https://github.com/FreeBSD-Ask/FreeBSD-Ask docs`, otherwise many strange issues will occur.
+  - Note: a branch must be specified for submodules `git submodule add -b main --force https://github.com/FreeBSD-Ask/FreeBSD-Ask docs`, otherwise many strange issues will occur.
   - Made "Update Table of Contents from SUMMARY.md" bypass the PR requirement
-  - Made "🔗 Update Commit Progress" bypass the PR requirement
-  - Introduced "🔗 Update Google Analytics" for real-time (daily updated) display of "📈 Statistics" on the homepage
-  - Introduced "🔗 Update Commit Progress" for displaying project progress on the homepage
+  - Made "Update Commit Progress" bypass the PR requirement
+  - Introduced "Update Google Analytics" for real-time (daily-updated) display of "Statistics" on the homepage
+  - Introduced "Update Commit Progress" for displaying project progress on the homepage
 - 2025.10.27
   - Fixed the issue where the <https://docs.bsdcn.org> mirror site homepage displayed as a directory
 - 2025.10.26
-  - Added a progress badge to display the third edition progress
+  - Added a progress badge to display the third-edition progress
 - 2025.10.24
   - Added "Understanding the Quarterly Branch" to "5.2 Changing FreeBSD Software Mirrors"
   - Added "Ports and Port Overview" to "5.5 Installing Software from Ports (Source Code)"
@@ -550,7 +592,7 @@
   - Rewrote "9.1 Audio Device Configuration"
   - Added "6.16 KDE6 (Wayland)"
 - 2025.8.31
-  - Currently, setting the wireless (Wi-Fi) region code to `CN NONE` (`create_args_wlan0="country CN regdomain NONE"`) is incorrect because FreeBSD's files are poorly maintained, which actually prevents negotiation of Wi-Fi 5 (VHT40 on FreeBSD); the speed is always 11a instead of the expected 11ac; and the DFS configuration is also incorrect. A bug report has been submitted: [Missing CN regulatory domain and 11ac/DFS support in regdomain.xml](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289202). Workaround: If your channel > 48, you need to specifically modify or write `create_args_wlan0="country HR regdomain ETSI"` in **/etc/rc.conf**; if your channel <= 48 and `create_args_wlan0="country CN regdomain NONE"` exists, please remove it because the default FCC US configuration supports Wi-Fi 5 protocol. Testing shows that even with Wi-Fi 6 routers, WPA3 and 160MHz are supported. With the above workaround, an Intel AX200 NIC on FreeBSD 14.3-RELEASE can successfully negotiate 11ac.
+  - Currently, setting the wireless (Wi-Fi) region code to `CN NONE` (`create_args_wlan0="country CN regdomain NONE"`) is incorrect because FreeBSD's files are poorly maintained, which actually prevents negotiation of Wi-Fi 5 (VHT40 on FreeBSD); the speed is always 11a instead of the expected 11ac; and the DFS configuration is also incorrect. A bug report has been submitted: [Missing CN regulatory domain and 11ac/DFS support in regdomain.xml](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=289202). Workaround: if your channel > 48, you need to specifically modify or write `create_args_wlan0="country HR regdomain ETSI"` in **/etc/rc.conf**; if your channel <= 48 and `create_args_wlan0="country CN regdomain NONE"` exists, please remove it because the default FCC US configuration supports the Wi-Fi 5 protocol. Testing shows that even with Wi-Fi 6 routers, WPA3 and 160MHz are supported. With the above workaround, an Intel AX200 NIC on FreeBSD 14.3-RELEASE can successfully negotiate 11ac.
   - Because the main Budgie maintainer Olivier Duchateau stated he is no longer interested in this project and has abandoned maintenance. And no one has volunteered to maintain it; the core component Port `sysutils/budgie-control-center` is [marked as](https://www.freshports.org/sysutils/budgie-control-center/) `broken`. Considering removing 6.10 Budgie in the future. If it is not fixed within 6 months, we will suggest upstream remove this project and remove this section from the book.
 - 2025.8.24
   - Added: "12.5 Using bhyve on Wireless Networks"
@@ -562,7 +604,7 @@
 - 2025.8.17
   - 3.9 Installing FreeBSD on Cloud Servers (Tencent Cloud Lightweight Cloud): tested multiple alternative solutions, all failed
 - 2025.8.14
-  - Merged "1.2 Welcome to FreeBSD" and "1.3 About the FreeBSD Project" into "1.2 Introduction to FreeBSD"; the original section titles didn't convey their purpose
+  - Merged "1.2 Welcome to FreeBSD" and "1.3 About the FreeBSD Project" into "1.2 Introduction to FreeBSD"; the original section titles did not convey their purpose
   - Moved "Window Managers" and "Advanced FreeBSD Installation" earlier for convenience
 - 2025.8.13
   - Supplemented 2.2 Installing FreeBSD with bsdinstall: added ACPI warning, introduced bsdinstall overview
@@ -581,11 +623,11 @@
   - 17.7 OpenList added: Movie scraping
 - 2025.7.6
   - Added: 17.7 OpenList
-  - 6.2 Fcitx Input Method Framework: separated the installation of RIME Zhongzhou Yun Input Method (optional) as an independent subsection, and emphasized the necessity of chinese/rime-essay
+  - 6.2 Fcitx Input Method Framework: separated the installation of the RIME Zhongzhou Yun Input Method (optional) as an independent subsection, and emphasized the necessity of chinese/rime-essay
   - 20.1 Renpy Games and Godot Games: removed the five-minute game. They are all desktop-bundled games; listing them is meaningless
   - Added: 20.4 Steam
 - 2025.7.5
-  - Rewrote: 6.6 QQ (Linux Version). Fcitx5 input method framework tested successfully in all compatibility layers; Chinese character input works normally
+  - Rewrote: 6.6 QQ (Linux Version). The Fcitx5 input method framework tested successfully in all compatibility layers; Chinese character input works normally
 - 2025.7.4
   - Added: 6.11 Wine
 
@@ -603,13 +645,13 @@
 - 2025.6.20
   - Section 1.2 Welcome to FreeBSD: completely rewrote "Why Choose FreeBSD", removing descriptions about Linux
 - 2025.6.19
-  - Adjusted table of contents structure
+  - Adjusted the table-of-contents structure
   - Section 19.1 PostgreSQL: updated PostgreSQL to 17
   - Section 19.2 pgAdmin4 updated to pgadmin4-9.0
-  - Section 23.7 ZFS Disk Encryption merged into FreeBSD installation chapter
+  - Section 23.7 ZFS Disk Encryption merged into the FreeBSD installation chapter
 - 2025.6.17
   - Added a glossary as an appendix
-  - Adjusted table of contents structure
+  - Adjusted the table-of-contents structure
   - Added: Installing VirtualBox on FreeBSD
 - 2025.6.16
   - Merged Section 1.2 FreeBSD Brief History into: Section 1.2 About the FreeBSD Project
@@ -667,7 +709,7 @@
 - 2025.5.2
   - Added "Section 2.3 UNIX Basics"
 - 2025.4.29
-  - Introduced GitHub Action "🔗 Check Markdown Image References". Used to verify image usage
+  - Introduced GitHub Action "Check Markdown Image References". Used to verify image usage
   - Rewrote "Section 5.4 Wubi Input Method"
 - 2025.4.28
   - Chapter 26 OpenBSD: updated to OpenBSD 7.7
@@ -676,9 +718,9 @@
   - Removed some unverified and potentially unreliable content from the internet
   - Rewrote "Section 5.4 Wubi Input Method"; note that the last part was not tested.
   - Reformatted: Section 5.1 Localization Environment Variables
-  - "Section 13.4 SSH Configuration and Related Tools": removed review questions, removed description about OpenSSH version as it is outdated
+  - "Section 13.4 SSH Configuration and Related Tools": removed review questions, removed description about the OpenSSH version as it is outdated
   - Today, a total of 5 A4 pages of space were cleaned up
-  - "Section 14.1 TCP Stack" added "Using RACK Stack"
+  - "Section 14.1 TCP Stack" added "Using the RACK Stack"
 - 2025.4.25
   - Renamed again to "FreeBSD: From Beginner to Reminiscence"
   - Rewrote "Section 6.3 Printers"
@@ -691,7 +733,7 @@
   - Section 9.3 Managing Jails with Qjail: reformatted
   - Due to long-ignored emails, today sent international letters to the "FreeBSD Foundation" (RD664821800CN) and "OpenBSD Foundation" (RD664821795CN) respectively, to report the current poor donation channels and to call for attention to mainland China, etc.
 - 2025.4.21
-  - "Section 5.6 QQ (Linux Version)" added: Resolving the issue of fcitx Chinese input method not working in QQ
+  - "Section 5.6 QQ (Linux Version)" added: Resolving the issue of the fcitx Chinese input method not working in QQ
 
 ---
 
@@ -717,7 +759,7 @@
   - Split "Section 1.1 History of Operating Systems: UNIX, Unix-like, Linux & FreeBSD" into "Section 1.2 FreeBSD Brief History"
   - Rewrote: Section 2.6 Installing FreeBSD on Cloud Servers (Tencent Cloud Lightweight Cloud)
   - Split the preface
-  - Introduced GitHub Action: 🔗 Update top-level headings from SUMMARY.md. Used to check consistency between SUMMARY headings and corresponding file top-level headings
+  - Introduced GitHub Action: Update top-level headings from SUMMARY.md. Used to check consistency between SUMMARY headings and corresponding file top-level headings
 - 2025.4.15
   - Formatted: Section 5.6 QQ (Linux Version)
   - Section 4.20 Remote Desktop: removed the remaining "VNC vs. RDP (XRDP) Comparison" section
@@ -744,7 +786,7 @@
   - Added input method to "Desktop and Chinese Environment Common Software"
   - Added Chinese environment to "Desktop and Chinese Environment Common Software"
   - NetBSD KDE 4 UEFI testing failed, still black screen; see error at <https://gnats.netbsd.org/57554>
-  - "Section 16.5 WildFly" testing failed; see [Bug 285956 - java/wildfly: service start fail, illegal group name](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=285956)
+  - "Section 16.5 Wildfly" testing failed; see [Bug 285956 - java/wildfly: service start fail, illegal group name](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=285956)
 - 2025.4.7
   - Fully translated all existing post-installation instructions
   - From [2024.8-3533 commits](https://github.com/FreeBSD-Ask/FreeBSD-Ask/commit/c4d657fb586f91e9f8664ee1181a2711f7350d17), currently 94% of the first edition has been rewritten (by commit count); same below
@@ -769,7 +811,7 @@
   - Added images to "Section 20.5 Scientific and Professional Tools"
   - "Section 20.1 Games": rewrote "Renpy Games"
 - 2025.4.2
-  - Tested "Section 20.2 Audio/Video Players": tried playing the TV series "Servant of the People", tried playing the anime "Makeine: Too Many Losing Heroines!"; tests passed
+  - Tested "Section 20.2 Audio/Video Players": tried playing the TV series "The People's Servant", tried playing the anime "Makeine: Too Many Losing Heroines!"; tests passed
 - 2025.4.1
   - <https://mirrors.aliyun.com/freebsd-pkg/> appears to have lost synchronization long ago. Still showing content from before the kmod source submission in February, so it was not included
 
@@ -785,9 +827,9 @@
   - Rewrote the PDF export tool
 - 2025.3.27
   - Added "vsftpd" to "Section 16.1 FTP Server"
-  - Introduced GitHub Actions: 🔗 Update Table of Contents from SUMMARY.md
-  - Introduced GitHub Actions: 🔗 Check SUMMARY.md Table of Contents
-  - Introduced GitHub Actions: 🔗 Create and Publish PDF Document; from now on, a PDF document will be generated every 5 days on GitHub release
+  - Introduced GitHub Actions: Update Table of Contents from SUMMARY.md
+  - Introduced GitHub Actions: Check SUMMARY.md Table of Contents
+  - Introduced GitHub Actions: Create and Publish PDF Document; from now on, a PDF document will be generated every 5 days on GitHub release
 - 2025.3.26
   - Rewrote "Pure-FTPd (Based on MySQL)"
   - Rewrote "ProFTPD (Based on MySQL)"
@@ -810,7 +852,7 @@
   - Adjusted chapter ordering throughout the book; renamed all chapter titles to match actual content
   - Removed "Section 2.8 Pre-installed Virtual Machine Images (Self-made)"; expired
   - Compressed "Chapter 25: TwinCAT/BSD"
-  - Removed dedication and afterword; no substantive content
+  - Removed the dedication and afterword; no substantive content
   - Removed "Section 24.4 Disabling Sendmail"; expired
   - Removed "Section 5.8 Wine"; no substantive content
   - "Section 6.6 Ext 2/3/4 File Systems" preliminarily rewritten; still needs testing
@@ -1095,7 +1137,7 @@
   - Restored code highlighting throughout the text
   - Added a simple example of pkg and ports usage to the editorial notes section
 - 2024.8.15
-  - Completely rewrote "Section 24.1 BSD INIT Managing Services"
+  - "Section 24.1 BSD INIT Managing Services" completely rewritten
   - "Section 1.2 FreeBSD Brief History": rewrote "BSD and Philosopher George Berkeley" subsection
 - 2024.8.14
   - Supplemented port methods for all pkg packages throughout the text to prevent people from forgetting Ports, and to facilitate users who need Ports
