@@ -1,4 +1,4 @@
-name: 🔗 AutoCorrect 空格语法检查
+name: 🔗 AutoCorrect Spacing Check
 
 on: 
   repository_dispatch:
@@ -34,4 +34,4 @@ jobs:
              labels: "Markdown"
              delete-branch: true
              title: Markdown add spaces
-             body: 格式化——Markdown 自动加空格
+             body: Formatting — Markdown automatic spacing

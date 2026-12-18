@@ -1,0 +1,118 @@
+name: 🔄 Check Chinese Source Updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'FreeBSD-Ask ref (branch, tag, or commit)'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the English edition
+        uses: actions/checkout@v7
+
+      - name: Check out the Chinese source (read-only)
+        uses: actions/checkout@v7
+        with:
+          repository: FreeBSD-Ask/FreeBSD-Ask
+          path: .source
+          ref: ${{ inputs.source_ref }}
+          fetch-depth: 1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build ask-sync
+        run: cargo build --release --manifest-path tools/ask-sync/Cargo.toml
+
+      - name: Record the source commit
+        id: source
+        run: echo "sha=$(git -C .source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Compare the source with the manifest
+        id: compare
+        run: |
+          set +e
+          ./tools/ask-sync/target/release/ask-sync status \
+            --source .source \
+            --target . \
+            --manifest .github/translation-manifest.json \
+            --json > status.json
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat status.json
+
+      - name: Report updates in an issue
+        if: steps.compare.outputs.exit_code != '0'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const status = JSON.parse(fs.readFileSync('status.json', 'utf8'));
+            const commit = process.env.SOURCE_COMMIT;
+            const base = `https://github.com/FreeBSD-Ask/FreeBSD-Ask/blob/${commit}`;
+            const section = (label, items) => {
+              if (!items || items.length === 0) return '';
+              return `### ${label} (${items.length})\n\n` +
+                items.map((p) => `- [${p}](${base}/${encodeURI(p)})`).join('\n') + '\n\n';
+            };
+            const body = [
+              'The Chinese source repository has changed since the last synchronisation.',
+              '',
+              `- Source commit: [\`${commit}\`](https://github.com/FreeBSD-Ask/FreeBSD-Ask/commit/${commit})`,
+              `- Manifest: \`.github/translation-manifest.json\``,
+              '',
+              section('Changed source files', status.changed),
+              section('Removed upstream', status.removed),
+              section('Missing English targets', status.missing_targets),
+              section('Untracked English targets', status.untracked_targets),
+              status.added && status.added.length
+                ? `### New upstream files (${status.added.length})\n\n` +
+                  status.added.map((p) => `- \`${p}\``).join('\n') + '\n\n'
+                : '',
+              'Retranslate the affected articles, run the six-pass review, then refresh the manifest:',
+              '',
+              '```sh',
+              'cargo run --release --manifest-path tools/ask-sync/Cargo.toml -- manifest \\',
+              '  --source ../FreeBSD-Ask --target . --manifest .github/translation-manifest.json',
+              '```',
+              '',
+              'See `TRANSLATION.md` for the full workflow.',
+            ].join('\n');
+
+            const title = 'Chinese source updates detected';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            const existing = issues.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+              core.info(`Updated issue #${existing.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+              core.info(`Created issue #${created.number}`);
+            }
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.sha }}

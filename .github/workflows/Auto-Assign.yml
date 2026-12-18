@@ -1,9 +1,9 @@
-name: 🔗 自动分配 issue & PR
+name: 🔗 Auto-assign issue & PR
 
 permissions:
-  contents: read    # 读取仓库内容（包括配置文件）
-  issues: write     # 写入 issues
-  pull-requests: write  # 写入 pull requests
+  contents: read    # Read repository contents (including configuration files)
+  issues: write     # Write issues
+  pull-requests: write  # Write pull requests
 on:
   issues:
     types: [opened, reopened]

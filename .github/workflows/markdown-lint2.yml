@@ -1,4 +1,4 @@
-name: 🔗 markdownlint-cli2 语法检查
+name: 🔗 markdownlint-cli2 Syntax Check
 
 # Disable automatic runs
 on: [workflow_dispatch]
@@ -18,9 +18,9 @@ jobs:
         if: failure()
         uses: peter-evans/create-pull-request@v8
         with:
-          commit-message: "Markdown 格式化"
+          commit-message: "Markdown formatting"
           labels: "Markdown"
           delete-branch: true
           title: markdownlint
           body: |
-            格式化——Markdown
+            Formatting — Markdown

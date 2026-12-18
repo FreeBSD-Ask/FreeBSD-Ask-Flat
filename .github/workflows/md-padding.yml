@@ -1,4 +1,4 @@
-name: 🔗 md-padding 自动加空格
+name: 🔗 md-padding Automatic Spacing
 
 on: 
   repository_dispatch:
@@ -31,4 +31,4 @@ jobs:
              labels: "Markdown"
              delete-branch: true
              title: Markdown add spaces
-             body: 格式化——使用 md-padding 给 Markdown 自动加空格
+             body: Formatting — md-padding automatically adds spaces in Markdown

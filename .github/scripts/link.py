@@ -13,10 +13,10 @@ from datetime import datetime
 from urllib.parse import urlparse
 from tqdm import tqdm
 
-# 禁用 HTTPS 警告
+# Suppress HTTPS warnings.
 requests.packages.urllib3.disable_warnings()
 
-# ================= 基本配置 =================
+# ================= Basic configuration =================
 
 CACHE_FILE = "archive_cache.json"
 MAX_WORKERS = 3 
@@ -67,11 +67,11 @@ SESSION_SUCCESS = []
 SESSION_FAILED = []
 SESSION_UPDATED_FILES = [] 
 
-# 新增：全局进度变量
+# New: global progress variables.
 TOTAL_FILES = 0
 PROCESSED_FILES = 0
 
-# ================= UI & 日志 =================
+# ================= UI & logging =================
 
 def safe_log(msg, color="0"):
     with PRINT_LOCK:
@@ -86,9 +86,9 @@ def ui_monitor_thread():
                 sys.stdout.write(f"\033[{last_line_count}A")
 
             lines = []
-            lines.append(f"\033[1;36m┏━━ 备份进度监控 (线程: {MAX_WORKERS}) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
+            lines.append(f"\033[1;36m┏━━ Archive progress monitor (threads: {MAX_WORKERS}) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
 
-            # 1. 进度条板块 (新增)
+            # 1. Progress bar section.
             with LIST_LOCK:
                 total = TOTAL_FILES
                 done = PROCESSED_FILES
@@ -98,15 +98,15 @@ def ui_monitor_thread():
             filled = int(bar_len * percent / 100)
             bar = "█" * filled + "░" * (bar_len - filled)
             
-            lines.append(f"┃ 总进度: [{bar}] {percent:>5.1f}% ({done}/{total} 文件)")
+            lines.append(f"┃ Total progress: [{bar}] {percent:>5.1f}% ({done}/{total} files)")
 
-            # 2. 活跃任务
-            lines.append(f"\033[1;34m┣━━ 当前网络抓取 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
+            # 2. Active tasks.
+            lines.append(f"\033[1;34m┣━━ Current network fetches ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
             with TASK_LOCK:
                 current_tasks = list(ACTIVE_TASKS.items())[:5]
 
             if not current_tasks:
-                lines.append("┃ \033[90m暂无活跃抓取任务\033[0m")
+                lines.append("┃ \033[90mNo active fetch tasks\033[0m")
             else:
                 for task_item in current_tasks:
                     try:
@@ -118,12 +118,12 @@ def ui_monitor_thread():
                         lines.append(f"┃ [T{t_id:03}] {t_elapsed:>5.1f}s | {t_service:<10} | {url_display}")
                     except: continue
 
-            # 3. 最新更新的文件
-            lines.append(f"\033[1;32m┣━━ 最近更新的文件 (5) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
+            # 3. Most recently updated files.
+            lines.append(f"\033[1;32m┣━━ Recently updated files (5) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m")
             with LIST_LOCK:
                 recent_files = SESSION_UPDATED_FILES[-5:]
             if not recent_files:
-                lines.append("┃ \033[90m尚未写入任何文件\033[0m")
+                lines.append("┃ \033[90mNo files written yet\033[0m")
             else:
                 for fname in reversed(recent_files):
                     lines.append(f"┃ ✔ {fname[:70]}")
@@ -136,7 +136,7 @@ def ui_monitor_thread():
             last_line_count = len(lines)
         time.sleep(0.5)
 
-# ================= 核心逻辑 =================
+# ================= Core logic =================
 
 def find_markdown_links(text):
     links = []
@@ -235,7 +235,7 @@ def process_file(path):
 
     links = find_markdown_links(content)
     todo = [l for l in links if not any(k in l["text"].lower() for k in SKIP_KEYWORDS) 
-            and "[备份](" not in content[l["end"]:l["end"]+40] and not should_skip_url(l["url"])]
+            and "[Archive](" not in content[l["end"]:l["end"]+40] and not should_skip_url(l["url"])]
     
     if not todo:
         with LIST_LOCK: PROCESSED_FILES += 1
@@ -253,20 +253,20 @@ def process_file(path):
     for l in todo:
         archived = results.get(l["url"])
         if archived:
-            new_content = new_content[:l["end"]] + f" [备份]({archived})" + new_content[l["end"]:]
+            new_content = new_content[:l["end"]] + f" [Archive]({archived})" + new_content[l["end"]:]
             count += 1
 
     if count > 0:
         with open(path, "w", encoding="utf-8") as f: f.write(new_content)
         with LIST_LOCK:
             SESSION_UPDATED_FILES.append(os.path.basename(path))
-        safe_log(f"已更新: {os.path.basename(path)} (+{count})", "32")
-    
-    # 文件处理结束，增加进度计数
+        safe_log(f"Updated: {os.path.basename(path)} (+{count})", "32")
+
+    # Finished processing this file; increment the progress counter.
     with LIST_LOCK:
         PROCESSED_FILES += 1
 
-# ================= 递归收集文件 =================
+# ================= Recursively collect files =================
 
 def collect_md_files(path):
     md_files = []
@@ -277,22 +277,22 @@ def collect_md_files(path):
             md_files.extend(collect_md_files(entry.path))
     return md_files
 
-# ================= 主函数 =================
+# ================= Main function =================
 
 def main():
     global TOTAL_FILES
     if len(sys.argv) != 2:
-        print("用法: python link.py <文件或目录>")
+        print("Usage: python link.py <file or directory>")
         return
 
     target = sys.argv[1]
-    
-    # 递归收集文件
+
+    # Recursively collect files.
     all_files = collect_md_files(target)
-    
+
     TOTAL_FILES = len(all_files)
     if TOTAL_FILES == 0:
-        print("错误: 未找到任何 .md 文件。")
+        print("Error: no .md files found.")
         return
 
     ui = threading.Thread(target=ui_monitor_thread, daemon=True)
@@ -308,7 +308,7 @@ def main():
         STOP_EVENT.set()
         time.sleep(1)
         print("\n" + "="*50)
-        print(f"完成！共处理 {PROCESSED_FILES} 个文件。")
+        print(f"Done! Processed {PROCESSED_FILES} files.")
 
 if __name__ == "__main__":
     main()

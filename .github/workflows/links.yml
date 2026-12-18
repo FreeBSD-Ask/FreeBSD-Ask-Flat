@@ -1,4 +1,4 @@
-name: 🔗 链接检查
+name: 🔗 Link Check
 
 on:
   repository_dispatch:

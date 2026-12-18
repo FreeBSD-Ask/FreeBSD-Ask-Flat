@@ -1,4 +1,4 @@
-name: "🔗 检查 Markdown 图片引用"
+name: "🔗 Check Markdown Image References"
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
           pip install regex
           python .github/scripts/check_images.py
 
-          # 判断报告是否存在且不为空
+          # Determine whether the report exists and is non-empty.
           if [ -s image-report.md ]; then
             echo "report_exists=1" >> $GITHUB_OUTPUT
           else
@@ -36,6 +36,6 @@ jobs:
         uses: peter-evans/create-issue-from-file@v6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          title: "图片检查报告"
+          title: "Image reference check report"
           content-filepath: ./image-report.md
           labels: report, automation

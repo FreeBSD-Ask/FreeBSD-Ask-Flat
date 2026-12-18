@@ -1,81 +1,81 @@
-name: 🔗 创建并发布 PDF & EPUB
+name: 🔗 Create and Publish PDF & EPUB
 
 on:
   schedule:
-    - cron: '30 15 * * 0'  # 每周日 UTC 时间 15:30 运行
-  workflow_dispatch:       # 可手动触发
+    - cron: '30 15 * * 0'  # Runs at 15:30 UTC every Sunday
+  workflow_dispatch:       # Can be triggered manually
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # ================= 字体安装部分 =================
-      - name: 安装字体
+      # ================= Font installation =================
+      - name: Install fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ttf-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
 
-      - name: 设置时区
+      - name: Set timezone
         run: |
           sudo timedatectl set-timezone Asia/Shanghai
           timedatectl
 
-      # ================= 仓库检出部分 =================
-      - name: 检出 FreeBSD-Ask 主仓库
+      # ================= Repository checkout =================
+      - name: Check out the FreeBSD-Ask-Flat repository
         uses: actions/checkout@v7
         with:
-          path: FreeBSD-Ask
+          path: FreeBSD-Ask-Flat
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: 检出 gitbook-pdf-export 工具
+      - name: Check out the gitbook-pdf-export tool
         uses: actions/checkout@v7
         with:
           repository: FreeBSD-Ask/gitbook-pdf-export
           path: pdf-generator
 
-      # ================= 初始化标签检查 =================
-      - name: 检查或创建初始标签
-        working-directory: FreeBSD-Ask
+      # ================= Initial tag check =================
+      - name: Check or create the initial tag
+        working-directory: FreeBSD-Ask-Flat
         run: |
           git config --global user.email "actions@github.com"
           git config --global user.name "GitHub Actions"
           PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match "$TAG_PATTERN" 2>/dev/null || true)
           if [ -z "$PREVIOUS_TAG" ] || [ "$PREVIOUS_TAG" = "HEAD" ]; then
-            echo "警告：未找到匹配的先前标签，将使用默认基准标签 'v0.0.0'"
+            echo "Warning: no matching previous tag found; using the default base tag 'v0.0.0'"
             PREVIOUS_TAG="v0.0.0"
           fi
-      # ================= 环境配置部分 =================
-      - name: 设置 Python 环境
+      # ================= Environment setup =================
+      - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.14'
           check-latest: true
 
-      - name: 安装 Python 依赖
+      - name: Install Python dependencies
         run: |
           sudo apt-get install -y \
             libpango-1.0-0 \
             libpangoft2-1.0-0 \
             libpangocairo-1.0-0
           pip install weasyprint mistune pygments EbookLib beautifulsoup4
-      # ================= PDF 生成部分 =================
-      - name: 生成 PDF 文档
+      # ================= PDF generation =================
+      - name: Generate the PDF document
         run: |
           cd pdf-generator
-          python mdconv.py ../FreeBSD-Ask
+          python mdconv.py ../FreeBSD-Ask-Flat
           mv build/final.pdf build/$(date +'%Y.%m.%d').pdf
           mv build/final.epub build/$(date +'%Y.%m.%d').epub
         env:
           PYTHONPATH: ${{ github.workspace }}/pdf-generator
-      # ================= 发布流程部分 =================
-      - name: 🚀 设置发布日期标签
+      # ================= Release process =================
+      - name: 🚀 Set the release date tag
         id: set_tag
         run: echo "RELEASE_TAG=$(date +'%Y.%m.%d')" >> $GITHUB_ENV
 
-      - name: 🔍 获取前一个标签
-        working-directory: FreeBSD-Ask
+      - name: 🔍 Fetch the previous tag
+        working-directory: FreeBSD-Ask-Flat
         run: |
           git fetch --tags --force
           TAG_PATTERN="20??.??.??"
@@ -84,19 +84,19 @@ jobs:
             | sort -V \
             | tail -n 1)
           if [ -z "$PREVIOUS_TAG" ]; then
-            echo "警告：未找到匹配的先前标签，将使用默认基准标签 'v0.0.0'"
+            echo "Warning: no matching previous tag found; using the default base tag 'v0.0.0'"
             PREVIOUS_TAG="v0.0.0"
           fi
           echo "PREVIOUS_TAG=$PREVIOUS_TAG" >> $GITHUB_ENV
 
-      - name: 调试 - 检查提取到的标签值
+      - name: Debug - inspect the extracted tag values
         run: |
-          echo "本次发布标签 (RELEASE_TAG): ${{ env.RELEASE_TAG }}"
-          echo "上次发布标签 (PREVIOUS_TAG): ${{ env.PREVIOUS_TAG }}"
+          echo "This release tag (RELEASE_TAG): ${{ env.RELEASE_TAG }}"
+          echo "Previous release tag (PREVIOUS_TAG): ${{ env.PREVIOUS_TAG }}"
           echo "------------------------------------------------------"
 
-      - name: 🏷️ 创建 Git 标签并推送
-        working-directory: FreeBSD-Ask
+      - name: 🏷️ Create the Git tag and push it
+        working-directory: FreeBSD-Ask-Flat
         run: |
           timedatectl
           git config --global user.email "yklaxds@gmail.com"
@@ -104,7 +104,7 @@ jobs:
           git tag ${{ env.RELEASE_TAG }}
           git push origin ${{ env.RELEASE_TAG }}
 
-      - name: 📜 生成增量变更日志
+      - name: 📜 Generate the incremental changelog
         uses: janheinrichmerker/action-github-changelog-generator@v2.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -112,7 +112,7 @@ jobs:
           user: FreeBSD-Ask
           repo: FreeBSD-Ask-Flat
 
-      - name: 📥 读取变更日志内容
+      - name: 📥 Read the changelog content
         id: read_changelog
         run: |
           timedatectl
@@ -121,7 +121,7 @@ jobs:
           echo "$CHANGES" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
 
-      - name: ✨ 创建 GitHub Release
+      - name: ✨ Create the GitHub Release
         uses: ncipollo/release-action@v1.21.0
         id: create_release
         with:
@@ -133,7 +133,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           makeLatest: true
 
-      - name: 📝 更新 Release 说明 (包含变更日志)
+      - name: 📝 Update the release notes (with the changelog)
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -143,11 +143,11 @@ jobs:
               repo: context.repo.repo,
               tag: process.env.RELEASE_TAG
             });
-            console.log(`找到 Release ID: ${release.id}`);
+            console.log(`Found release ID: ${release.id}`);
             await github.rest.repos.updateRelease({
               owner: context.repo.owner,
               repo: context.repo.repo,
               release_id: release.id,
               body: process.env.CHANGES_CONTENT
             });
-            console.log('Release body 更新完成。');
+            console.log('Release body updated.');

@@ -234,3 +234,7 @@ $RECYCLE.BIN/
 *.bat
 *.spec
 /scripts
+
+### 翻译工作区（本地审校记录，不入库）
+/.work/
+tools/ask-sync/target/

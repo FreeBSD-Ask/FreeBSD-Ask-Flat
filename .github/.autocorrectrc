@@ -1,46 +1,47 @@
 # yaml-language-server: $schema=https://huacnlee.github.io/autocorrect/schema.json
 rules:
-  # 自动在中日朝（CJK）与英文之间添加空格
-  # 0 - 关闭, 1 - 错误, 2 - 警告
+  # Add spaces between CJK characters and English/numbers.
+  # 0 - off, 1 - error, 2 - warning
   space-word: 1
-  # 在某些标点符号之间添加空格
-  space-punctuation: 1
-  # 当括号 ()、[] 邻近 CJK 时添加空格
+  # Add spaces between certain punctuation marks.
+  space-punctuation: 0
+  # Add spaces when brackets () and [] are adjacent to CJK characters.
   space-bracket: 1
-  # 当反引号 `` 邻近 CJK 时添加空格
+  # Add spaces when backticks `` are adjacent to CJK characters.
   space-backticks: 1
-  # 在破折号 `-` 之间添加空格
+  # Add spaces around the dash `-`.
   space-dash: 0
-  # 当美元符号 $ 邻近 CJK 时添加空格
+  # Add spaces when the dollar sign $ is adjacent to CJK characters.
   space-dollar: 0
-  # 转换为全角
-  fullwidth: 1
-  # 去掉全角标点附近的空格
-  no-space-fullwidth: 1
-  # 去掉全角引号 “”、'' 周围的空格
-  no-space-fullwidth-quote: 1
-  # 全角字母数字转换为半角
-  halfwidth-word: 1
-  # 英文中的全角标点转换为半角
-  halfwidth-punctuation: 1
-  # 拼写检查
+  # Convert to full-width.
+  # Disabled: the English edition contains Chinese quotations that must not be rewritten.
+  fullwidth: 0
+  # Remove spaces around full-width punctuation.
+  no-space-fullwidth: 0
+  # Remove spaces around full-width quotes " " and ' '.
+  no-space-fullwidth-quote: 0
+  # Convert full-width letters and numbers to half-width.
+  halfwidth-word: 0
+  # Convert full-width punctuation in English to half-width.
+  halfwidth-punctuation: 0
+  # Spell check.
   spellcheck: 0
 
-# 在特定上下文中启用或禁用
+# Enable or disable per context
 context:
-  # 启用或禁用对 Markdown 或 AsciiDoc 等的代码块格式化
+  # Enable or disable code block formatting for Markdown, AsciiDoc, etc.
   codeblock: 0
 
 textRules:
-  # 无默认文本规则
+  # No default text rules
 
 spellcheck:
   words:
-    # 请勿在此添加普通英文单词（例如 apple, python）
-    # 用户可根据需要在自己的 .autocorrectrc 文件中添加特殊单词
+    # Do not add ordinary English words here (for example apple, python).
+    # Users can add special words in their own .autocorrectrc file as needed.
 
 fileTypes:
-  # 扩展名: 语法类型
+  # Extension: syntax type
   # HTML
   html: html
   htm: html
@@ -96,7 +97,7 @@ fileTypes:
   objective-c: objective_c
   m: objective_c
   h: objective_c
-  # Cocoa 字符串文件
+  # Cocoa string files
   strings: strings
   # C#
   csharp: csharp
@@ -130,7 +131,7 @@ fileTypes:
   # Gettext
   po: gettext
   pot: gettext
-  # 配置文件
+  # Config files
   properties: conf
   conf: conf
   ini: conf
@@ -145,12 +146,12 @@ fileTypes:
   # Notebook
   jupyter: jupyter
   ipynb: jupyter
-  # Shell 脚本
+  # Shell scripts
   sh: ruby
   shell: ruby
   # Lua
   lua: lua
-  # 纯文本
+  # Plain text
   text: text
-  plain: text
+  plain: plain
   txt: text
