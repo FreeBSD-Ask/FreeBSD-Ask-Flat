@@ -5,5 +5,26 @@
     "commit": "66268b11",
     "synced_at": "2026-12-18"
   },
-  "files": {}
+  "files": {
+    "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md": {
+      "source": "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md",
+      "target": "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md",
+      "sha256": "2f1338f3c810d1b7ddd073e6478f49bce0935d968d826f9d5746e20dec393ccb"
+    },
+    "di-1-zhang-freebsd-chu-jian/di-1.2-jie-gnu-cao-zuo-xi-tong-he-zi-you-ruan-jian-yun-dong.md": {
+      "source": "di-1-zhang-freebsd-chu-jian/di-1.2-jie-gnu-cao-zuo-xi-tong-he-zi-you-ruan-jian-yun-dong.md",
+      "target": "di-1-zhang-freebsd-chu-jian/di-1.2-jie-gnu-cao-zuo-xi-tong-he-zi-you-ruan-jian-yun-dong.md",
+      "sha256": "f789194d0cd55fb02f3d59c5c8866ea5bedae8808d716cf1b76e5366888151f0"
+    },
+    "di-1-zhang-freebsd-chu-jian/di-1.3-jie-linux-yu-lei-unix.md": {
+      "source": "di-1-zhang-freebsd-chu-jian/di-1.3-jie-linux-yu-lei-unix.md",
+      "target": "di-1-zhang-freebsd-chu-jian/di-1.3-jie-linux-yu-lei-unix.md",
+      "sha256": "23bfc0ac5bb2daef80714746555fc497bb8127b82feae514e50836096ede1e6c"
+    },
+    "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md": {
+      "source": "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md",
+      "target": "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md",
+      "sha256": "059907ecf7b4171efd819bed3e414e4cdd43758554dbb5dc373a92337a5de688"
+    }
+  }
 }
