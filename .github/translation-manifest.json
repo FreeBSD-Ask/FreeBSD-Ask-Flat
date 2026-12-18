@@ -25,6 +25,26 @@
       "source": "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md",
       "target": "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md",
       "sha256": "059907ecf7b4171efd819bed3e414e4cdd43758554dbb5dc373a92337a5de688"
+    },
+    "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
+      "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
+      "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
+      "sha256": "b8270ec31e37896939bab1d75cdd59cc222201f2f546926a702c1d8623d2c5a7"
+    },
+    "di-2-zhang-freebsd-dao-lun/di-2.2-jie-guan-yu-freebsd-xiang-mu.md": {
+      "source": "di-2-zhang-freebsd-dao-lun/di-2.2-jie-guan-yu-freebsd-xiang-mu.md",
+      "target": "di-2-zhang-freebsd-dao-lun/di-2.2-jie-guan-yu-freebsd-xiang-mu.md",
+      "sha256": "3084b4621c52b3c4c66e3f67cd2043f9b47a58cdcfa6057cd3a65df77bfa5b4c"
+    },
+    "di-2-zhang-freebsd-dao-lun/di-2.3-jie-freebsd-kai-fa-mo-xing.md": {
+      "source": "di-2-zhang-freebsd-dao-lun/di-2.3-jie-freebsd-kai-fa-mo-xing.md",
+      "target": "di-2-zhang-freebsd-dao-lun/di-2.3-jie-freebsd-kai-fa-mo-xing.md",
+      "sha256": "a6bbe46e5539854a3f245edf0cff5bff9469424ea51ab6e56eb09da98e4d64a7"
+    },
+    "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md": {
+      "source": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
+      "target": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
+      "sha256": "0d3178909c5591f5176d4c1b09dbef682b2dd6a393dc0d7b8e5d3075f446bf4e"
     }
   }
 }
