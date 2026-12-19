@@ -596,6 +596,26 @@
       "target": "di-27-zhang-an-quan/di-27.5-jie-openssl.md",
       "sha256": "e02800116214725a02e281e10f848d6c574a2c534db69e4668e40d36556777d8"
     },
+    "di-28-zhang-an-quan-shen-ji/di-28.1-jie-an-quan-shi-jian-shen-ji.md": {
+      "source": "di-28-zhang-an-quan-shen-ji/di-28.1-jie-an-quan-shi-jian-shen-ji.md",
+      "target": "di-28-zhang-an-quan-shen-ji/di-28.1-jie-an-quan-shi-jian-shen-ji.md",
+      "sha256": "25bde9ef83947f01ccff6e819aec67c2454a00535d1028a96a437eb8c2e9fb2c"
+    },
+    "di-28-zhang-an-quan-shen-ji/di-28.2-jie-ru-qin-jian-ce-xi-tong-ids.md": {
+      "source": "di-28-zhang-an-quan-shen-ji/di-28.2-jie-ru-qin-jian-ce-xi-tong-ids.md",
+      "target": "di-28-zhang-an-quan-shen-ji/di-28.2-jie-ru-qin-jian-ce-xi-tong-ids.md",
+      "sha256": "f1268450dca8ca61b94220d63b23cf3e94a7462210c3b5f05f3518be5b77cf54"
+    },
+    "di-28-zhang-an-quan-shen-ji/di-28.3-jie-di-san-fang-lou-dong-yu-an-quan-gong-gao.md": {
+      "source": "di-28-zhang-an-quan-shen-ji/di-28.3-jie-di-san-fang-lou-dong-yu-an-quan-gong-gao.md",
+      "target": "di-28-zhang-an-quan-shen-ji/di-28.3-jie-di-san-fang-lou-dong-yu-an-quan-gong-gao.md",
+      "sha256": "b44390d94e8c7c81175c45e172e3f51bfc64fce71bbf7ae790dd736140d4e17a"
+    },
+    "di-28-zhang-an-quan-shen-ji/di-28.4-jie-qiang-zhi-fang-wen-kong-zhi-kuang-jia-mac-kuang-jia.md": {
+      "source": "di-28-zhang-an-quan-shen-ji/di-28.4-jie-qiang-zhi-fang-wen-kong-zhi-kuang-jia-mac-kuang-jia.md",
+      "target": "di-28-zhang-an-quan-shen-ji/di-28.4-jie-qiang-zhi-fang-wen-kong-zhi-kuang-jia-mac-kuang-jia.md",
+      "sha256": "2632f9be6977431ddf1b100856effbf2ec835514b563c141f3ee603e020aa549"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
