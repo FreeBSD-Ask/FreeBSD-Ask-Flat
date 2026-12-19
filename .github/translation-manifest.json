@@ -196,6 +196,46 @@
       "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.6-jie-ya-suo-he-jie-ya-suo.md",
       "sha256": "1c661db50cba80f55e29265e9159020148db5cf1542c4c0d9a48c2567f9d0185"
     },
+    "di-8-zhang-ruan-jian-guan-li/di-8.1-jie-freebsd-bao-guan-li-qi-gai-shu.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.1-jie-freebsd-bao-guan-li-qi-gai-shu.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.1-jie-freebsd-bao-guan-li-qi-gai-shu.md",
+      "sha256": "9e8803fdc21402b590a64b91d611a047bca5bcfe70ad0942f748a8016b099050"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.2-jie-freebsd-ruan-jian-yuan.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.2-jie-freebsd-ruan-jian-yuan.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.2-jie-freebsd-ruan-jian-yuan.md",
+      "sha256": "33752e3b8e0f5ff3a5b69bf764eaac74aa96117305e7943875ba077be9c0be6a"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.3-jie-shi-yong-pkg-guan-li-er-jin-zhi-bao.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.3-jie-shi-yong-pkg-guan-li-er-jin-zhi-bao.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.3-jie-shi-yong-pkg-guan-li-er-jin-zhi-bao.md",
+      "sha256": "43e93fdc4ccdb889f2b9c567b1a8dca93741a04fa3584929849aebb2a7a9cf4c"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.4-jie-shi-yong-ports-yi-yuan-dai-ma-fang-shi-an-zhuang-ruan-jian.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.4-jie-shi-yong-ports-yi-yuan-dai-ma-fang-shi-an-zhuang-ruan-jian.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.4-jie-shi-yong-ports-yi-yuan-dai-ma-fang-shi-an-zhuang-ruan-jian.md",
+      "sha256": "a319705d070db227afcfbd2a9b34667465ba4a138d740123cac3e625de273158"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.5-jie-ports-gou-jian-diao-you.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.5-jie-ports-gou-jian-diao-you.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.5-jie-ports-gou-jian-diao-you.md",
+      "sha256": "a132453604aad4870df5a7f2b064c1198d901714dd822cda8cb42b293ccf661c"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.6-jie-shi-yong-dvd-an-zhuang-ruan-jian.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.6-jie-shi-yong-dvd-an-zhuang-ruan-jian.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.6-jie-shi-yong-dvd-an-zhuang-ruan-jian.md",
+      "sha256": "aa647372045e013249e306c553038937dd79e3629792688e13fda0bc2c32d0af"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.7-jie-freebsd-jing-xiang-zhan-xian-zhuang.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.7-jie-freebsd-jing-xiang-zhan-xian-zhuang.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.7-jie-freebsd-jing-xiang-zhan-xian-zhuang.md",
+      "sha256": "9e0600627b981d18a1db5e0e8f4523ade450e6f63bc3a628762e815b841c0b64"
+    },
+    "di-8-zhang-ruan-jian-guan-li/di-8.8-jie-zhi-zuo-freebsd-er-jin-zhi-bao-pkg.md": {
+      "source": "di-8-zhang-ruan-jian-guan-li/di-8.8-jie-zhi-zuo-freebsd-er-jin-zhi-bao-pkg.md",
+      "target": "di-8-zhang-ruan-jian-guan-li/di-8.8-jie-zhi-zuo-freebsd-er-jin-zhi-bao-pkg.md",
+      "sha256": "8b65637f9b50988aa4a1a5f9b98963fac6a453a7605b76ba6c887959608ead09"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
