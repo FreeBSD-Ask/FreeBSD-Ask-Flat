@@ -356,6 +356,56 @@
       "target": "di-2-zhang-freebsd-dao-lun/di-2.4-jie-freebsd-jian-shi.md",
       "sha256": "0d3178909c5591f5176d4c1b09dbef682b2dd6a393dc0d7b8e5d3075f446bf4e"
     },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.1-jie-linux-jian-rong-ceng-jia-gou.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.1-jie-linux-jian-rong-ceng-jia-gou.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.1-jie-linux-jian-rong-ceng-jia-gou.md",
+      "sha256": "d658eee7decbebb57507db88d8e62c59ac10e2b147215b61a49fb47e84b4c317"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.10-jie-gu-zhang-pai-chu-yu-wei-jing-shi-yi.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.10-jie-gu-zhang-pai-chu-yu-wei-jing-shi-yi.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.10-jie-gu-zhang-pai-chu-yu-wei-jing-shi-yi.md",
+      "sha256": "66daeb27793b6c2b78fc94d5d2563e9f441e3ea3e3401e65a3f4df50dab7b05c"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.2-jie-rocky-linux-jian-rong-ceng.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.2-jie-rocky-linux-jian-rong-ceng.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.2-jie-rocky-linux-jian-rong-ceng.md",
+      "sha256": "3aa673e9f6a04a25cf8e7436ef2339ac5d938575f914f5bf90e464c934958b6f"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.3-jie-ubuntu-debian-kali-linux-jian-rong-ceng.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.3-jie-ubuntu-debian-kali-linux-jian-rong-ceng.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.3-jie-ubuntu-debian-kali-linux-jian-rong-ceng.md",
+      "sha256": "cceb1cef93b02309e27a743898a378b5a271b8c0526d066db7dc8c7db86f967b"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.4-jie-arch-linux-jian-rong-ceng.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.4-jie-arch-linux-jian-rong-ceng.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.4-jie-arch-linux-jian-rong-ceng.md",
+      "sha256": "05ab4cfecae1cdb4a6bb8bc202a420ccf4a8f78ea35ba7aac9ffd17ca0eba751"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.5-jie-slackware-linux-jian-rong-ceng.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.5-jie-slackware-linux-jian-rong-ceng.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.5-jie-slackware-linux-jian-rong-ceng.md",
+      "sha256": "1bd6118617c0628434957940c4b5026923ca879c86a39cd6c8398bfe3dab016e"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.6-jie-gentoo-linux-jian-rong-ceng.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.6-jie-gentoo-linux-jian-rong-ceng.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.6-jie-gentoo-linux-jian-rong-ceng.md",
+      "sha256": "76f099ade07c91409acd716ec76cca755da47c7ee2ba3a5d1585cf5267bab91d"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.7-jie-wei-xin-linux-ban.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.7-jie-wei-xin-linux-ban.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.7-jie-wei-xin-linux-ban.md",
+      "sha256": "b6a7f27c1610c97fce608f49fd83a376d5f52e6860b54a1e44c8fec85ce98837"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.8-jie-qq-linux-ban.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.8-jie-qq-linux-ban.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.8-jie-qq-linux-ban.md",
+      "sha256": "c858fd7aeb41929e9046d1592b86ec08c06d8dc3ce9cbee781263c84c3cb0d50"
+    },
+    "di-20-zhang-linux-jian-rong-ceng/di-20.9-jie-wps-office-linux-ban.md": {
+      "source": "di-20-zhang-linux-jian-rong-ceng/di-20.9-jie-wps-office-linux-ban.md",
+      "target": "di-20-zhang-linux-jian-rong-ceng/di-20.9-jie-wps-office-linux-ban.md",
+      "sha256": "43f73bc2c9b46d5fe5acc229ac8a298aea2509ec3d47b26f9cfcd25cb9fdc8af"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
