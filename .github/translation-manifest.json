@@ -101,6 +101,16 @@
       "target": "di-11-zhang-x-window-xi-tong/di-11.4-jie-yuan-cheng-zhuo-mian.md",
       "sha256": "f141080c1edd1652966a980664cff6afcff8118b158daff909451da6972eaeb5"
     },
+    "di-12-zhang-wayland-xi-tong/di-12.1-jie-wayland-gai-lun.md": {
+      "source": "di-12-zhang-wayland-xi-tong/di-12.1-jie-wayland-gai-lun.md",
+      "target": "di-12-zhang-wayland-xi-tong/di-12.1-jie-wayland-gai-lun.md",
+      "sha256": "21b4b778a3333776a7b9640630723d57a265eb1c3430bc2605359f3c74555121"
+    },
+    "di-12-zhang-wayland-xi-tong/di-12.2-jie-wayland-xian-shi-guan-li-qi.md": {
+      "source": "di-12-zhang-wayland-xi-tong/di-12.2-jie-wayland-xian-shi-guan-li-qi.md",
+      "target": "di-12-zhang-wayland-xi-tong/di-12.2-jie-wayland-xian-shi-guan-li-qi.md",
+      "sha256": "2d0ad143441fee4089560a9c66b7950ccb4d68e55c9fd3a8a2f61b8f72f22be0"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
