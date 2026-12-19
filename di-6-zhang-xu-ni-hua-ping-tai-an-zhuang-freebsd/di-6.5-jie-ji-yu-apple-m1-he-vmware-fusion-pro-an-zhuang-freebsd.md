@@ -1,4 +1,4 @@
-# 6.5 Installing FreeBSD Based on Apple M1 and VMware Fusion Pro
+# 6.5 Installing FreeBSD on Apple M1 with VMware Fusion Pro
 
 In the environment of macOS 15.7.3 and VMware Fusion Professional 26H1 (25388279), FreeBSD 16.0 can be installed and run normally.
 

@@ -1,4 +1,4 @@
-# 6.4 Installing FreeBSD Based on Apple M1 and Parallels Desktop
+# 6.4 Installing FreeBSD on Apple M1 with Parallels Desktop
 
 In the environment of macOS 15.7.3 and Parallels Desktop 26.3.3 (57507), FreeBSD 16.0's graphical interface, keyboard, and mouse all work normally.
 
