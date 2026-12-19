@@ -236,6 +236,36 @@
       "target": "di-8-zhang-ruan-jian-guan-li/di-8.8-jie-zhi-zuo-freebsd-er-jin-zhi-bao-pkg.md",
       "sha256": "8b65637f9b50988aa4a1a5f9b98963fac6a453a7605b76ba6c887959608ead09"
     },
+    "di-9-zhang-wang-luo-guan-li/di-9.1-jie-ji-suan-ji-wang-luo-ji-chu.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.1-jie-ji-suan-ji-wang-luo-ji-chu.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.1-jie-ji-suan-ji-wang-luo-ji-chu.md",
+      "sha256": "c9509e8e5edeff1516e04999419eb1de2f5debaaca25bd5ac8884a313ae382f2"
+    },
+    "di-9-zhang-wang-luo-guan-li/di-9.2-jie-ji-chu-wang-luo-guan-li.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.2-jie-ji-chu-wang-luo-guan-li.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.2-jie-ji-chu-wang-luo-guan-li.md",
+      "sha256": "ab5dfc46677d397e0b0a2ab968f92293d7f9a0656ee36b1164e706c22427ee5c"
+    },
+    "di-9-zhang-wang-luo-guan-li/di-9.3-jie-wu-xian-wang-luo-guan-li.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.3-jie-wu-xian-wang-luo-guan-li.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.3-jie-wu-xian-wang-luo-guan-li.md",
+      "sha256": "cd3dc6698c70abe8c2cee13da03515dec5f4d435b2aa3ebf2e8e0e3e087804c8"
+    },
+    "di-9-zhang-wang-luo-guan-li/di-9.4-jie-lan-ya.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.4-jie-lan-ya.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.4-jie-lan-ya.md",
+      "sha256": "c8b2cc9aeeaa8f401eee4b8b6f89bfd0b3304a459b3a88ca6ea689fd4c845727"
+    },
+    "di-9-zhang-wang-luo-guan-li/di-9.5-jie-usb-wang-luo-gong-xiang.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.5-jie-usb-wang-luo-gong-xiang.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.5-jie-usb-wang-luo-gong-xiang.md",
+      "sha256": "251dd843f204912b8c908129417a085f563bc2b983f7f0d35a928f950d2c2405"
+    },
+    "di-9-zhang-wang-luo-guan-li/di-9.6-jie-xi-tong-dai-li.md": {
+      "source": "di-9-zhang-wang-luo-guan-li/di-9.6-jie-xi-tong-dai-li.md",
+      "target": "di-9-zhang-wang-luo-guan-li/di-9.6-jie-xi-tong-dai-li.md",
+      "sha256": "e3736c1e47fe8f853e7abb0b2362964b0952de8ce6bc91fbb5d5280a944175d7"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
