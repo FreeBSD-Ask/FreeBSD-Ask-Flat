@@ -166,6 +166,36 @@
       "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.5-jie-ji-yu-apple-m1-he-vmware-fusion-pro-an-zhuang-freebsd.md",
       "sha256": "9774f0b457363c7070cf97a840cf2d2406a67dbceddcdf1398367261f73ec738"
     },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.1-jie-xu-ni-kong-zhi-tai-he-zhong-duan.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.1-jie-xu-ni-kong-zhi-tai-he-zhong-duan.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.1-jie-xu-ni-kong-zhi-tai-he-zhong-duan.md",
+      "sha256": "c5ca06efc54400bdc7e00691a43fd2c75b19f25b1003c4fbf029db6d6f3032a1"
+    },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.2-jie-shell-ji-chu.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.2-jie-shell-ji-chu.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.2-jie-shell-ji-chu.md",
+      "sha256": "5cb1a2e3ee04a3dbbae473e564cc1a122d4746d6682c02f3265c98c9fcc67497"
+    },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.3-jie-qie-huan-shell.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.3-jie-qie-huan-shell.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.3-jie-qie-huan-shell.md",
+      "sha256": "da7f4819d41119da9bf7200e202bc3b71aab3a3c535f135bcc005c1126849dbf"
+    },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.4-jie-ming-ling-xing-ji-chu.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.4-jie-ming-ling-xing-ji-chu.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.4-jie-ming-ling-xing-ji-chu.md",
+      "sha256": "254f93123d53d69f8513beb9f6d0c68bb77a0ab1ed585bf35255ec2cddff23f6"
+    },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.5-jie-wen-ben-bian-ji-qi.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.5-jie-wen-ben-bian-ji-qi.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.5-jie-wen-ben-bian-ji-qi.md",
+      "sha256": "9e99ac9c5e613b66f81f77989202844ee032be878f52ddce17a1a82292dd75ad"
+    },
+    "di-7-zhang-ming-ling-xing-huan-jing/di-7.6-jie-ya-suo-he-jie-ya-suo.md": {
+      "source": "di-7-zhang-ming-ling-xing-huan-jing/di-7.6-jie-ya-suo-he-jie-ya-suo.md",
+      "target": "di-7-zhang-ming-ling-xing-huan-jing/di-7.6-jie-ya-suo-he-jie-ya-suo.md",
+      "sha256": "1c661db50cba80f55e29265e9159020148db5cf1542c4c0d9a48c2567f9d0185"
+    },
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
