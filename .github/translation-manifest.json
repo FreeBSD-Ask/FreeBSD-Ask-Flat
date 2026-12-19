@@ -196,6 +196,31 @@
       "target": "di-14-zhang-duo-mei-ti-he-wai-bu-she-bei/di-14.9-jie-web-liu-lan-qi.md",
       "sha256": "9879849e9b6ba643e07fd38f787134adf22e661f805a4fa91393a6ab050c00cb"
     },
+    "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.1-jie-ben-di-hua-huan-jing-bian-liang.md": {
+      "source": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.1-jie-ben-di-hua-huan-jing-bian-liang.md",
+      "target": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.1-jie-ben-di-hua-huan-jing-bian-liang.md",
+      "sha256": "71a7c575edad78edb521a105daeca152c85716248828f5a6182353855bc792f4"
+    },
+    "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.2-jie-te-ding-yu-yan-de-qu-yu-pei-zhi.md": {
+      "source": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.2-jie-te-ding-yu-yan-de-qu-yu-pei-zhi.md",
+      "target": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.2-jie-te-ding-yu-yan-de-qu-yu-pei-zhi.md",
+      "sha256": "708d2b0bba76940312c10ed552847652b878c47e3047475f85cfe5b2ff789fce"
+    },
+    "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.3-jie-fcitx-shu-ru-fa-kuang-jia.md": {
+      "source": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.3-jie-fcitx-shu-ru-fa-kuang-jia.md",
+      "target": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.3-jie-fcitx-shu-ru-fa-kuang-jia.md",
+      "sha256": "34088388af81b4e5ddcbcd76d8473d95b7d8a5d006d5755bb9183f1b8ab8d25a"
+    },
+    "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.4-jie-ibus-shu-ru-fa-kuang-jia.md": {
+      "source": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.4-jie-ibus-shu-ru-fa-kuang-jia.md",
+      "target": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.4-jie-ibus-shu-ru-fa-kuang-jia.md",
+      "sha256": "8ba04130a778099016ddd135891d4d7b18831296d417d18d242ecab9b6d14820"
+    },
+    "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.5-jie-wu-bi-shu-ru-fa.md": {
+      "source": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.5-jie-wu-bi-shu-ru-fa.md",
+      "target": "di-15-zhang-ben-di-hua-yu-shu-ru-fa/di-15.5-jie-wu-bi-shu-ru-fa.md",
+      "sha256": "bb87af4f21f4fe10f568b6b049d006a15e3b7c5c7dac7dc8d334b78945c80f47"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
