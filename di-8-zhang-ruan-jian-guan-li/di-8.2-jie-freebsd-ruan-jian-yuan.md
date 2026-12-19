@@ -1,4 +1,4 @@
-# 8.2 FreeBSD Software Sources
+# 8.2 FreeBSD Software Repositories
 
 FreeBSD's software sources fall into four categories: pkg binary-package sources, kernel-module sources, PkgBase system sources, and Ports sources. They are configured separately, point to the official servers by default, and users in China usually need to switch to a mirror site to improve download speed.
 
