@@ -556,6 +556,21 @@
       "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.6-jie-ufs-ci-pan-jia-mi.md",
       "sha256": "1c0691b663af297c2fb1782632ad378a22fbfa7ce73f729be67fda363e1dec3a"
     },
+    "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.1-jie-windows-wen-jian-xi-tong.md": {
+      "source": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.1-jie-windows-wen-jian-xi-tong.md",
+      "target": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.1-jie-windows-wen-jian-xi-tong.md",
+      "sha256": "842955c14e243dec1550d99aabb174f40c86832dc38258bbecc0900326719b2c"
+    },
+    "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.2-jie-linux-wen-jian-xi-tong.md": {
+      "source": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.2-jie-linux-wen-jian-xi-tong.md",
+      "target": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.2-jie-linux-wen-jian-xi-tong.md",
+      "sha256": "36c3f6014ff0bac064a90a0f3cc6999ebf14ff5a7b2d1f249328aea557d9b724"
+    },
+    "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.3-jie-macos-wen-jian-xi-tong.md": {
+      "source": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.3-jie-macos-wen-jian-xi-tong.md",
+      "target": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.3-jie-macos-wen-jian-xi-tong.md",
+      "sha256": "740007a50c48695e49b13f1def0556fab57bbb31cd62d52c8682f824216d1f62"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
