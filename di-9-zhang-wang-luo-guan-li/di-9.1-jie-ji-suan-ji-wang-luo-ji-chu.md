@@ -232,7 +232,7 @@ The entries of this example are as follows:
   **Common routing-table flags**
 
   | Flag | Purpose |
-| ---- | ------- |
+  | ---- | ------- |
   | U | Route is usable |
   | H | The route target is a single host |
   | G | Forward any traffic to this destination to this gateway, and the gateway decides how to forward it further |
