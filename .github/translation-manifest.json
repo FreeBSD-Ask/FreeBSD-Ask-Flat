@@ -571,6 +571,31 @@
       "target": "di-26-zhang-qi-ta-wen-jian-xi-tong/di-26.3-jie-macos-wen-jian-xi-tong.md",
       "sha256": "740007a50c48695e49b13f1def0556fab57bbb31cd62d52c8682f824216d1f62"
     },
+    "di-27-zhang-an-quan/di-27.1-jie-xin-xi-an-quan-gai-lun.md": {
+      "source": "di-27-zhang-an-quan/di-27.1-jie-xin-xi-an-quan-gai-lun.md",
+      "target": "di-27-zhang-an-quan/di-27.1-jie-xin-xi-an-quan-gai-lun.md",
+      "sha256": "c00aa0c7c34f6da74ae05fa6aae2841b10e1408a6f61aef04a935501ad816bba"
+    },
+    "di-27-zhang-an-quan/di-27.2-jie-zhang-hu-ren-zheng-an-quan.md": {
+      "source": "di-27-zhang-an-quan/di-27.2-jie-zhang-hu-ren-zheng-an-quan.md",
+      "target": "di-27-zhang-an-quan/di-27.2-jie-zhang-hu-ren-zheng-an-quan.md",
+      "sha256": "d322f7254a96a2841c28687f9c410f480d6fe89f637daa51bb55b8bf2e8783e6"
+    },
+    "di-27-zhang-an-quan/di-27.3-jie-zi-yuan-xian-zhi.md": {
+      "source": "di-27-zhang-an-quan/di-27.3-jie-zi-yuan-xian-zhi.md",
+      "target": "di-27-zhang-an-quan/di-27.3-jie-zi-yuan-xian-zhi.md",
+      "sha256": "08ca541c3fece2633e6a00ca3afb5f9d1c8904fe888870c9bbb29ae9c720f42f"
+    },
+    "di-27-zhang-an-quan/di-27.4-jie-an-quan-deng-ji.md": {
+      "source": "di-27-zhang-an-quan/di-27.4-jie-an-quan-deng-ji.md",
+      "target": "di-27-zhang-an-quan/di-27.4-jie-an-quan-deng-ji.md",
+      "sha256": "89bf4953aaa830a1ccd61a9280c117f819ee04f31efc412b05b3204dc0e3cbec"
+    },
+    "di-27-zhang-an-quan/di-27.5-jie-openssl.md": {
+      "source": "di-27-zhang-an-quan/di-27.5-jie-openssl.md",
+      "target": "di-27-zhang-an-quan/di-27.5-jie-openssl.md",
+      "sha256": "e02800116214725a02e281e10f848d6c574a2c534db69e4668e40d36556777d8"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
