@@ -3,7 +3,7 @@
   "source": {
     "repo": "FreeBSD-Ask/FreeBSD-Ask",
     "commit": "66268b11",
-    "synced_at": "2026-12-18"
+    "synced_at": "2026-12-19"
   },
   "files": {
     "AGENTS.md": {
@@ -140,6 +140,31 @@
       "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.4-jie-zai-windows-zhong-jiang-usb-qi-dong-pan-hui-fu-wei-pu-tong-cun-chu-she-bei.md",
       "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.4-jie-zai-windows-zhong-jiang-usb-qi-dong-pan-hui-fu-wei-pu-tong-cun-chu-she-bei.md",
       "sha256": "2587bd67e83c3e74910c6c6f1dc670bbf1a9e4a533fff37505908b1d0b0f421a"
+    },
+    "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.1-jie-shi-yong-vmware-workstation-pro-an-zhuang-freebsd.md": {
+      "source": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.1-jie-shi-yong-vmware-workstation-pro-an-zhuang-freebsd.md",
+      "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.1-jie-shi-yong-vmware-workstation-pro-an-zhuang-freebsd.md",
+      "sha256": "53b9cb4de68a9b91c822198d58a735ce2b028b2e114510c239f13cf2953a6684"
+    },
+    "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.2-jie-shi-yong-virtualbox-an-zhuang-freebsd.md": {
+      "source": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.2-jie-shi-yong-virtualbox-an-zhuang-freebsd.md",
+      "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.2-jie-shi-yong-virtualbox-an-zhuang-freebsd.md",
+      "sha256": "d6fa22018a9989919db03de66ce2ea5065e4c32b66b1275cb341f6d7123a7d31"
+    },
+    "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.3-jie-shi-yong-hyper-v-an-zhuang-freebsd.md": {
+      "source": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.3-jie-shi-yong-hyper-v-an-zhuang-freebsd.md",
+      "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.3-jie-shi-yong-hyper-v-an-zhuang-freebsd.md",
+      "sha256": "ffdfcf934aed6d61ecab1553755c966422b12a69fa0c5f174ce8e096378248c1"
+    },
+    "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.4-jie-ji-yu-apple-m1-he-parallels-desktop-an-zhuang-freebsd.md": {
+      "source": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.4-jie-ji-yu-apple-m1-he-parallels-desktop-an-zhuang-freebsd.md",
+      "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.4-jie-ji-yu-apple-m1-he-parallels-desktop-an-zhuang-freebsd.md",
+      "sha256": "8ac056017c471f6143cf2b28290e9e8fb55ca9bb1b81b7209391f70cd7002a35"
+    },
+    "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.5-jie-ji-yu-apple-m1-he-vmware-fusion-pro-an-zhuang-freebsd.md": {
+      "source": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.5-jie-ji-yu-apple-m1-he-vmware-fusion-pro-an-zhuang-freebsd.md",
+      "target": "di-6-zhang-xu-ni-hua-ping-tai-an-zhuang-freebsd/di-6.5-jie-ji-yu-apple-m1-he-vmware-fusion-pro-an-zhuang-freebsd.md",
+      "sha256": "9774f0b457363c7070cf97a840cf2d2406a67dbceddcdf1398367261f73ec738"
     },
     "mu-lu.md": {
       "source": "mu-lu.md",
