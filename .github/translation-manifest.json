@@ -246,6 +246,26 @@
       "target": "di-16-zhang-xi-tong-yin-dao/di-16.5-jie-guan-li-freebsd-zhong-de-fu-wu.md",
       "sha256": "1e00b42b6cd41d3b4ecef1efedd1e5aedd90b79c6cc9df2d3eb28f6a281146c1"
     },
+    "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.1-jie-yong-hu-he-ji-ben-zhang-hu-guan-li.md": {
+      "source": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.1-jie-yong-hu-he-ji-ben-zhang-hu-guan-li.md",
+      "target": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.1-jie-yong-hu-he-ji-ben-zhang-hu-guan-li.md",
+      "sha256": "2b981ce2d9dcaa770346ca2225dba1053fbb98898ea1e86d907ed01319a28974"
+    },
+    "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.2-jie-quan-xian.md": {
+      "source": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.2-jie-quan-xian.md",
+      "target": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.2-jie-quan-xian.md",
+      "sha256": "03e82e2769d64e3718e18d54a235c89a4bdcd1c0fd7f75ac5938c233200d8ecd"
+    },
+    "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.3-jie-yong-hu-fen-ji.md": {
+      "source": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.3-jie-yong-hu-fen-ji.md",
+      "target": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.3-jie-yong-hu-fen-ji.md",
+      "sha256": "30956d03d284423cda17a79e364b68d98f31a2dc32373be3d95ab79c3c15a8f5"
+    },
+    "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.4-jie-quan-xian-ti-sheng-gong-ju.md": {
+      "source": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.4-jie-quan-xian-ti-sheng-gong-ju.md",
+      "target": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.4-jie-quan-xian-ti-sheng-gong-ju.md",
+      "sha256": "c56cf0c43085f9d34ae4385616b6f963511b6b3587a7c1f8d87ec73c285340be"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
