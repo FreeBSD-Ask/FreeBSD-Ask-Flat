@@ -526,6 +526,36 @@
       "target": "di-24-zhang-zfs-wen-jian-xi-tong/di-24.9-jie-zfs-qi-dong-huan-jing.md",
       "sha256": "84a45257483f2f66757463c5546e1c60567bfbda4d2f477b4bb4d8b4096fec16"
     },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.1-jie-ufs-wen-jian-xi-tong-gai-shu.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.1-jie-ufs-wen-jian-xi-tong-gai-shu.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.1-jie-ufs-wen-jian-xi-tong-gai-shu.md",
+      "sha256": "d664c7de2b12795c6aeb34099e9cc019e7a2aced7948b69cc7c494dce8a9607e"
+    },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.2-jie-tian-jia-ufs-ci-pan.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.2-jie-tian-jia-ufs-ci-pan.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.2-jie-tian-jia-ufs-ci-pan.md",
+      "sha256": "857af95a1da6b19ed3c53bc0fd9c8c2e2dcc989bc03e629ea92e117d679e76e5"
+    },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.3-jie-ufs-ci-pan-kuo-zhan.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.3-jie-ufs-ci-pan-kuo-zhan.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.3-jie-ufs-ci-pan-kuo-zhan.md",
+      "sha256": "ffd0d81dfbefa5bcfc808359c7695ab644da74d3736236ab33ff304842513432"
+    },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.4-jie-ufs-ci-pan-kuai-zhao.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.4-jie-ufs-ci-pan-kuai-zhao.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.4-jie-ufs-ci-pan-kuai-zhao.md",
+      "sha256": "2e5d2a8696d82b0bb891980657b428ada62b98fd6287a2879953b577dc1c6daa"
+    },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.5-jie-ufs-ci-pan-pei-e.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.5-jie-ufs-ci-pan-pei-e.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.5-jie-ufs-ci-pan-pei-e.md",
+      "sha256": "426c1dd012b04676f20b2717794ad91cacfe0cd324d0531a6ffcd147c87e7a58"
+    },
+    "di-25-zhang-ufs-wen-jian-xi-tong/di-25.6-jie-ufs-ci-pan-jia-mi.md": {
+      "source": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.6-jie-ufs-ci-pan-jia-mi.md",
+      "target": "di-25-zhang-ufs-wen-jian-xi-tong/di-25.6-jie-ufs-ci-pan-jia-mi.md",
+      "sha256": "1c0691b663af297c2fb1782632ad378a22fbfa7ce73f729be67fda363e1dec3a"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
