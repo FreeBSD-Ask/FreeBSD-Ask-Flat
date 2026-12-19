@@ -266,6 +266,51 @@
       "target": "di-17-zhang-yong-hu-zhang-hu-yu-quan-xian/di-17.4-jie-quan-xian-ti-sheng-gong-ju.md",
       "sha256": "c56cf0c43085f9d34ae4385616b6f963511b6b3587a7c1f8d87ec73c285340be"
     },
+    "di-18-zhang-xi-tong-guan-li/di-18.1-jie-xi-tong-mu-lu-jie-gou.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.1-jie-xi-tong-mu-lu-jie-gou.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.1-jie-xi-tong-mu-lu-jie-gou.md",
+      "sha256": "992ca3e03f69f097707746909982b970b982d4f20e289c678b6ef950435a8555"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.2-jie-bsdconfig.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.2-jie-bsdconfig.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.2-jie-bsdconfig.md",
+      "sha256": "2fae3292caa0d22a542fc5a7201111c7ba23390cde4819b2a93b9664f3c5d6de"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.3-jie-openssh.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.3-jie-openssh.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.3-jie-openssh.md",
+      "sha256": "a766c84a8e4ae624cc14cb5d25d0ad12ab19a295ee3addfab26afcf24cf9b9c5"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.4-jie-she-bei-zi-yuan-ti-shi.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.4-jie-she-bei-zi-yuan-ti-shi.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.4-jie-she-bei-zi-yuan-ti-shi.md",
+      "sha256": "3c776ff9cd52ffe39c5d27d9183ef8d4bb4c87158176746713b526d69e64d73e"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.5-jie-cron-he-periodic.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.5-jie-cron-he-periodic.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.5-jie-cron-he-periodic.md",
+      "sha256": "be7111514d1f2f88306353afec9099aa169e3a79cf005cf2dafb9ea46c611f88"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.6-jie-xi-tong-ri-zhi-guan-li.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.6-jie-xi-tong-ri-zhi-guan-li.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.6-jie-xi-tong-ri-zhi-guan-li.md",
+      "sha256": "c2162fbbea593216ab63f441f860836c8a4caaa11564afa11870298a28f24e2c"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.7-jie-sysctl-gong-ju.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.7-jie-sysctl-gong-ju.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.7-jie-sysctl-gong-ju.md",
+      "sha256": "2a58eedf1df4c2b86a76aa68831475278dd6be4abb506942b8dd306e9a45309f"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.8-jie-ntp-shi-jian-tong-bu-yu-shi-qu.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.8-jie-ntp-shi-jian-tong-bu-yu-shi-qu.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.8-jie-ntp-shi-jian-tong-bu-yu-shi-qu.md",
+      "sha256": "da417442e970e9c2369d5a71e806f2f8bb4fc692b4c1eb770bd6b9139104ff20"
+    },
+    "di-18-zhang-xi-tong-guan-li/di-18.9-jie-live-jing-xiang-yu-xi-tong-hui-fu.md": {
+      "source": "di-18-zhang-xi-tong-guan-li/di-18.9-jie-live-jing-xiang-yu-xi-tong-hui-fu.md",
+      "target": "di-18-zhang-xi-tong-guan-li/di-18.9-jie-live-jing-xiang-yu-xi-tong-hui-fu.md",
+      "sha256": "401b05c5fc82a43eab9a13482a0c4c3deb45dc85278565e3fc159d48dbd93772"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
