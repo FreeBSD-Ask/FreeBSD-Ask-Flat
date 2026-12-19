@@ -81,6 +81,26 @@
       "target": "di-10-zhang-xian-ka-qu-dong/di-10.4-jie-nvidia-xian-ka-qu-dong.md",
       "sha256": "b302f349bf87c273e1a68e916ea4daf37f5c6e2d2e40c42e72ad4f39bd5377ae"
     },
+    "di-11-zhang-x-window-xi-tong/di-11.1-jie-x-window-xi-tong-gai-lun.md": {
+      "source": "di-11-zhang-x-window-xi-tong/di-11.1-jie-x-window-xi-tong-gai-lun.md",
+      "target": "di-11-zhang-x-window-xi-tong/di-11.1-jie-x-window-xi-tong-gai-lun.md",
+      "sha256": "364e2194cf6663d0426d54be2d1de90d93d9829d14de41cec4a905ba2310d88f"
+    },
+    "di-11-zhang-x-window-xi-tong/di-11.2-jie-xian-shi-guan-li-qi.md": {
+      "source": "di-11-zhang-x-window-xi-tong/di-11.2-jie-xian-shi-guan-li-qi.md",
+      "target": "di-11-zhang-x-window-xi-tong/di-11.2-jie-xian-shi-guan-li-qi.md",
+      "sha256": "551d0a4af4ed2311dd3e6a37fe2cf2f48c85e5be3e3158fcb673626d46a04c84"
+    },
+    "di-11-zhang-x-window-xi-tong/di-11.3-jie-xi-tong-zi-ti.md": {
+      "source": "di-11-zhang-x-window-xi-tong/di-11.3-jie-xi-tong-zi-ti.md",
+      "target": "di-11-zhang-x-window-xi-tong/di-11.3-jie-xi-tong-zi-ti.md",
+      "sha256": "542661cba88e572b166b02c4032f406e738c4582c224da12733ba30e22086495"
+    },
+    "di-11-zhang-x-window-xi-tong/di-11.4-jie-yuan-cheng-zhuo-mian.md": {
+      "source": "di-11-zhang-x-window-xi-tong/di-11.4-jie-yuan-cheng-zhuo-mian.md",
+      "target": "di-11-zhang-x-window-xi-tong/di-11.4-jie-yuan-cheng-zhuo-mian.md",
+      "sha256": "f141080c1edd1652966a980664cff6afcff8118b158daff909451da6972eaeb5"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
