@@ -311,6 +311,31 @@
       "target": "di-18-zhang-xi-tong-guan-li/di-18.9-jie-live-jing-xiang-yu-xi-tong-hui-fu.md",
       "sha256": "401b05c5fc82a43eab9a13482a0c4c3deb45dc85278565e3fc159d48dbd93772"
     },
+    "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.1-jie-shi-yong-freebsd-update-geng-xin-freebsd.md": {
+      "source": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.1-jie-shi-yong-freebsd-update-geng-xin-freebsd.md",
+      "target": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.1-jie-shi-yong-freebsd-update-geng-xin-freebsd.md",
+      "sha256": "a0d9a4242e63ddc4242b87c0ca45f846cf3f1ed393065a6f3419f4da529f7dce"
+    },
+    "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.2-jie-shi-yong-yuan-dai-ma-geng-xin-freebsd.md": {
+      "source": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.2-jie-shi-yong-yuan-dai-ma-geng-xin-freebsd.md",
+      "target": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.2-jie-shi-yong-yuan-dai-ma-geng-xin-freebsd.md",
+      "sha256": "deaee21f8d7c8586287b2e9e5f9731cf75c719fc433202055d3eb01a26590cb4"
+    },
+    "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.3-jie-shi-yong-pkgbase-geng-xin-ji-ben-xi-tong.md": {
+      "source": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.3-jie-shi-yong-pkgbase-geng-xin-ji-ben-xi-tong.md",
+      "target": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.3-jie-shi-yong-pkgbase-geng-xin-ji-ben-xi-tong.md",
+      "sha256": "e3ffab3c9b13b9246beb6bb314a1ad4edac254e7246dc86f99fccfbe883066aa"
+    },
+    "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.4-jie-tong-guo-zfs-qi-dong-huan-jing-shi-xian-duo-ban-ben-gong-cun.md": {
+      "source": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.4-jie-tong-guo-zfs-qi-dong-huan-jing-shi-xian-duo-ban-ben-gong-cun.md",
+      "target": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.4-jie-tong-guo-zfs-qi-dong-huan-jing-shi-xian-duo-ban-ben-gong-cun.md",
+      "sha256": "401a358bcd8dba61604e1f46b746d000628df973c7d615d712b4855327da5fb8"
+    },
+    "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.5-jie-shi-yong-pkgbase-kua-ban-ben-sheng-ji.md": {
+      "source": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.5-jie-shi-yong-pkgbase-kua-ban-ben-sheng-ji.md",
+      "target": "di-19-zhang-freebsd-xi-tong-geng-xin/di-19.5-jie-shi-yong-pkgbase-kua-ban-ben-sheng-ji.md",
+      "sha256": "5cb997e667422d5b70bf683bcf168534ed69b177ed1766196ce0817c96eeab72"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
