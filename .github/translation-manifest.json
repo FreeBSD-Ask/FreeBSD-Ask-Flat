@@ -406,6 +406,36 @@
       "target": "di-20-zhang-linux-jian-rong-ceng/di-20.9-jie-wps-office-linux-ban.md",
       "sha256": "43f73bc2c9b46d5fe5acc229ac8a298aea2509ec3d47b26f9cfcd25cb9fdc8af"
     },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.1-jie-an-zhuang-shuang-xi-tong-xian-an-zhuang-freebsd.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.1-jie-an-zhuang-shuang-xi-tong-xian-an-zhuang-freebsd.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.1-jie-an-zhuang-shuang-xi-tong-xian-an-zhuang-freebsd.md",
+      "sha256": "6f7713635b9c887004c494422e54ce66483ed49f4769d2326f281e818a9c716c"
+    },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.2-jie-an-zhuang-shuang-xi-tong-hou-an-zhuang-freebsd.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.2-jie-an-zhuang-shuang-xi-tong-hou-an-zhuang-freebsd.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.2-jie-an-zhuang-shuang-xi-tong-hou-an-zhuang-freebsd.md",
+      "sha256": "8d159d2604b1bb73f50df4f6fb06f0a47432fcc623454cbc3ecd5536c313f332"
+    },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.3-jie-teng-xun-yun-qing-liang-yun-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.3-jie-teng-xun-yun-qing-liang-yun-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.3-jie-teng-xun-yun-qing-liang-yun-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md",
+      "sha256": "15a5eaac3ed24deb79046da9121ad94f9cd92b2ab2987058d81f36b9415864af"
+    },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.4-jie-kvm-qemu-deng-ping-tai-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.4-jie-kvm-qemu-deng-ping-tai-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.4-jie-kvm-qemu-deng-ping-tai-an-zhuang-freebsd-chuan-tong-yin-dao-he-mbr-fen-qu-biao.md",
+      "sha256": "bc85e19deee44948ddbc61ee425e6c3655d61dbadc6c48fa347ac00caede0177"
+    },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.5-jie-a-li-yun-qing-liang-ying-yong-fu-wu-qi-an-zhuang-freebsd-uefi-he-gpt-fen-qu-biao.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.5-jie-a-li-yun-qing-liang-ying-yong-fu-wu-qi-an-zhuang-freebsd-uefi-he-gpt-fen-qu-biao.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.5-jie-a-li-yun-qing-liang-ying-yong-fu-wu-qi-an-zhuang-freebsd-uefi-he-gpt-fen-qu-biao.md",
+      "sha256": "ebfdd2fd1200338ffebcd80334c325897838dc6723811fac2a6fb431f5f67d20"
+    },
+    "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.6-jie-qemu-an-zhuang-risc-v-freebsd-ji-yu-x86-windows-zhu-ji.md": {
+      "source": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.6-jie-qemu-an-zhuang-risc-v-freebsd-ji-yu-x86-windows-zhu-ji.md",
+      "target": "di-21-zhang-freebsd-gao-ji-an-zhuang/di-21.6-jie-qemu-an-zhuang-risc-v-freebsd-ji-yu-x86-windows-zhu-ji.md",
+      "sha256": "632506787228fdf8d5754dfa016a444de5bb9ff6fafd05dc507da9cd765c8e72"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
