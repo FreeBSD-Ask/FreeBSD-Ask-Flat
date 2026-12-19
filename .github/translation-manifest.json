@@ -616,6 +616,36 @@
       "target": "di-28-zhang-an-quan-shen-ji/di-28.4-jie-qiang-zhi-fang-wen-kong-zhi-kuang-jia-mac-kuang-jia.md",
       "sha256": "2632f9be6977431ddf1b100856effbf2ec835514b563c141f3ee603e020aa549"
     },
+    "di-29-zhang-fang-huo-qiang/di-29.1-jie-fang-huo-qiang-gai-lun.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.1-jie-fang-huo-qiang-gai-lun.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.1-jie-fang-huo-qiang-gai-lun.md",
+      "sha256": "50a718792e99b118a8a900d30500407dc241061400d5510fe76c163c2c50e1e9"
+    },
+    "di-29-zhang-fang-huo-qiang/di-29.2-jie-ipfirewall-ipfw.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.2-jie-ipfirewall-ipfw.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.2-jie-ipfirewall-ipfw.md",
+      "sha256": "b2d9fbb7968a07ea146a533a3978d87d79cadf3983fd085cffcdef26da93f813"
+    },
+    "di-29-zhang-fang-huo-qiang/di-29.3-jie-ipfilter-ipf.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.3-jie-ipfilter-ipf.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.3-jie-ipfilter-ipf.md",
+      "sha256": "a99526d397b7b1c4c256c7eb0597ec25c26e0823e847b0f4c6568351bccd84ba"
+    },
+    "di-29-zhang-fang-huo-qiang/di-29.4-jie-packet-filter-pf.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.4-jie-packet-filter-pf.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.4-jie-packet-filter-pf.md",
+      "sha256": "e9c66a344ca13df8be19175a84e9670ef16f7aea55b57665a49866c86943cc11"
+    },
+    "di-29-zhang-fang-huo-qiang/di-29.5-jie-fail2ban-ji-yu-ipfw-pf-yu-ipf.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.5-jie-fail2ban-ji-yu-ipfw-pf-yu-ipf.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.5-jie-fail2ban-ji-yu-ipfw-pf-yu-ipf.md",
+      "sha256": "fbff146ce6388c4a2b21a483caab019acd31a812e36e3083f45149c1bffb9504"
+    },
+    "di-29-zhang-fang-huo-qiang/di-29.6-jie-blocklistd.md": {
+      "source": "di-29-zhang-fang-huo-qiang/di-29.6-jie-blocklistd.md",
+      "target": "di-29-zhang-fang-huo-qiang/di-29.6-jie-blocklistd.md",
+      "sha256": "447fca121301b8903251f6ff6d5b64b62fd817a37e7788369be42f7f6d9a5d5d"
+    },
     "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md": {
       "source": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.1-jie-qiao-zhi-bei-ke-lai-yu-bsd-wen-hua-chuan-tong.md",
