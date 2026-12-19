@@ -61,6 +61,26 @@
       "target": "di-1-zhang-freebsd-chu-jian/di-1.4-jie-shen-me-shi-freebsd.md",
       "sha256": "059907ecf7b4171efd819bed3e414e4cdd43758554dbb5dc373a92337a5de688"
     },
+    "di-10-zhang-xian-ka-qu-dong/di-10.1-jie-xian-ka-qu-dong-gai-lun.md": {
+      "source": "di-10-zhang-xian-ka-qu-dong/di-10.1-jie-xian-ka-qu-dong-gai-lun.md",
+      "target": "di-10-zhang-xian-ka-qu-dong/di-10.1-jie-xian-ka-qu-dong-gai-lun.md",
+      "sha256": "7c288907f7ceba1e5a09826767ef8d4884a34139e72b400161f8d18e9ef1f8be"
+    },
+    "di-10-zhang-xian-ka-qu-dong/di-10.2-jie-intel-xian-ka-qu-dong.md": {
+      "source": "di-10-zhang-xian-ka-qu-dong/di-10.2-jie-intel-xian-ka-qu-dong.md",
+      "target": "di-10-zhang-xian-ka-qu-dong/di-10.2-jie-intel-xian-ka-qu-dong.md",
+      "sha256": "40da407a40317074e4c1ec3ca176f2d577aa988d6cc420b090cce00d8177d646"
+    },
+    "di-10-zhang-xian-ka-qu-dong/di-10.3-jie-amd-xian-ka-qu-dong.md": {
+      "source": "di-10-zhang-xian-ka-qu-dong/di-10.3-jie-amd-xian-ka-qu-dong.md",
+      "target": "di-10-zhang-xian-ka-qu-dong/di-10.3-jie-amd-xian-ka-qu-dong.md",
+      "sha256": "72fe74b916809e0e2271766923cab8ade51b8d860dc6c52003a2139719cea99b"
+    },
+    "di-10-zhang-xian-ka-qu-dong/di-10.4-jie-nvidia-xian-ka-qu-dong.md": {
+      "source": "di-10-zhang-xian-ka-qu-dong/di-10.4-jie-nvidia-xian-ka-qu-dong.md",
+      "target": "di-10-zhang-xian-ka-qu-dong/di-10.4-jie-nvidia-xian-ka-qu-dong.md",
+      "sha256": "b302f349bf87c273e1a68e916ea4daf37f5c6e2d2e40c42e72ad4f39bd5377ae"
+    },
     "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md": {
       "source": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
       "target": "di-2-zhang-freebsd-dao-lun/di-2.1-jie-freebsd-li-xiang-xian-shi-yu-zhong-dao.md",
