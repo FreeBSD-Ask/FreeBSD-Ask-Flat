@@ -671,6 +671,21 @@
       "target": "di-3-zhang-bsd-wen-hua-yu-bsd-fa-xing-ban-gai-lun/di-3.5-jie-dragonfly-bsd-gai-lun.md",
       "sha256": "0a34e1bdce18f78f401246555af6dac87dc75dea91eaf9635559e1695e1baad7"
     },
+    "di-30-zhang-jail-rong-qi-guan-li/di-30.1-jie-jail-ji-chu.md": {
+      "source": "di-30-zhang-jail-rong-qi-guan-li/di-30.1-jie-jail-ji-chu.md",
+      "target": "di-30-zhang-jail-rong-qi-guan-li/di-30.1-jie-jail-ji-chu.md",
+      "sha256": "f322f18714d128d4f530539475e06ce21a90a302dbf3e8bd9b0106ca687a3642"
+    },
+    "di-30-zhang-jail-rong-qi-guan-li/di-30.2-jie-hou-jail-thick-jail.md": {
+      "source": "di-30-zhang-jail-rong-qi-guan-li/di-30.2-jie-hou-jail-thick-jail.md",
+      "target": "di-30-zhang-jail-rong-qi-guan-li/di-30.2-jie-hou-jail-thick-jail.md",
+      "sha256": "837b238ef39694f0dcb041edefb9ca4374fda7d967017d19ef2f92a5c3a9c471"
+    },
+    "di-30-zhang-jail-rong-qi-guan-li/di-30.3-jie-qjail.md": {
+      "source": "di-30-zhang-jail-rong-qi-guan-li/di-30.3-jie-qjail.md",
+      "target": "di-30-zhang-jail-rong-qi-guan-li/di-30.3-jie-qjail.md",
+      "sha256": "81ed6eb186794b91e3285d601db4de32f17c6d0e654ce4152e42af144a860755"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
