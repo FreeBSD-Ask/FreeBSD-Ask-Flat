@@ -996,6 +996,41 @@
       "target": "di-41-zhang-kai-fa-gong-ju/di-41.4-jie-dtrace.md",
       "sha256": "05980c07e9546a9e0aff502c2f8017733d821e539d3a6985ef7e933b41de47c9"
     },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.1-jie-shu-mei-pai-freebsd-an-zhuang.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.1-jie-shu-mei-pai-freebsd-an-zhuang.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.1-jie-shu-mei-pai-freebsd-an-zhuang.md",
+      "sha256": "0eb87b83b3a2c139845d05eee3d31a500ef4464c20eb7573a3bf8c3d6b7ba09b"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.2-jie-shu-mei-pai-freebsd-shi-yong.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.2-jie-shu-mei-pai-freebsd-shi-yong.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.2-jie-shu-mei-pai-freebsd-shi-yong.md",
+      "sha256": "20736442b59be529179bf98e3027b4e56e9e69716ceb88533bc0960e6412086a"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.3-jie-shu-mei-pai-linux-jian-rong-ceng.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.3-jie-shu-mei-pai-linux-jian-rong-ceng.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.3-jie-shu-mei-pai-linux-jian-rong-ceng.md",
+      "sha256": "9e41be7c3b9f36e927b27aec2db9b451c5405c28714ace2320def665a2642fc4"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.4-jie-radxa-x4-x86-kai-fa-ban.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.4-jie-radxa-x4-x86-kai-fa-ban.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.4-jie-radxa-x4-x86-kai-fa-ban.md",
+      "sha256": "7dc3460c4ca53fecd38daea1b74534d9a421856dec7f6064cd90a616d71d403f"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.5-jie-stm32-kai-fa-huan-jing.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.5-jie-stm32-kai-fa-huan-jing.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.5-jie-stm32-kai-fa-huan-jing.md",
+      "sha256": "f16fcfcd5191c35594f36e80ce2a7f1376127922b021d1737f7e5caaee00d694"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.6-jie-esp-idf-kai-fa-huan-jing.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.6-jie-esp-idf-kai-fa-huan-jing.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.6-jie-esp-idf-kai-fa-huan-jing.md",
+      "sha256": "a9f0173fd5cf51af1e67b07a45aa007e018fecd9459385a08ac6a39d969f837d"
+    },
+    "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.7-jie-arduino-kai-fa-huan-jing.md": {
+      "source": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.7-jie-arduino-kai-fa-huan-jing.md",
+      "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.7-jie-arduino-kai-fa-huan-jing.md",
+      "sha256": "90c14aaf900796741ae4057087addab150bb53b5c81d7cf188950b6511da0c79"
+    },
     "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md": {
       "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
       "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
