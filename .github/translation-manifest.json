@@ -736,6 +736,31 @@
       "target": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.4-jie-zai-freebsd-shang-an-zhuang-virtualbox.md",
       "sha256": "ec59703c9df7ee812e1e2dd0045154f62e8775ce6e8b58d73fe25497acd8eba5"
     },
+    "di-33-zhang-shu-ju-ku-guan-li/di-33.1-jie-shu-ju-ku-gai-lun.md": {
+      "source": "di-33-zhang-shu-ju-ku-guan-li/di-33.1-jie-shu-ju-ku-gai-lun.md",
+      "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.1-jie-shu-ju-ku-gai-lun.md",
+      "sha256": "601ea2730370850f40b9a5970a54e26ad8067ee285ef3e03fc73231e24d716bf"
+    },
+    "di-33-zhang-shu-ju-ku-guan-li/di-33.2-jie-postgresql.md": {
+      "source": "di-33-zhang-shu-ju-ku-guan-li/di-33.2-jie-postgresql.md",
+      "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.2-jie-postgresql.md",
+      "sha256": "3db599d71839452299285fa807aaf821e1b8023c695a639f5de960aeab220ad2"
+    },
+    "di-33-zhang-shu-ju-ku-guan-li/di-33.3-jie-pgadmin4.md": {
+      "source": "di-33-zhang-shu-ju-ku-guan-li/di-33.3-jie-pgadmin4.md",
+      "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.3-jie-pgadmin4.md",
+      "sha256": "4bc57148ded20a6bb55cf6ec96e59cc940f7f2081d3d3068da5dfe8a6cc1b8f8"
+    },
+    "di-33-zhang-shu-ju-ku-guan-li/di-33.4-jie-mysql.md": {
+      "source": "di-33-zhang-shu-ju-ku-guan-li/di-33.4-jie-mysql.md",
+      "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.4-jie-mysql.md",
+      "sha256": "607fc0f58b2fdc15a214cf4daeffd36e535e151db14243faaf2cb508f44c2420"
+    },
+    "di-33-zhang-shu-ju-ku-guan-li/di-33.5-jie-mongodb.md": {
+      "source": "di-33-zhang-shu-ju-ku-guan-li/di-33.5-jie-mongodb.md",
+      "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.5-jie-mongodb.md",
+      "sha256": "78f97d99a0e3e172ee47bb31f0c117837a9c5ef7605ef42d30380d5caf2189fa"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
