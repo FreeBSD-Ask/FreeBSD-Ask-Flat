@@ -3,7 +3,7 @@
   "source": {
     "repo": "FreeBSD-Ask/FreeBSD-Ask",
     "commit": "66268b11",
-    "synced_at": "2026-12-19"
+    "synced_at": "2026-12-20"
   },
   "files": {
     "AGENTS.md": {
@@ -685,6 +685,36 @@
       "source": "di-30-zhang-jail-rong-qi-guan-li/di-30.3-jie-qjail.md",
       "target": "di-30-zhang-jail-rong-qi-guan-li/di-30.3-jie-qjail.md",
       "sha256": "81ed6eb186794b91e3285d601db4de32f17c6d0e654ce4152e42af144a860755"
+    },
+    "di-31-zhang-linux-jail/di-31.1-jie-linux-jail-ji-chu.md": {
+      "source": "di-31-zhang-linux-jail/di-31.1-jie-linux-jail-ji-chu.md",
+      "target": "di-31-zhang-linux-jail/di-31.1-jie-linux-jail-ji-chu.md",
+      "sha256": "69151f62c943a94a308c3432175c3cb59fd67752f312feec5de9faa4d332f0b5"
+    },
+    "di-31-zhang-linux-jail/di-31.2-jie-debian-jail.md": {
+      "source": "di-31-zhang-linux-jail/di-31.2-jie-debian-jail.md",
+      "target": "di-31-zhang-linux-jail/di-31.2-jie-debian-jail.md",
+      "sha256": "e6cf5047f51eec603c3b0f3023588e7215cb7f0b6a0fe48414a2dcb4255a9883"
+    },
+    "di-31-zhang-linux-jail/di-31.3-jie-ubuntu-jail.md": {
+      "source": "di-31-zhang-linux-jail/di-31.3-jie-ubuntu-jail.md",
+      "target": "di-31-zhang-linux-jail/di-31.3-jie-ubuntu-jail.md",
+      "sha256": "be903a5feca2e3744a3388b96cd3b3bb53f1da8efaeb71c2b5ec37b702f4be57"
+    },
+    "di-31-zhang-linux-jail/di-31.4-jie-antix-linux-jail.md": {
+      "source": "di-31-zhang-linux-jail/di-31.4-jie-antix-linux-jail.md",
+      "target": "di-31-zhang-linux-jail/di-31.4-jie-antix-linux-jail.md",
+      "sha256": "c0454b5cf378408ec5f4513103f2c66eb0a1e4593c33b3ac82b13ecdc178262b"
+    },
+    "di-31-zhang-linux-jail/di-31.5-jie-alpine-jail.md": {
+      "source": "di-31-zhang-linux-jail/di-31.5-jie-alpine-jail.md",
+      "target": "di-31-zhang-linux-jail/di-31.5-jie-alpine-jail.md",
+      "sha256": "5d022461781990f75ec7b0ced0a2cea1166274c17433eccbb7299e20148c7a66"
+    },
+    "di-31-zhang-linux-jail/di-31.6-jie-linux-jail-zhong-de-gui.md": {
+      "source": "di-31-zhang-linux-jail/di-31.6-jie-linux-jail-zhong-de-gui.md",
+      "target": "di-31-zhang-linux-jail/di-31.6-jie-linux-jail-zhong-de-gui.md",
+      "sha256": "43963c90a766600c423565915d442d6a406e326fee4f0b89f1650d28ead727cd"
     },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
