@@ -716,6 +716,26 @@
       "target": "di-31-zhang-linux-jail/di-31.6-jie-linux-jail-zhong-de-gui.md",
       "sha256": "43963c90a766600c423565915d442d6a406e326fee4f0b89f1650d28ead727cd"
     },
+    "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.1-jie-shi-yong-bhyve-ji-vm-bhyve-gong-ju-an-zhuang-windows-11.md": {
+      "source": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.1-jie-shi-yong-bhyve-ji-vm-bhyve-gong-ju-an-zhuang-windows-11.md",
+      "target": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.1-jie-shi-yong-bhyve-ji-vm-bhyve-gong-ju-an-zhuang-windows-11.md",
+      "sha256": "eedb7c4cc009440947e35de2f217c0713907315fc43230cd71fd6344aad9e025"
+    },
+    "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.2-jie-shi-yong-bvcp-tong-guo-web-jie-mian-guan-li-bhyve-xu-ni-ji.md": {
+      "source": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.2-jie-shi-yong-bvcp-tong-guo-web-jie-mian-guan-li-bhyve-xu-ni-ji.md",
+      "target": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.2-jie-shi-yong-bvcp-tong-guo-web-jie-mian-guan-li-bhyve-xu-ni-ji.md",
+      "sha256": "a21c686b769f492fb89d42ad709ed494c481a57bcad676004925bafd23b61532"
+    },
+    "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.3-jie-podman-rong-qi-guan-li.md": {
+      "source": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.3-jie-podman-rong-qi-guan-li.md",
+      "target": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.3-jie-podman-rong-qi-guan-li.md",
+      "sha256": "94f7451969d9503a06035cea3813db2f7d0b645d776d587efc41dd80cc702789"
+    },
+    "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.4-jie-zai-freebsd-shang-an-zhuang-virtualbox.md": {
+      "source": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.4-jie-zai-freebsd-shang-an-zhuang-virtualbox.md",
+      "target": "di-32-zhang-xu-ni-hua-yu-rong-qi-guan-li/di-32.4-jie-zai-freebsd-shang-an-zhuang-virtualbox.md",
+      "sha256": "ec59703c9df7ee812e1e2dd0045154f62e8775ce6e8b58d73fe25497acd8eba5"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
