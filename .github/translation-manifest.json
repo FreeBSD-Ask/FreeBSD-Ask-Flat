@@ -856,6 +856,21 @@
       "target": "di-36-zhang-web-fu-wu-qi/di-36.9-jie-gitlab-enterprise-edition-bu-shu.md",
       "sha256": "2bfa8803f787f4216f7e9a455dc7eadceda7ca450ac976f0e0a662a81666ee6b"
     },
+    "di-37-zhang-jian-kong-xi-tong/di-37.1-jie-zabbix-jian-kong-xi-tong-ji-yu-postgresql.md": {
+      "source": "di-37-zhang-jian-kong-xi-tong/di-37.1-jie-zabbix-jian-kong-xi-tong-ji-yu-postgresql.md",
+      "target": "di-37-zhang-jian-kong-xi-tong/di-37.1-jie-zabbix-jian-kong-xi-tong-ji-yu-postgresql.md",
+      "sha256": "0d8b93eb01e479649ca769c67f81ab6167bd148a1b0b666428019bbed835f5f4"
+    },
+    "di-37-zhang-jian-kong-xi-tong/di-37.2-jie-prometheus-jian-kong-bu-shu.md": {
+      "source": "di-37-zhang-jian-kong-xi-tong/di-37.2-jie-prometheus-jian-kong-bu-shu.md",
+      "target": "di-37-zhang-jian-kong-xi-tong/di-37.2-jie-prometheus-jian-kong-bu-shu.md",
+      "sha256": "7c9ac245ecc3a15374c6708c951714623390d02bdbdf0dfa5d0a8cc745b48b1d"
+    },
+    "di-37-zhang-jian-kong-xi-tong/di-37.3-jie-telegraf-influxdb-yu-grafana-jian-kong-ping-tai-jia-gou.md": {
+      "source": "di-37-zhang-jian-kong-xi-tong/di-37.3-jie-telegraf-influxdb-yu-grafana-jian-kong-ping-tai-jia-gou.md",
+      "target": "di-37-zhang-jian-kong-xi-tong/di-37.3-jie-telegraf-influxdb-yu-grafana-jian-kong-ping-tai-jia-gou.md",
+      "sha256": "4d27c39c95647ae0f1306e3aa69fb8a2596dccbc4e4b80c169745f5180a3a67e"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
