@@ -941,6 +941,41 @@
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.3-jie-macos-yong-hu-qian-yi-zhi-nan.md",
       "sha256": "2635f5ba0241084459904f11e28d9ffec9905cd5edaffc94e432fb1da0d38eb1"
     },
+    "di-40-zhang-kai-fa-huan-jing/di-40.1-jie-c-c-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.1-jie-c-c-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.1-jie-c-c-kai-fa-huan-jing.md",
+      "sha256": "0eff6625a74a09bdd904ae141fa7ffa9ad00bb348ff32ccb6678f675f1a7a855"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.2-jie-java-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.2-jie-java-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.2-jie-java-kai-fa-huan-jing.md",
+      "sha256": "867b3fc09817023b2bf3f2529bf18c792f18a39119c0c5632d7f10c8346cdd50"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.3-jie-qt-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.3-jie-qt-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.3-jie-qt-kai-fa-huan-jing.md",
+      "sha256": "447d749492274638ac6eb5973de03843429b2ad0a303cf1ba3a550181e2b02d1"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.4-jie-python-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.4-jie-python-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.4-jie-python-kai-fa-huan-jing.md",
+      "sha256": "a3e00d740bc04db70097721d6a9feadb6921631e8383c9ca26d26979abc25ff3"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.5-jie-rust-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.5-jie-rust-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.5-jie-rust-kai-fa-huan-jing.md",
+      "sha256": "e7d84d029dbd34d9b034abe6f2478affdd999be834a52e1580b725b63312d997"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.6-jie-go-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.6-jie-go-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.6-jie-go-kai-fa-huan-jing.md",
+      "sha256": "d155a92930b255e79242dc0347edb50b65aa09c8d55dc36a0bfbebeefc937f2c"
+    },
+    "di-40-zhang-kai-fa-huan-jing/di-40.7-jie-node-js-kai-fa-huan-jing.md": {
+      "source": "di-40-zhang-kai-fa-huan-jing/di-40.7-jie-node-js-kai-fa-huan-jing.md",
+      "target": "di-40-zhang-kai-fa-huan-jing/di-40.7-jie-node-js-kai-fa-huan-jing.md",
+      "sha256": "1b998c749dffec9ce78396039a30ce4e534fe751c749a35883a3249b1a3be4c8"
+    },
     "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md": {
       "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
       "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
