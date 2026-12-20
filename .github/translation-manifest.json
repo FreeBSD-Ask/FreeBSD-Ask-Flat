@@ -1031,6 +1031,41 @@
       "target": "di-42-zhang-qian-ru-shi-ping-tai-ji-kai-fa-huan-jing/di-42.7-jie-arduino-kai-fa-huan-jing.md",
       "sha256": "90c14aaf900796741ae4057087addab150bb53b5c81d7cf188950b6511da0c79"
     },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.1-jie-freebsd-yuan-dai-ma-mu-lu-jie-gou.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.1-jie-freebsd-yuan-dai-ma-mu-lu-jie-gou.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.1-jie-freebsd-yuan-dai-ma-mu-lu-jie-gou.md",
+      "sha256": "10416f329bec3e95cb53d945154bfd89110f97c542f443cd773cb4abb5d9fd2d"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.2-jie-freebsd-nei-he-wen-jian-jie-gou.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.2-jie-freebsd-nei-he-wen-jian-jie-gou.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.2-jie-freebsd-nei-he-wen-jian-jie-gou.md",
+      "sha256": "2d63fa0fbb690733288181d2fb52aa518e872d20d1c781574f40641f9428d43e"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.3-jie-ji-qi-xiang-guan-de-nei-he-xuan-xiang-zhu-jie.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.3-jie-ji-qi-xiang-guan-de-nei-he-xuan-xiang-zhu-jie.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.3-jie-ji-qi-xiang-guan-de-nei-he-xuan-xiang-zhu-jie.md",
+      "sha256": "4a061674d11ec6bf6b30b4518e0dd47a902e5605ed03a2a1f6c363ed95a03055"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.4-jie-ji-qi-wu-guan-de-nei-he-xuan-xiang-zhu-jie.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.4-jie-ji-qi-wu-guan-de-nei-he-xuan-xiang-zhu-jie.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.4-jie-ji-qi-wu-guan-de-nei-he-xuan-xiang-zhu-jie.md",
+      "sha256": "7c5379c45fc94bec1a8fcda908ae99581b7b19c936ce44f50959d4708fb288a8"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.5-jie-generic-nei-he-xuan-xiang-zhu-jie-amd64.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.5-jie-generic-nei-he-xuan-xiang-zhu-jie-amd64.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.5-jie-generic-nei-he-xuan-xiang-zhu-jie-amd64.md",
+      "sha256": "fcc1595ac935b7a192f41f5dc09b1cb18b2970e6eafd838860230870300d689a"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.6-jie-gou-jian-ding-zhi-nei-he.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.6-jie-gou-jian-ding-zhi-nei-he.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.6-jie-gou-jian-ding-zhi-nei-he.md",
+      "sha256": "179b18937956741a09edc54bdc933ffd148bbfc850e5c54507785728c3b95b04"
+    },
+    "di-43-zhang-freebsd-nei-he-jia-gou/di-43.7-jie-zai-linux-xi-tong-shang-jiao-cha-gou-jian-freebsd.md": {
+      "source": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.7-jie-zai-linux-xi-tong-shang-jiao-cha-gou-jian-freebsd.md",
+      "target": "di-43-zhang-freebsd-nei-he-jia-gou/di-43.7-jie-zai-linux-xi-tong-shang-jiao-cha-gou-jian-freebsd.md",
+      "sha256": "3a2543b1d44436e7eee46ba1e47ec73562bf1ef5054bfab1a16712b41bce5959"
+    },
     "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md": {
       "source": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
       "target": "di-5-zhang-freebsd-an-zhuang-ji-chu/di-5.1-jie-an-zhuang-qian-de-zhun-bei-gong-zuo.md",
