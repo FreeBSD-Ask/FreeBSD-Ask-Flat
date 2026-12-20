@@ -761,6 +761,26 @@
       "target": "di-33-zhang-shu-ju-ku-guan-li/di-33.5-jie-mongodb.md",
       "sha256": "78f97d99a0e3e172ee47bb31f0c117837a9c5ef7605ef42d30380d5caf2189fa"
     },
+    "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.1-jie-wen-jian-chuan-shu-xie-yi-ftp-gai-shu.md": {
+      "source": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.1-jie-wen-jian-chuan-shu-xie-yi-ftp-gai-shu.md",
+      "target": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.1-jie-wen-jian-chuan-shu-xie-yi-ftp-gai-shu.md",
+      "sha256": "f5028b2c9585e00998650748742e598cc59428cbf4416d5b87585551c64cfd3f"
+    },
+    "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.2-jie-pure-ftpd-ji-yu-mysql.md": {
+      "source": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.2-jie-pure-ftpd-ji-yu-mysql.md",
+      "target": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.2-jie-pure-ftpd-ji-yu-mysql.md",
+      "sha256": "f9ba5c1db218b203d8d7a56e4b400983d7d9caed9bf6f750cd46ce4be11698ed"
+    },
+    "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.3-jie-proftpd-ji-yu-mysql.md": {
+      "source": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.3-jie-proftpd-ji-yu-mysql.md",
+      "target": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.3-jie-proftpd-ji-yu-mysql.md",
+      "sha256": "ecb99d60926fcdb3ad9b726bcbc3de96ab20c935ed7e48d1ec62186e554d3f62"
+    },
+    "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.4-jie-vsftpd.md": {
+      "source": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.4-jie-vsftpd.md",
+      "target": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.4-jie-vsftpd.md",
+      "sha256": "a260005280b5be988705193eba8a1d0fbd62c5baf561bcd744ad8021425b25da"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
