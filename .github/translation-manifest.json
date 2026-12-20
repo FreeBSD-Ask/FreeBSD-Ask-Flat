@@ -871,6 +871,41 @@
       "target": "di-37-zhang-jian-kong-xi-tong/di-37.3-jie-telegraf-influxdb-yu-grafana-jian-kong-ping-tai-jia-gou.md",
       "sha256": "4d27c39c95647ae0f1306e3aa69fb8a2596dccbc4e4b80c169745f5180a3a67e"
     },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.1-jie-godot-kai-yuan-you-xi-yin-qing.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.1-jie-godot-kai-yuan-you-xi-yin-qing.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.1-jie-godot-kai-yuan-you-xi-yin-qing.md",
+      "sha256": "a13f6fc75f5fdbb497314c3a4200117372b15e3acec17001b2b0b870b346c825"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.2-jie-wo-de-shi-jie-minecraft-fu-wu-qi.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.2-jie-wo-de-shi-jie-minecraft-fu-wu-qi.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.2-jie-wo-de-shi-jie-minecraft-fu-wu-qi.md",
+      "sha256": "c0dede402b694c3108fe9dec6a97e305e6b4c20be24cc646e5fca240e8d932f2"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.3-jie-wo-de-shi-jie-minecraft.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.3-jie-wo-de-shi-jie-minecraft.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.3-jie-wo-de-shi-jie-minecraft.md",
+      "sha256": "4da46a268085889a92fe9655a8b85a9afc75c84d6c02f73dd848a2ac2901beeb"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.4-jie-steam-ke-hu-duan.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.4-jie-steam-ke-hu-duan.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.4-jie-steam-ke-hu-duan.md",
+      "sha256": "00a09b999690414dd612c74f2506fbcba5140350187aab8f1903d764d7432f85"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.5-jie-r-yu-yan.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.5-jie-r-yu-yan.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.5-jie-r-yu-yan.md",
+      "sha256": "f85c13a20274df5a2c002507996edeeaef693e779ebf89142311b0687cb64c01"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.6-jie-wine.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.6-jie-wine.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.6-jie-wine.md",
+      "sha256": "7e49702324faabde6b228c5df49745dd6dfe27e2a830388a72dba42401a3c7dc"
+    },
+    "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.7-jie-ke-yan-he-zhuan-ye-ji-suan.md": {
+      "source": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.7-jie-ke-yan-he-zhuan-ye-ji-suan.md",
+      "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.7-jie-ke-yan-he-zhuan-ye-ji-suan.md",
+      "sha256": "79a6748f859f14217823fbb959816f6ca26b7c58d0eb3e8937c7f3b5f125497c"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
