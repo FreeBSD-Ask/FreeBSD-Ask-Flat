@@ -806,6 +806,56 @@
       "target": "di-35-zhang-fu-wu-qi/di-35.5-jie-webmin-guan-li-ping-tai.md",
       "sha256": "5c44e8a8eec9647040658ab36b036b2bb83d36f2f1a0b37abf2beb3e99e24420"
     },
+    "di-36-zhang-web-fu-wu-qi/di-36.1-jie-apache-web-fu-wu-qi.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.1-jie-apache-web-fu-wu-qi.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.1-jie-apache-web-fu-wu-qi.md",
+      "sha256": "ae9338f4308d1d8061cc6c2bbd17ab312a8ad5ba257c8774b4302e147f0cc97b"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.10-jie-openlist-bu-shu.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.10-jie-openlist-bu-shu.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.10-jie-openlist-bu-shu.md",
+      "sha256": "738335c07edb5c024cf72d01b5d49527a43d85729ad7f32f55ccb5f05b71e014"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.2-jie-nginx-web-fu-wu-qi.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.2-jie-nginx-web-fu-wu-qi.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.2-jie-nginx-web-fu-wu-qi.md",
+      "sha256": "ca65d8b3c0e618a865ba13e07c936b35575ac9aa62e3e2a4f51ca50b4d1a7119"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.3-jie-caddy-web-fu-wu-qi.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.3-jie-caddy-web-fu-wu-qi.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.3-jie-caddy-web-fu-wu-qi.md",
+      "sha256": "2fadbbc4a24b4fa9ed88dfa29ff35a3cc7aaa6e28a51af847e25f712b4126086"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.4-jie-php.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.4-jie-php.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.4-jie-php.md",
+      "sha256": "6e868ad2d19a52bb0ac2ef966d10ade18fe72b10aa8a1b9eb0c60cbc8ea9a46d"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.5-jie-tomcat-ying-yong-fu-wu-qi.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.5-jie-tomcat-ying-yong-fu-wu-qi.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.5-jie-tomcat-ying-yong-fu-wu-qi.md",
+      "sha256": "35ea18ad8c8fc75af8e6e0d2d596a9bf0d122bc7e9976885f54faaf5b2ef9580"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.6-jie-wildfly-ying-yong-fu-wu-qi.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.6-jie-wildfly-ying-yong-fu-wu-qi.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.6-jie-wildfly-ying-yong-fu-wu-qi.md",
+      "sha256": "4a55ee0112edda50aa8eee9ea2733a36922b6deb9675f3bb529130c9a4aef470"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.7-jie-nextcloud-yun-fu-wu-ji-yu-postgresql.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.7-jie-nextcloud-yun-fu-wu-ji-yu-postgresql.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.7-jie-nextcloud-yun-fu-wu-ji-yu-postgresql.md",
+      "sha256": "80747e1f6a8ef90ba0089e278fff8c1734f5dae300208b01833ddbd818fd6919"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.8-jie-onlyoffice-bu-shu-ji-yu-postgresql.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.8-jie-onlyoffice-bu-shu-ji-yu-postgresql.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.8-jie-onlyoffice-bu-shu-ji-yu-postgresql.md",
+      "sha256": "a954a40a5bed9fc542fd8fb919237745321ded98a55726a9d8e76412ea78de41"
+    },
+    "di-36-zhang-web-fu-wu-qi/di-36.9-jie-gitlab-enterprise-edition-bu-shu.md": {
+      "source": "di-36-zhang-web-fu-wu-qi/di-36.9-jie-gitlab-enterprise-edition-bu-shu.md",
+      "target": "di-36-zhang-web-fu-wu-qi/di-36.9-jie-gitlab-enterprise-edition-bu-shu.md",
+      "sha256": "2bfa8803f787f4216f7e9a455dc7eadceda7ca450ac976f0e0a662a81666ee6b"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
