@@ -906,6 +906,26 @@
       "target": "di-38-zhang-you-xi-ke-xue-ji-suan-he-zhuan-ye-gong-ju/di-38.7-jie-ke-yan-he-zhuan-ye-ji-suan.md",
       "sha256": "79a6748f859f14217823fbb959816f6ca26b7c58d0eb3e8937c7f3b5f125497c"
     },
+    "di-39-zhang-ren-gong-zhi-neng/di-39.1-jie-ren-gong-zhi-neng-shu-yu-yu-gai-nian.md": {
+      "source": "di-39-zhang-ren-gong-zhi-neng/di-39.1-jie-ren-gong-zhi-neng-shu-yu-yu-gai-nian.md",
+      "target": "di-39-zhang-ren-gong-zhi-neng/di-39.1-jie-ren-gong-zhi-neng-shu-yu-yu-gai-nian.md",
+      "sha256": "4d10ed626a5f5a51a2a21182e6f63801f40b65ffd47a0990335186d2f88b2451"
+    },
+    "di-39-zhang-ren-gong-zhi-neng/di-39.2-jie-transformer-shu-xue-ji-chu-yu-cheng-xu-yan-shi.md": {
+      "source": "di-39-zhang-ren-gong-zhi-neng/di-39.2-jie-transformer-shu-xue-ji-chu-yu-cheng-xu-yan-shi.md",
+      "target": "di-39-zhang-ren-gong-zhi-neng/di-39.2-jie-transformer-shu-xue-ji-chu-yu-cheng-xu-yan-shi.md",
+      "sha256": "dcff7d9ceac35117835efd944c0d2277c3f4f6b2aa71835137fdf00cf20d847c"
+    },
+    "di-39-zhang-ren-gong-zhi-neng/di-39.3-jie-ren-gong-zhi-neng-zhe-xue-yuan-zhu-xuan-du.md": {
+      "source": "di-39-zhang-ren-gong-zhi-neng/di-39.3-jie-ren-gong-zhi-neng-zhe-xue-yuan-zhu-xuan-du.md",
+      "target": "di-39-zhang-ren-gong-zhi-neng/di-39.3-jie-ren-gong-zhi-neng-zhe-xue-yuan-zhu-xuan-du.md",
+      "sha256": "d33994ef6ab730f556d9ff4b2e979777ffadfc4693be7e8ad1f448a089cf6c8e"
+    },
+    "di-39-zhang-ren-gong-zhi-neng/di-39.4-jie-da-mo-xing-ben-di-bu-shu.md": {
+      "source": "di-39-zhang-ren-gong-zhi-neng/di-39.4-jie-da-mo-xing-ben-di-bu-shu.md",
+      "target": "di-39-zhang-ren-gong-zhi-neng/di-39.4-jie-da-mo-xing-ben-di-bu-shu.md",
+      "sha256": "27ccd25e10e3a086d423beea3c384389c011e18ddc6ee379de8808d87b18f636"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
