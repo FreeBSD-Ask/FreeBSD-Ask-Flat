@@ -781,6 +781,31 @@
       "target": "di-34-zhang-wen-jian-chuan-shu-xie-yi-ftp/di-34.4-jie-vsftpd.md",
       "sha256": "a260005280b5be988705193eba8a1d0fbd62c5baf561bcd744ad8021425b25da"
     },
+    "di-35-zhang-fu-wu-qi/di-35.1-jie-rsync-shu-ju-tong-bu.md": {
+      "source": "di-35-zhang-fu-wu-qi/di-35.1-jie-rsync-shu-ju-tong-bu.md",
+      "target": "di-35-zhang-fu-wu-qi/di-35.1-jie-rsync-shu-ju-tong-bu.md",
+      "sha256": "d6802473621d9dc192fb4982390f5e560494fe3cdc771d4a6897968cea0fbe41"
+    },
+    "di-35-zhang-fu-wu-qi/di-35.2-jie-samba-wen-jian-gong-xiang.md": {
+      "source": "di-35-zhang-fu-wu-qi/di-35.2-jie-samba-wen-jian-gong-xiang.md",
+      "target": "di-35-zhang-fu-wu-qi/di-35.2-jie-samba-wen-jian-gong-xiang.md",
+      "sha256": "655a19850352a69b376edfe8bde94be896f6ad83c9bd2c31ea721e1644e23f7e"
+    },
+    "di-35-zhang-fu-wu-qi/di-35.3-jie-wang-luo-wen-jian-xi-tong-nfs.md": {
+      "source": "di-35-zhang-fu-wu-qi/di-35.3-jie-wang-luo-wen-jian-xi-tong-nfs.md",
+      "target": "di-35-zhang-fu-wu-qi/di-35.3-jie-wang-luo-wen-jian-xi-tong-nfs.md",
+      "sha256": "754be8fe600d2723aa5400ba36bd7066cad83fb56032bd23791009a4de04f51c"
+    },
+    "di-35-zhang-fu-wu-qi/di-35.4-jie-ling-pei-zhi-wang-luo-mdns-dns-sd.md": {
+      "source": "di-35-zhang-fu-wu-qi/di-35.4-jie-ling-pei-zhi-wang-luo-mdns-dns-sd.md",
+      "target": "di-35-zhang-fu-wu-qi/di-35.4-jie-ling-pei-zhi-wang-luo-mdns-dns-sd.md",
+      "sha256": "e59b764f9696e074bec7a9b398ca3cd0933207f0772e979c9b303172c41b4549"
+    },
+    "di-35-zhang-fu-wu-qi/di-35.5-jie-webmin-guan-li-ping-tai.md": {
+      "source": "di-35-zhang-fu-wu-qi/di-35.5-jie-webmin-guan-li-ping-tai.md",
+      "target": "di-35-zhang-fu-wu-qi/di-35.5-jie-webmin-guan-li-ping-tai.md",
+      "sha256": "5c44e8a8eec9647040658ab36b036b2bb83d36f2f1a0b37abf2beb3e99e24420"
+    },
     "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md": {
       "source": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
       "target": "di-4-zhang-qian-yi-zhi-nan/di-4.1-jie-windows-yong-hu-qian-yi-zhi-nan.md",
