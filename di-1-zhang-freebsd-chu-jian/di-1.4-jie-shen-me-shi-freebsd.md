@@ -38,7 +38,7 @@ FreeBSD = Free + BSD
                 · Gratis — obtainable without payment
 ```
 
-BSD was first developed by the Computer Systems Research Group (CSRG) of the University of California, Berkeley, and that work was named `Berkeley Software Distribution` (Berkeley Software Distribution). Systems such as FreeBSD are continuations of the CSRG's work.
+BSD was first developed by the Computer Systems Research Group (CSRG) of the University of California, Berkeley, and that work was named `Berkeley Software Distribution`. Systems such as FreeBSD are continuations of the CSRG's work.
 
 Free carries both meanings of liberty and gratis.
 
@@ -104,7 +104,7 @@ The BSD operating system is not a replica but an open-source derivative of AT&T 
 
 ![The Ship of UNIX: Is FreeBSD UNIX?](../.gitbook/assets/bsd-unix-history.png)
 
-At first, UNIX was an operating system developed by AT&T. In the early 1980s, the Computer Systems Research Group (CSRG) of the University of California, Berkeley was formally established, began to study UNIX in depth, and developed a great many userland programs for it, forming the new system BSD (Berkeley Software Distribution). Over time, the BSD systems gradually developed, adding many innovations, such as implementing the TCP/IP protocol stack. By the early 1990s, the CSRG began to reimplement AT&T's proprietary code and released Networking Release 2 (Net/2) in 1991. However, a small amount of AT&T code remained in Net/2, becoming the fuse for the later USL lawsuit. In 1992, William Jolitz and Lynne Jolitz ported Net/2 to the Intel i386 platform, forming 386BSD. In 1993, FreeBSD and NetBSD were successively forked from 386BSD. After the settlement of the USL lawsuit in 1994, the 4.4BSD-Lite released removed all AT&T code entirely, and FreeBSD 2.0 (November 1994) and later NetBSD releases successively integrated 4.4BSD-Lite code. Thereafter, the BSD systems further split: in 1995, OpenBSD was forked from NetBSD, and in 2003, DragonFly BSD was forked from FreeBSD.
+At first, UNIX was an operating system developed by AT&T. In the early 1980s, the Computer Systems Research Group (CSRG) of the University of California, Berkeley was formally established, began to study UNIX in depth, and developed a great many userland programs for it, forming the new system BSD (Berkeley Software Distribution). Over time, the BSD systems gradually developed, adding many innovations, such as implementing the TCP/IP protocol stack. By the early 1990s, the CSRG began to reimplement AT&T's proprietary code and released Networking Release 2 (Net/2) in 1991. However, a small amount of AT&T code remained in Net/2, becoming the fuse for the later USL lawsuit. In 1992, William Jolitz and Lynne Jolitz ported Net/2 to the Intel i386 platform, forming 386BSD. In 1993, FreeBSD and NetBSD were successively forked from 386BSD. After the settlement of the USL lawsuit in 1994, the 4.4BSD-Lite release removed all AT&T code entirely, and FreeBSD 2.0 (November 1994) and later NetBSD releases successively integrated 4.4BSD-Lite code. Thereafter, the BSD systems further split: in 1995, OpenBSD was forked from NetBSD, and in 2003, DragonFly BSD was forked from FreeBSD.
 
 If you look at FreeBSD's source code, you can also see comments and copyright notices left by early developers as early as 1982:
 
@@ -115,7 +115,7 @@ If you look at FreeBSD's source code, you can also see comments and copyright no
  * Copyright (c) 1982, 1986, 1993
  *	The Regents of the University of California.  All rights reserved.
 
- * ……以下省略许可证原文……
+ * ……the rest of the license text omitted……
  *
  */
 ```
@@ -131,7 +131,7 @@ The above copyright notice comes from the source file **sys/sys/_timespec.h**.
 - Marshall Kirk McKusick. History of the BSD Daemon[EB/OL]. [2026-06-01]. <https://www.mckusick.com/beastie/index.html>. This page explains the history of the BSD Daemon.
 - M.D.Fuller, BSD For Linux Users[EB/OL]. [2026-06-01]. <https://www.over-yonder.net/~fullermd/rants/bsd4linux/01>. This article repeats the saying “Linux is what you get when a bunch of PC hackers sit down and try to write a Unix system for the PC. BSD is what you get when a bunch of Unix hackers sit down to try to port a Unix system to the PC.”
 - FreeBSD Project. The UNIX system family tree: Research and BSD[EB/OL]. [2026-10-05]. <https://github.com/freebsd/freebsd-src/blob/main/share/misc/bsd-family-tree>. The FreeBSD Project's official tree of research UNIX and BSD.
-- FreeBSD Foundation. Join us to celebrate FreeBSD Day![EB/OL]. [2026-03-26]. <https://freebsdfoundation.org/freebsd-day/>
+- FreeBSD Foundation. Join us to celebrate FreeBSD Day![EB/OL]. [2026-03-26]. <https://freebsdfoundation.org/freebsd-day/>.
 - Identity Over Time[EB/OL]. [2026-03-26]. <https://plato.stanford.edu/entries/identity-time>. SEP entry: identity over time.
 - Sorites Paradox[EB/OL]. [2026-03-26]. <https://plato.stanford.edu/entries/sorites-paradox/>. SEP entry: the heap paradox and the bald-man paradox.
 

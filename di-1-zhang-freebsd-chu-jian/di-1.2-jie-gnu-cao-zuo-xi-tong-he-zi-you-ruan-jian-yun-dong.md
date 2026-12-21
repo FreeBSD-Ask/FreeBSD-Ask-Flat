@@ -8,14 +8,14 @@ The central position of the GNU General Public License (GPL) in the free softwar
 
 > Code is contributed to the Linux kernel under a number of licenses, but all code must be compatible with version 2 of the GNU General Public License (GPLv2), which is the license covering the kernel distribution as a whole. In practice, that means that all code contributions are covered either by GPLv2 (with, optionally, language allowing distribution under later versions of the GPL) or the three-clause BSD license. Any contributions which are not covered by a compatible license will not be accepted into the kernel.
 
-In its later development, UNIX gradually became closed. It began as an open research project (as required by US law at the time) and later became a commercial product. Ordinary users could not freely obtain or modify its source code, the license was expensive, and use was tightly restricted by commercial companies. Richard Matthew Stallman (Richard Matthew Stallman, RMS) wanted to create a free, UNIX-compatible operating system; this vision directly drove the rise of the free software movement.
+In its later development, UNIX gradually became closed. It began as an open research project (as required by US law at the time) and later became a commercial product. Ordinary users could not freely obtain or modify its source code, the license was expensive, and use was tightly restricted by commercial companies. Richard Matthew Stallman (RMS) wanted to create a free, UNIX-compatible operating system; this vision directly drove the rise of the free software movement.
 
-- In 1983, Richard Matthew Stallman announced the initial announcement of the GNU project; GNU, a recursive acronym for “GNU's Not Unix,” is an operating system intended to replace UNIX completely.
+- In 1983, Richard Matthew Stallman published the initial announcement of the GNU project; GNU, a recursive acronym for “GNU's Not Unix,” is an operating system intended to replace UNIX completely.
 - In 1984, Richard Matthew Stallman formally created the [GNU project](https://www.gnu.org/).
 - In 1985, Richard Matthew Stallman wrote the GNU Manifesto; that same year he created the nonprofit organization (a **501(c)(3)**), the Free Software Foundation (FSF).
-- In 1989, the Free Software Foundation released the GNU General Public License version 1.0 (GPLv1, version 1 of the GNU General Public License).
-- In 1991, the Free Software Foundation released the GNU General Public License version 2.0 (GPLv2, version 2 of the GNU General Public License).
-- In 2007, the Free Software Foundation released the GNU General Public License version 3.0 (GPLv3, version 3 of the GNU General Public License).
+- In 1989, the Free Software Foundation released the GNU General Public License version 1.0 (GPLv1).
+- In 1991, the Free Software Foundation released the GNU General Public License version 2.0 (GPLv2).
+- In 2007, the Free Software Foundation released the GNU General Public License version 3.0 (GPLv3).
 
 The key milestones in the GNU project and the GPL license can be summarized as follows:
 
@@ -33,13 +33,13 @@ The key milestones in the GNU project and the GPL license can be summarized as f
 2007 │  GPLv3 is released
 ```
 
-In the early days of the GNU project, Richard Matthew Stallman wrote a great many useful programs for UNIX (the userland components); **within the GNU project, many commonly used BSD tools were reimplemented under the GPL license.** Yet GNU never produced a stable kernel. [**GNU Hurd**](https://hurd.gnu.org/), the GNU project's kernel, uses a microkernel architecture and its development began in 1990. Although the Debian GNU/Hurd porting team released **Debian GNU/Hurd 2025** on **August 10, 2025** (a snapshot of Debian sid taken when Debian 13 Trixie was released, with most source code the same as Trixie; this is the official Debian GNU/Hurd port release, but not an unofficial Debian distribution), its hardware support and software ecosystem remain immature. The birth of the Linux kernel broke this technical deadlock.
+In the early days of the GNU project, Richard Matthew Stallman wrote a great many useful programs for UNIX (the userland components); **within the GNU project, many commonly used BSD tools were reimplemented under the GPL license.** Yet GNU never produced a stable kernel. [**GNU Hurd**](https://hurd.gnu.org/), the GNU project's kernel, uses a microkernel architecture and its development began in 1990. Although the Debian GNU/Hurd porting team released **Debian GNU/Hurd 2025** on **August 10, 2025** (a snapshot of Debian sid taken when Debian 13 Trixie was released, with most source code the same as Trixie; this is the official Debian GNU/Hurd port release, but not an official Debian distribution), its hardware support and software ecosystem remain immature. The birth of the Linux kernel broke this technical deadlock.
 
 > **Discussion Questions**
 >
 >> The greatest historical influence of BSD lies precisely in how successful it was, to the point that a great many of its ideas became the “common sense” of the whole computing world; no one remembers the sources anymore, and everything is taken for granted—the achievement of GNU/Linux.
 >>
->> For readers or anime viewers familiar with the works of Mizukami Hoshino, the three-day KANYA campus festival will not be unfamiliar. Only the name and the form survived; the real blood, sweat, and tears were concealed.
+>> For readers or anime viewers familiar with the works of Yonezawa Honobu (米泽穗信), the three-day KANYA campus festival will not be unfamiliar. Only the name and the form survived; the real blood, sweat, and tears were concealed.
 >>
 >> How should we understand that “a tradition that achieves dominance usually also makes what it ‘transmits’ hard to approach, even covering it up. Many of the categories and concepts it passed down had originally been drawn from genuine, primary sources; tradition gives them an unquestioned character and blocks access to their origins. Tradition even makes us forget such origins.”
 
@@ -54,7 +54,7 @@ There are still differences of philosophy between the Free Software Movement and
 - Linux Kernel Documentation. 1. Introduction — The Linux Kernel documentation[EB/OL]. [2026-03-26]. <https://www.kernel.org/doc/html/latest/process/1.Intro.html>.
 - Linux Kernel Documentation. Linux kernel licensing rules — The Linux Kernel documentation[EB/OL]. [2026-03-26]. <https://www.kernel.org/doc/html/latest/process/license-rules.html>.
 - Stallman R. The GNU Manifesto[EB/OL]. [2026-03-26]. <https://www.gnu.org/gnu/manifesto.html>. The GNU Manifesto.
-- Linux-libre Project. Linux-libre[EB/OL]. [2026-03-26]. <https://www.fsfla.org//wikiwiki/selibre/linux-libre/>. A variant of the Linux kernel maintained by the Free Software Foundation of Latin America (FSFLA) that removes all binary firmware.
+- Linux-libre Project. Linux-libre[EB/OL]. [2026-03-26]. <https://www.fsfla.org/ikiwiki/selibre/linux-libre/>. A variant of the Linux kernel maintained by the Free Software Foundation of Latin America (FSFLA) that removes all binary firmware.
 - Heidegger M. Being and Time[M]. Chen Jiaying, Wang Qingjie, trans. Revised 2nd edition. Beijing: The Commercial Press, 2015: 28. ISBN: 978-7-100-11067-9.
 
 ## The Tension Between the Free Software Movement and the Open Source Movement
@@ -95,7 +95,7 @@ The following quotation is from a private message by Richard Matthew Stallman an
 
 ### References
 
-- Debian Project. Debian GNU/Hurd[EB/OL]. [2026-04-17]. <https://www.debian.org/ports/hurd/>. The official Debian GNU/Hurd page; Debian GNU/Hurd 2025 was released on August 10, 2025 (a snapshot of Debian sid taken when Trixie was released, with most source code the same as Trixie; this is the official Debian GNU/Hurd port release, but not an unofficial Debian distribution).
+- Debian Project. Debian GNU/Hurd[EB/OL]. [2026-04-17]. <https://www.debian.org/ports/hurd/>. The official Debian GNU/Hurd page; Debian GNU/Hurd 2025 was released on August 10, 2025 (a snapshot of Debian sid taken when Trixie was released, with most source code the same as Trixie; this is the official Debian GNU/Hurd port release, but not an official Debian distribution).
 - GNU Project. What is the Hurd?[EB/OL]. [2026-04-17]. <https://www.gnu.org/software/hurd/hurd/what_is_the_gnu_hurd.html>. An introduction to the GNU Hurd project and its microkernel-architecture design philosophy.
 - Open Source Initiative. The Open Source Definition[EB/OL]. (2024-02-16)[2026-03-26]. <https://opensource.org/osd>.
 
@@ -108,7 +108,7 @@ The concepts of free software and open source software are often confused. This 
 The two words differ in both meaning and usage.
 
 - “Making a profit” (yínglì, verb): to seek profit. Quoted from the Institute of Linguistics, Chinese Academy of Social Sciences, ed. *Modern Chinese Dictionary*[M]. 7th ed. Beijing: The Commercial Press, 2016: 1572. ISBN: 978-7-100-12450-8.
-- “Profit” (yínglì, noun): the profit obtained after deducting costs, also written yínglì. Quoted from the Institute of Linguistics, Chinese Academy of Social Sciences, ed. *Modern Chinese Dictionary*[M]. 7th ed. Beijing: The Commercial Press, 2016: 1572. ISBN: 978-7-100-12450-8.
+- “Profit” (yínglì, noun): the profit obtained after deducting costs, also written 赢利. Quoted from the Institute of Linguistics, Chinese Academy of Social Sciences, ed. *Modern Chinese Dictionary*[M]. 7th ed. Beijing: The Commercial Press, 2016: 1572. ISBN: 978-7-100-12450-8.
 
 ### The Definition of Free Software: Four Essential Freedoms
 
