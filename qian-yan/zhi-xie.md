@@ -2,7 +2,7 @@
 
 ## Sources of the Text and Infrastructure
 
-The initial edition of this book was architected on the basis of Smile_Zheng. Notes on Operating Systems[EB/OL]. Baidu Tieba. [2026-04-04]. <https://tieba.baidu.com/p/7424071955>. The firewall chapter and the users-and-permissions chapter were mainly quoted from it. The original notes in turn drew heavily on FreeBSD Unleashed (Urban M, Tiemann B. FreeBSD Unleashed[M]. Wisdom East Studio, trans. Beijing: China Machine Press, 2002.), and referenced the blog post of [🎀🌸 星不萌 🌸🎀](https://tieba.baidu.com/home/main?un=%E6%98%9F%E5%85%89Re) ([Internet Archive snapshot](https://web.archive.org/web/20201128071425/https://www.moebsd.cn/)).
+The initial edition of this book was architected on the basis of Smile_Zheng's Notes on Operating Systems[EB/OL]. Baidu Tieba. [2026-04-04]. <https://tieba.baidu.com/p/7424071955>. The firewall chapter and the users-and-permissions chapter were mainly quoted from it. The original notes in turn drew heavily on FreeBSD Unleashed (Urban M, Tiemann B. FreeBSD Unleashed[M]. Wisdom East Studio, trans. Beijing: China Machine Press, 2002.), and referenced the blog post of [🎀🌸 星不萌 🌸🎀](https://tieba.baidu.com/home/main?un=%E6%98%9F%E5%85%89Re) ([Internet Archive snapshot](https://web.archive.org/web/20201128071425/https://www.moebsd.cn/)).
 
 In the second edition, except for the firewall chapter, all references to "Notes on Operating Systems" (in fact FreeBSD Unleashed) had been removed.
 
