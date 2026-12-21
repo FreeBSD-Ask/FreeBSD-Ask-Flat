@@ -232,7 +232,7 @@ Users seemingly have many distributions to choose from, but under the constraint
 
 ### Ubuntu
 
-Some users report that an “internal error” prompt appears in the Ubuntu system. Some believe this is Ubuntu's unified way of presenting error messages. It should be noted that during development, Ubuntu introduces packages from the Debian SID (unstable branch) in stages, which can cause its stability to fluctuate at certain stages (whether for the regular version or LTS). For example, when upgrading across major or minor versions, some users report a risk of upgrade failure—even with a clean initial environment, it can still happen.
+Some users report that an “[internal error](https://www.google.com/search?q=internal+error+ubuntu+site:askubuntu.com)” prompt appears in the Ubuntu system. Some believe this is Ubuntu's unified way of presenting error messages. It should be noted that during development, Ubuntu introduces packages from the Debian SID (unstable branch) in stages, which can cause its stability to fluctuate at certain stages (whether for the regular version or LTS). For example, when upgrading across major or minor versions, some users report a risk of upgrade failure—even with a clean initial environment, it can still happen.
 
 The following commands can be used to query the association information between Ubuntu 24.04 and the Debian version:
 
