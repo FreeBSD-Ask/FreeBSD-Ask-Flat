@@ -68,13 +68,13 @@ A Port is a collection of several files, consisting of source-package checksums,
 
 pkg is built directly from freebsd-ports through the poudriere build system.
 
-The main branch of freebsd-ports is the latest source, such as a branch like 2026Q1 (the latest quarter) is the quarter branch. The quarter branches are cut directly from main by quarter.
+The main branch of freebsd-ports is the latest source; a branch such as 2026Q1 (the most recent quarter) is the quarterly branch. Quarterly branches are cut directly from main, one per quarter.
 
 By default, the base system does not contain any Port software, not even the pkg package manager itself (in the traditional installation mode). Most hardware firmware has also been moved from the base system to Ports.
 
 ### The init System
 
-FreeBSD uses the BSD init rather than systemd; the BSD init also differs from the traditional SysVinit—BSD has no runlevels and no **/etc/inittab**, and all of these are controlled by the rc system.
+FreeBSD uses the BSD init rather than systemd; the BSD init also differs from the traditional SysVinit—BSD has no runlevels and no **/etc/inittab**, and everything is controlled by the rc system.
 
 Running init as a user process can simulate the behavior of AT&T System V UNIX: the superuser can specify the desired runlevel on the command line, and this init process sends specific signals to the original (PID 1) init process to carry out the corresponding operations.
 
@@ -179,7 +179,7 @@ This is not to say these users or groups have done anything wrong. Beyond critic
 >>
 >> Wiping tears at the Gold Terrace, I cry out to the King of Zhao.
 >>
->> No one values a fine horse's bones; thus the lü'e gallops in vain.
+>> No one values a fine horse's bones; thus Lü'er gallops in vain.
 >>
 >> If Yue Yi were reborn today, he too would flee and be lost.
 >
@@ -254,7 +254,7 @@ I tested the Ubuntu 24.04 LTS version (released on April 25, 2024, London local 
 
 ### Fedora Linux
 
-Fedora has the unofficial nickname “waste oil” in some communities.
+Fedora has the unofficial nickname “gutter oil” in some communities.
 
 Fedora is the upstream distribution of Red Hat Enterprise Linux (RHEL); its positioning emphasizes technical verification and cutting-edge feature testing, and its fundamental purpose is to serve as an experimental platform for the new designs and new architectures of the RHEL system (this community is wholly dominated by Red Hat). Once features have stabilized, they are introduced into RHEL.
 
@@ -456,21 +456,21 @@ Similar to the Node.js ecosystem having multiple package managers (such as npm, 
 - ykla. Setting the root password will not install sudo[EB/OL]. (2020-02-05)[2026-04-04]. <https://lists.debian.org/debian-cd/2020/02/msg00000.html>. Records the association between setting the root password during the Debian installation and the installation of the sudo package.
 - Debian. About Debian[EB/OL]. [2026-04-04]. <https://www.debian.org/intro/about>. The pronunciation of Debian.
 - Debian. Debian Installation Manual, Appendix A.3[EB/OL]. [2026-04-18]. <https://www.debian.org/releases/bookworm/i386/apas03.en.html>. “If you do not specify a password for the 'root' user, this account will be disabled but the sudo package will be installed later,” confirming the relationship between setting the root password during Debian installation and sudo installation.
-- Moegirl Wiki. Fedora娘[EB/OL]. (2025-05-03)[2026-04-04]. <https://zh.moegirl.org.cn/zh-hans/Fedora%E5%A8%98>. Fedora's nickname “waste oil.”
+- Moegirl Wiki. Fedora娘[EB/OL]. (2025-05-03)[2026-04-04]. <https://zh.moegirl.org.cn/zh-hans/Fedora%E5%A8%98>. Fedora's nickname “gutter oil.”
 - Moegirl Wiki. Arch Linux 娘[EB/OL]. (2023-08-24)[2026-04-04]. <https://zh.moegirl.org.cn/zh-hans/Arch_Linux%E5%A8%98>. The origin of the Arch Linux “cult” label.
 - Arch Linux Chinese Forum. Return to Shampoo[EB/OL]. [2026-04-04]. <https://bbs.archlinuxcn.org/viewtopic.php?id=694>. An example of using the Arch Linux “shampoo” term.
 - Gentoo Foundation. About Gentoo[EB/OL]. [2026-04-04]. <https://www.gentoo.org/get-started/about/>. The statement that Gentoo Linux is a metadistribution comes from here.
 - Bugzilla – Bug 1213157 repo <https://download.opensuse.org/update/leap/15.5/oss>. metadata expired[EB/OL]. [2026-03-26]. <https://bugzilla.opensuse.org/show_bug.cgi?id=1213157>.
-- Arch Linux Wiki. Arch User Repository[EB/OL]. [2026-04-04]. <https://wiki.archlinux.org/title/Arch_User_Repository>. The wiki states: “Warning: AUR packages are user-produced content. These PKGBUILDs are completely unofficial and have not been thoroughly vetted. Any use of the provided files is at your own risk.”, translation: “Warning: The packages in the AUR are produced by other users; these PKGBUILDs are unofficial and have not been thoroughly audited. Using these files is at your own risk.”
+- Arch Linux Wiki. Arch User Repository[EB/OL]. [2026-04-04]. <https://wiki.archlinux.org/title/Arch_User_Repository>. The wiki states: “Warning: AUR packages are user-produced content. These PKGBUILDs are completely unofficial and have not been thoroughly vetted. Any use of the provided files is at your own risk.”
 - Linux Uprising. Malware Found On The Arch User Repository (AUR)[EB/OL]. (2018-07-09)[2026-04-04]. <https://www.linuxuprising.com/2018/07/malware-found-on-arch-user-repository.html?m=1>. Malicious packages have indeed existed in the AUR.
-- BleepingComputer. Malware Found in Arch Linux AUR Package Repository[EB/OL]. (2018-07-10)[2026-04-18]. <https://www.bleepingcomputer.com/news/security/malware-found-in-arch-linux-aur-package-repository/>. Reports that in 2018, at least three packages such as acroread in the AUR were implanted with malicious code.
+- BleepingComputer. Malware Found in Arch Linux AUR Package Repository[EB/OL]. (2018-07-10)[2026-04-18]. <https://www.bleepingcomputer.com/news/security/malware-found-in-arch-linux-aur-package-repository/>. Reports that in 2018, at least three packages such as acroread in the AUR had malicious code implanted.
 - LWN.net. Malware found in the Arch Linux AUR repository[EB/OL]. (2018-07-10)[2026-04-18]. <https://lwn.net/Articles/759461/>. LWN's independent report on the same event, cross-verifying the fact of malicious packages in the AUR.
 - openSUSE. Version naming question: 13 -> 42 -> 15 - Why?[EB/OL]. [2026-04-17]. <https://forums.opensuse.org/t/version-naming-question-13-42-15-why/131061>. Discussion in the openSUSE community about the upgrade problems caused by the version number dropping from 42 to 15.
 - The Open Group. Register of UNIX® Certified Products[EB/OL]. [2026-04-17]. <https://www.opengroup.org/openbrand/register/brand3622.htm>. EulerOS (not the openEuler community version) passed UNIX 03 certification. “Product Name: Huawei EulerOS 2.0, Registered on: 8-Sep-2016”.
 - Gentoo. Benefits of Gentoo[EB/OL]. [2026-03-25]. <https://wiki.gentoo.org/wiki/Benefits_of_Gentoo>. Explains the advantages of Gentoo's source-compilation model in flexibility and performance optimization.
 - Gentoo. The philosophy of Gentoo[EB/OL]. [2026-03-25]. <https://www.gentoo.org/get-started/philosophy/>. Introduces Gentoo's design philosophy, centered on user-choice freedom and compilation customization.
 - Arch Linux. Arch compared to other distributions[EB/OL]. [2026-03-25]. <https://wiki.archlinux.org/title/Arch_compared_to_other_distributions>. Compares Arch Linux with other distributions in package management and rolling-update strategy.
-- Stroustrup B. The Design and Evolution of C++[M]. Translated by QIU Zongyan. Beijing: Posts & Telecom Press, 2020. ISBN: 978-7-115-49711-6. The creator of the C++ language details in detail the design decisions and evolution of the language.
+- Stroustrup B. The Design and Evolution of C++[M]. Translated by QIU Zongyan. Beijing: Posts & Telecom Press, 2020. ISBN: 978-7-115-49711-6. The creator of the C++ language describes in detail the design decisions and evolution of the language.
 - UnionTech Security Response Center. deepin-devicemanager Command Injection Vulnerability Security Advisory (UTSA-2024-003941)[EB/OL]. [2026-04-04]. <https://src.uniontech.com/#/security_advisory_detail?utsa_id=UTSA-2024-003941>. Discloses the technical details and impact scope of the deepin device-manager command-injection vulnerability.
 - Fedora Project. Fedora Council Charter[EB/OL]. [2026-04-04]. <https://docs.fedoraproject.org/en-US/council/>. The Fedora project is wholly controlled by Red Hat.
 - Fedora Project. Fedora and Red Hat Enterprise Linux[EB/OL]. [2026-04-18]. <https://docs.fedoraproject.org/en-US/quick-docs/fedora-and-red-hat-enterprise-linux/>. “Fedora is a kind of 'upstream' of Red Hat Enterprise Linux,” Fedora is RHEL's upstream.
