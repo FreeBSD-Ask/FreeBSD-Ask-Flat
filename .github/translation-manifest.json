@@ -3,7 +3,7 @@
   "source": {
     "repo": "FreeBSD-Ask/FreeBSD-Ask",
     "commit": "66268b11",
-    "synced_at": "2026-12-20"
+    "synced_at": "2026-12-21"
   },
   "files": {
     "AGENTS.md": {
@@ -1210,6 +1210,51 @@
       "source": "di-9-zhang-wang-luo-guan-li/di-9.6-jie-xi-tong-dai-li.md",
       "target": "di-9-zhang-wang-luo-guan-li/di-9.6-jie-xi-tong-dai-li.md",
       "sha256": "e3736c1e47fe8f853e7abb0b2362964b0952de8ce6bc91fbb5d5280a944175d7"
+    },
+    "fu-lu1/bug-bao-gao-liu-cheng.md": {
+      "source": "fu-lu1/bug-bao-gao-liu-cheng.md",
+      "target": "fu-lu1/bug-bao-gao-liu-cheng.md",
+      "sha256": "48fce360bdb04d4456b2178b2e3a797332c06e9c1860d9874138045bc7b3b15b"
+    },
+    "fu-lu1/cun-chu-ka.md": {
+      "source": "fu-lu1/cun-chu-ka.md",
+      "target": "fu-lu1/cun-chu-ka.md",
+      "sha256": "351820067fa54397994033e935cf651961e652b735d70e7cb85faf9942db9958"
+    },
+    "fu-lu1/freebsd-kai-fa-can-yu-zhi-nan.md": {
+      "source": "fu-lu1/freebsd-kai-fa-can-yu-zhi-nan.md",
+      "target": "fu-lu1/freebsd-kai-fa-can-yu-zhi-nan.md",
+      "sha256": "d194913d810953477d4902b91c78857e61c93b1a01d87de651b3afd4b4121977"
+    },
+    "fu-lu1/freebsd-you-jian-lie-biao-ding-yue.md": {
+      "source": "fu-lu1/freebsd-you-jian-lie-biao-ding-yue.md",
+      "target": "fu-lu1/freebsd-you-jian-lie-biao-ding-yue.md",
+      "sha256": "b83677a4c2dfa442d3f14de969276b38760bc4d6dc4e6b5569ec23c7f1e51028"
+    },
+    "fu-lu1/mihomo.md": {
+      "source": "fu-lu1/mihomo.md",
+      "target": "fu-lu1/mihomo.md",
+      "sha256": "91fa2dd245dffba8b9c6388cb0d93daa1fecba911914307cc0925b0a7eb119ea"
+    },
+    "fu-lu1/v2ray.md": {
+      "source": "fu-lu1/v2ray.md",
+      "target": "fu-lu1/v2ray.md",
+      "sha256": "96ccf964c61690afbf6e76b50d2f9f5f3e68ef3b56dca94fd116265835bd3550"
+    },
+    "fu-lu2/can-kao-shu-mu.md": {
+      "source": "fu-lu2/can-kao-shu-mu.md",
+      "target": "fu-lu2/can-kao-shu-mu.md",
+      "sha256": "4969f1507a2a0f53bae0a08800ef4be7732018ea42597a771b133443887c63e7"
+    },
+    "fu-lu2/shu-yu-biao.md": {
+      "source": "fu-lu2/shu-yu-biao.md",
+      "target": "fu-lu2/shu-yu-biao.md",
+      "sha256": "d79a7f0984bc3f99c01093d4e8e0ab834cc0310b37dcb519b8746add45cdadd1"
+    },
+    "hou-ji/wo-yu-freebsd-de-gu-shi.md": {
+      "source": "hou-ji/wo-yu-freebsd-de-gu-shi.md",
+      "target": "hou-ji/wo-yu-freebsd-de-gu-shi.md",
+      "sha256": "3e3754268010d55f70f3900e71c260b811792f6f94b2c45d3e0eb54b05142ba8"
     },
     "mu-lu.md": {
       "source": "mu-lu.md",
