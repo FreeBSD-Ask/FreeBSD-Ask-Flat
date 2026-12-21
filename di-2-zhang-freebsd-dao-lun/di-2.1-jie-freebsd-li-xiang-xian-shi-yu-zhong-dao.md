@@ -19,7 +19,7 @@ Image source: [FreeBSD Foundation promotional image](https://i.imgur.com/qW0IePB
 
 ### References
 
-- FreeBSD Foundation. Read how organisations are using FreeBSD across the globe[EB/OL]. [2026-03-25]. <https://freebsdfoundation.org/end-user-stories/>. An official compilation of typical FreeBSD use cases across the fields, maintained by the FreeBSD Foundation.
+- FreeBSD Foundation. Read how organizations are using FreeBSD across the globe[EB/OL]. [2026-03-25]. <https://freebsdfoundation.org/end-user-stories/>. An official compilation of typical FreeBSD use cases across the fields, maintained by the FreeBSD Foundation.
 
 ## Why Choose FreeBSD
 

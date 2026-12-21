@@ -66,7 +66,7 @@ The macOS family of operating systems can be seen as an independent, BSD-like br
 | Virtual file system | Based on the BSD VFS, supporting file systems such as HFS+, APFS, and UFS |
 | User-space tools | BSD user-space tools (such as `ls`, `cp`, `grep`), modified and enhanced by Apple |
 | Memory management | Mach virtual memory management (VM), partially influenced by the BSD memory-management mechanisms, supporting paging, protection, and shared memory |
-| Process model | Mach IPC, Security Trailors, and mandatory access control (MAC) mechanisms, supporting multitasking and security policies |
+| Process model | Mach IPC, Security Trailers, and mandatory access control (MAC) mechanisms, supporting multitasking and security policies |
 
 ## Basic Comparison
 
