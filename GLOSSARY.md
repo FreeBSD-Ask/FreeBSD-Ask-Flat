@@ -129,7 +129,7 @@ This glossary collects the technical terms used in this book, arranged in the or
 | PIE | 位置无关可执行程序 | Position Independent Executable, a security-mitigation technique under which an executable can be loaded at any address |
 | ASLR | 地址空间布局随机化 | Address Space Layout Randomization, a security-mitigation technique that increases the difficulty of attack by randomizing a process's memory layout |
 | DAC | 自主访问控制 | Discretionary Access Control, the standard Unix security model in which the owner of a resource decides access rights |
-| ACL | 访问控制列表 | Access Control List, an object-centerd access-control mechanism that provides finer-grained control than traditional Unix permissions |
+| ACL | 访问控制列表 | Access Control List, an object-centered access-control mechanism that provides finer-grained control than traditional Unix permissions |
 | CHERI | / | Capability Hardware Enhanced RISC Instructions, a CPU-architecture extension developed by the University of Cambridge and SRI International; like Capsicum it was led by Robert N.M. Watson, and CHERI was conceptually inspired by Capsicum, but the two are independent projects rather than derivatives |
 | Container | 容器 | Container, a lightweight operating-system-level virtualization technology that isolates processes and controls resources through isolation mechanisms and resource limits |
 | NAT | 网络地址转换 | Network Address Translation, the technique of translating addresses in IP packet headers from one address to another |
