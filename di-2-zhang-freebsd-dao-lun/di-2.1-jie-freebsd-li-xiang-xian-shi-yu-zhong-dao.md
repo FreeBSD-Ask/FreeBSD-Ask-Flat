@@ -8,7 +8,7 @@ The following are some typical cases of use.
 
 Image source: [FreeBSD Foundation promotional image](https://i.imgur.com/qW0IePB.png).
 
-- Warner Bros. The Matrix[EB/OL]. [2026-03-26]. <https://movie.douban.com/subject/1291843/>. The special effects for The Matrix were made on a cluster of FreeBSD machines. See also Urban M, Tiemann B. FreeBSD Internals[M]. Wisdom East Studio, trans. Beijing: China Machine Press, 2002: 2. ISBN: 978-7-111-10201-4. And FreeBSD Project. FreeBSD Press Release: April 22, 1999[EB/OL]. (1999-04-22)[2026-03-26]. <https://www.freebsd.org/press/press-rel-1/>
+- Warner Bros. The Matrix[EB/OL]. [2026-03-26]. <https://movie.douban.com/subject/1291843/>. The special effects for The Matrix were made on a cluster of FreeBSD machines. See also Urban M, Tiemann B. FreeBSD Unleashed[M]. Wisdom East Studio, trans. Beijing: China Machine Press, 2002: 2. ISBN: 978-7-111-10201-4. And FreeBSD Project. FreeBSD Press Release: April 22, 1999[EB/OL]. (1999-04-22)[2026-03-26]. <https://www.freebsd.org/press/press-rel-1/>
 - The New Stack. Apple's Open Source Roots: The BSD Heritage Behind macOS and iOS[EB/OL]. [2026-03-26]. <https://thenewstack.io/apples-open-source-roots-the-bsd-heritage-behind-macos-and-ios/>. Apple's operating systems such as macOS and iOS draw heavily on the BSD (not only FreeBSD) technology stack. BSD can be called the open-source bedrock of macOS.
 - Sony. FreeBSD Kernel[EB/OL]. [2026-03-26]. <https://www.playstation.com/en-us/oss/ps4/freebsd-kernel/>. The operating system used by Sony's game consoles the PlayStation 4 (PS4) and PlayStation 5 (PS5) is based on FreeBSD. The CellOS of the PlayStation 3 (PS3) and the operating system of the PlayStation Vita (PSV) are likewise built on FreeBSD and NetBSD.
 - FreeBSD Foundation. Netflix Case Study[EB/OL]. [2026-03-26]. <https://freebsdfoundation.org/netflix-case-study/>. Nearly all of Netflix's network activity (content caching/CDN) runs on FreeBSD devices.
@@ -29,7 +29,7 @@ Compared with most mainstream operating systems or kernels, FreeBSD keeps ABI st
 
 The FreeBSD project as a whole is conservative in style and follows the Principle of Least Astonishment (POLA), that is, designs must match users' habits, expectations, and capabilities. Its configuration files and system components do not change frequently, and migration between major versions is handled with great care. FreeBSD also treats breaking changes with caution, requiring ABI stability within a major version.
 
-FreeBSD remains stable not only over its lifetime but also in its major-version updates, which are coherent and stable, so that migration between major versions is convenient. Software versions on FreeBSD can be updated rolling, without locking to a particular version (Python and similar).
+FreeBSD remains stable not only over its lifetime but also in its major-version updates, which are coherent and stable, so that migration between major versions is convenient. Software versions on FreeBSD can be updated on a rolling basis, without being locked to a particular version (such as Python).
 
 ### General reasons for choosing FreeBSD
 
@@ -84,7 +84,7 @@ System configuration and third-party configuration are strictly separated and do
 - The base system is completely BSD-ized and contains no GPL code. Note: only the third-party software in **sys/contrib** contains a small amount of GPL 2.0-licensed code, and no GPL 3.0-licensed code.
 - Software can be compiled and installed from source through BSD's Ports, and configured freely.
 - Software versions are not locked. Common system-dependency software such as Python and GCC are examples. But all FreeBSD systems share the same Ports, so the versions of third-party software are the same whether the system is old or new; only a few pieces of software and system versions are hard-bound, and everything else can be updated rolling.
-- Because of the Ports system, older FreeBSD systems can still obtain and compile software normally; once a system reaches its end of life (EoL), software updates are not lost.
+- Because of the Ports system, older FreeBSD systems can still obtain and compile software normally; software updates are not cut off once a system reaches its end of life (EoL).
 - In the FreeBSD project, documentation is not an afterthought. The FreeBSD doc project has equal standing with the src project, with no primary or secondary status.
 - It is convenient to configure the root partition (**/**) to use the ZFS file system. ZFS is recognized as one of the most feature-complete file systems.
 - A major-version release cycle of once every two years and a maintenance cycle of four years (adjusted from the original five years from FreeBSD 15 onward) guarantee FreeBSD's stability.
@@ -142,7 +142,7 @@ At present, some companies that use Linux as a dedicated-device operating system
 
 ##### References
 
-- Wang Bo. The Future of FreeBSD in China[M]// Wang Bo, ed. *FreeBSD Handbook*. 2nd ed. Beijing: China Machine Press, 2002: Preface. ISBN: 978-7-111-10286-1. Discusses the development prospects and application prospects of FreeBSD in China.
+- Wang Bo. The Future of FreeBSD in China[M]// Wang Bo. *FreeBSD Usage Encyclopedia* (《FreeBSD 使用大全》). 2nd ed. Beijing: China Machine Press, 2002: Preface. ISBN: 978-7-111-10286-1. Discusses the development prospects and application prospects of FreeBSD in China.
 
 ## FreeBSD's current technical limitations
 
@@ -172,4 +172,4 @@ FreeBSD has many advantages, but it also faces real challenges.
 
 ## Exercises
 
-1. Look around for four weeks and analyze which products around you are built on the FreeBSD operating system.
+1. Look around you and analyze which products nearby are built on the FreeBSD operating system.

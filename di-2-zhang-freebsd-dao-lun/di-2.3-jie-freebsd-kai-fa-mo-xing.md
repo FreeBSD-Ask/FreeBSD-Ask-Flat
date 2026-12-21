@@ -22,7 +22,7 @@ A RELEASE version goes through the complete BETA→RC testing cycle; after relea
 
 ## The CURRENT Branch
 
-FreeBSD-CURRENT is the most forward-leaning source code of FreeBSD, containing work in progress, experimental changes, and transitional mechanisms that may appear in the next official release. Although many FreeBSD developers compile FreeBSD-CURRENT's source every day, sometimes the source will not compile. Such problems are resolved as soon as possible, but whether FreeBSD-CURRENT brings disaster or new features depends on which source snapshot is synchronized.
+FreeBSD-CURRENT is the most cutting-edge source code of FreeBSD, containing work in progress, experimental changes, and transitional mechanisms that may appear in the next official release. Although many FreeBSD developers compile FreeBSD-CURRENT's source every day, sometimes the source will not compile. Such problems are resolved as soon as possible, but whether FreeBSD-CURRENT brings disaster or new features depends on which source snapshot is synchronized.
 
 FreeBSD-CURRENT mainly serves three groups of interested parties:
 
@@ -47,7 +47,7 @@ Users of -CURRENT should follow FreeBSD-CURRENT:
 
 FreeBSD-STABLE is the development branch used to release major versions.
 
-Unlike the notion of a “stable release” in a typical Linux distribution, the “stable” in its name refers to the branch's ABI (Application Binary Interface) staying stable, not to the overall stability of the system; it can also be understood as “fixed.” No production server should be updated to FreeBSD-STABLE in an under-tested development or testing environment. Use the latest official FreeBSD release, that is, RELEASE.
+Unlike the notion of a “stable release” in a typical Linux distribution, the “stable” in its name refers to the branch's ABI (Application Binary Interface) staying stable, not to the overall stability of the system; it can also be understood as “fixed.” Do not update any production server to FreeBSD-STABLE, an insufficiently tested development or testing environment. Use the latest official FreeBSD release, that is, RELEASE.
 
 Code in the CURRENT branch, after being sufficiently tested (usually requiring the minimum three-day MFC requirement, where MFC means `Merge From CURRENT`, similar to `backporting`), is pushed to the STABLE branch, but this does not guarantee that neither branch has major defects. Although the FreeBSD-STABLE branch should always compile and run, this is not guaranteed.
 
