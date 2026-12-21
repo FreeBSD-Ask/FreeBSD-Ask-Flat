@@ -4,7 +4,7 @@ This section introduces what a shell is and how to modify the default login envi
 
 ## Overview
 
-A shell is the command interpreter (command interpreter) by which the user interacts with the operating-system kernel: it accepts the commands the user enters and passes them to the kernel for execution. User commands run in the shell, and through the shell the user interacts with the system. The shell provides a command-line interface, receiving and executing commands from the input channel. Many shells provide built-in features to assist with everyday tasks, such as file management, filename wildcarding, command-line editing, command macros, and environment variables. The FreeBSD base system has multiple built-in shells, including the POSIX shell extended (sh(1)) and the C shell extended (tcsh(1)). Other shells can be obtained through FreeBSD Ports, such as Zsh and Bash.
+A shell is the command interpreter by which the user interacts with the operating-system kernel: it accepts the commands the user enters and passes them to the kernel for execution. User commands run in the shell, and through the shell the user interacts with the system. The shell provides a command-line interface, receiving and executing commands from the input channel. Many shells provide built-in features to assist with everyday tasks, such as file management, filename wildcarding, command-line editing, command macros, and environment variables. The FreeBSD base system has multiple built-in shells, including the extended POSIX shell (sh(1)) and the extended C shell (tcsh(1)). Other shells can be obtained through FreeBSD Ports, such as Zsh and Bash.
 
 The shell's position in the operating system is as follows:
 
@@ -37,9 +37,9 @@ The core requirements of the POSIX shell specification include:
 
 The shell the FreeBSD system uses by default is sh. FreeBSD's **/bin/sh** is not the original Bourne shell written by **Stephen R. Bourne** at Bell Labs for UNIX V7 (Bourne comes from the author's name), but is based on the Almquist shell (ash) released by Kenneth Almquist in 1989, which aimed to be a more compact and more efficient replacement for the Bourne shell. During the 4.3BSD-Reno/Net/2 period (1990–1991), ash was introduced into the BSD world, and NetBSD then adopted it as the default /bin/sh; FreeBSD then imported the ash implementation from NetBSD, which basically conforms to the shell requirements of the POSIX.1-2024 standard in terms of functionality.
 
-The common shell in Linux is the GNU utility bash (author Brian Fox). bash is an acronym for “Bourne Again shell,” a pun on “Born Again,” meaning “a reborn Bourne shell.”
+The common shell in Linux is the GNU utility bash (author Brian Fox). bash stands for “Bourne Again shell,” a pun on “Born Again,” meaning “a reborn Bourne shell.”
 
-Linux also provides sh, but it is usually a symbolic link to another shell (in Debian/Ubuntu it links to dash, and in some distributions it links to bash); these are not true sh.
+Linux also provides sh, but it is usually a symbolic link to another shell (in Debian/Ubuntu it links to dash, and in some distributions it links to bash); they are not a real sh implementation.
 
 For example, the default shell of Ubuntu 24.04 LTS is dash:
 

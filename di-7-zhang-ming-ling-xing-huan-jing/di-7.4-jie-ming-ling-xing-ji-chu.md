@@ -80,16 +80,16 @@ The account-switching and logout flow is shown in the figure below:
 
 ![Account-Switching and Logout Flow](../.gitbook/assets/login-exit.png)
 
-- ① Using `su space username` switches to user ykla. If switching from root to ykla, ykla's password is not required:
+- ① Using `su username` (that is, `su` followed by a space and the username) switches to user ykla. If switching from root to ykla, ykla's password is not required:
   - `root@ykla:/`:
   - `root`: the current user is root
   - `@`: “who” is on the “xx” host
   - `ykla`: here it is the hostname, unrelated to user ykla. The hostname can be set by yourself
   - `:/`: indicates the current location is the `/` path
 - ② Note the change in the prompt symbol: root is `#`, and a regular user is `$` (csh is `%`)
-- ③ If you enter only `su` and press Enter, the command means switching from the current user to the root account (if you are already root, nothing changes). Members who are not in the wheel group cannot `su` directly to root, otherwise the system returns a `sorry` error prompt, but they can `su` to other users.
+- ③ If you enter only `su` and press Enter, the command means switching from the current user to the root account (if you are already root, nothing changes). Users who are not members of the wheel group cannot `su` directly to root, otherwise the system returns a `sorry` error prompt, but they can `su` to other users.
 - ④ Switching from a regular user to root requires the root account's login password.
-- ⑤ Entering `exit` logs out the current user; if it is the only logged-in user, you log out to the TTY.
+- ⑤ Entering `exit` logs out the current user; if you are the only logged-in user, you are returned to the TTY login prompt.
 
 > **Thinking Question**
 >

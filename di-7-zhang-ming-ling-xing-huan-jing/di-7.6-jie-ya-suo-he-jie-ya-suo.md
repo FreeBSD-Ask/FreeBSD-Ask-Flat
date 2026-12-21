@@ -52,7 +52,7 @@ $ unzip test.zip # decompress the zip file to the current path
 $ unzip test.zip -d /home/ykla/test # decompress to the specified path; -d means directory
 ```
 
-After the `-d` option of unzip you follow the directory name; there can be a space (such as `-d /path`), or it can be attached (such as `-d/path`).
+unzip's `-d` option is followed by a directory name; the name may be separated by a space (such as `-d /path`) or attached directly (such as `-d/path`).
 
 ## tar
 
@@ -98,7 +98,7 @@ Option descriptions:
 
 ## xz
 
-The base system has `xz` and `unxz`, so no installation is needed. The xz format is one of the formats with the highest compression ratio currently and is especially suitable for archiving large files.
+The base system has `xz` and `unxz`, so no installation is needed. The xz format offers one of the highest compression ratios currently available and is especially suitable for archiving large files.
 
 ### Compressing with `xz`
 

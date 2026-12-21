@@ -14,7 +14,7 @@ FreeBSD/amd64 (ykla) (ttyv0)
 login:
 ```
 
-This screen interface is called a TTY (teletypewriter) in the history of computing technology, and may also be called a physical terminal. A TTY is one of the early interface forms for the user to interact with the operating-system kernel, and before the graphical user interface (GUI) became widespread it was the main means of human-computer interaction (HCI).
+In the history of computing technology, this screen interface is called a TTY (teletypewriter), and may also be called a physical terminal. A TTY is one of the early interface forms for the user to interact with the operating-system kernel, and before the graphical user interface (GUI) became widespread it was the main means of human-computer interaction (HCI).
 
 Explanation:
 
@@ -24,7 +24,7 @@ Explanation:
 | `amd64` | The architecture; Intel and AMD processors usually use amd64 (that is, x86-64) |
 | `ykla` | The hostname, set by the user during system installation |
 | `ttyv0` | The first TTY; numbering for many things in a computer starts from 0 |
-| `login:` | Indicates that the user is logging in |
+| `login:` | Prompts the user to log in |
 
 Enter the username and password to log in to the system:
 
@@ -61,7 +61,7 @@ At this point, you have successfully logged in to the FreeBSD operating system.
 
 > **Note**
 >
-> The password is not echoed to the screen. When FreeBSD involves password entry, the screen does not display any echo characters (UNIX systems usually do not show asterisks or other placeholders); even after you have entered the password, the screen remains blank, and you can simply enter it and press Enter.
+> The password is not echoed to the screen. When FreeBSD prompts for a password, it displays no echo characters at all (UNIX systems usually do not show asterisks or other placeholders); the screen stays blank as you type, and you simply press Enter when finished.
 
 - ①: root is the superuser account in the UNIX system and has the highest privileges. Common operations such as Android rooting, Apple jailbreaking, and Kindle jailbreaking all aim to obtain this root privilege.
 
@@ -93,7 +93,7 @@ If you cannot confirm the username, it is recommended to recover the root passwo
 
 ## Virtual Consoles
 
-Although the system console can be used interactively, system messages are output to the system console by default, which can overwrite the commands or files the user is operating on and affect the work; therefore, users who are accustomed to the command line usually choose a virtual console rather than the system console.
+Although the system console can be used interactively, system messages are output to the system console by default, which can overwrite the commands or files the user is working with on screen and disrupt the work; therefore, users who are accustomed to the command line usually choose a virtual console rather than the system console.
 
 By default, FreeBSD is configured with multiple virtual consoles for entering commands. Each virtual console has its own login prompt and shell, and switching between virtual consoles is quite convenient. Essentially this provides a command-line equivalent of opening multiple windows simultaneously in a graphical environment.
 
@@ -199,9 +199,9 @@ console	none				unknown	off secure	# note this line
 ……(below omitted)……
 ```
 
-By default, the status is set to `secure` (secure). This setting assumes that who has physical access to the keyboard is not a concern, or is already managed by a physical-security policy.
+By default, the status is set to `secure`. This setting assumes that who has physical access to the keyboard is not a concern, or is already managed by a physical-security policy.
 
-Because anyone can access the keyboard, if you change this setting to `insecure` (insecure), it indicates that the physical environment itself is considered insecure. When `secure` in this line is changed to `insecure`, that is:
+Because anyone can access the keyboard, if you change this setting to `insecure`, it indicates that the physical environment itself is considered insecure. When `secure` in this line is changed to `insecure`, that is:
 
 ```ini
 console	none				unknown	off insecure
