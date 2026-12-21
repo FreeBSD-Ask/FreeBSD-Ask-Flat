@@ -8,7 +8,7 @@ The following lists the minimum hardware configuration for the amd64 architectur
 
 ### Minimum Hardware Requirements
 
-amd64 (also called x86-64) is the extension of the 64-bit x86 architecture, widely used in modern personal computers and servers. The minimum hardware requirements for the 15.0-RELEASE version, measured in a virtual-machine environment, are as follows:
+amd64 (also called x86-64) is the 64-bit extension of the x86 architecture, widely used in modern personal computers and servers. The minimum hardware requirements for the 15.0-RELEASE version, measured in a virtual-machine environment, are as follows:
 
 | Category | Scenario/Mode | Minimum requirement |
 | -------- | ------------- | ------------------- |
@@ -69,7 +69,7 @@ Once you understand the hardware support, start downloading the FreeBSD image. F
 
 ![FreeBSD Project Official Website](../.gitbook/assets/freebsd-official-site.png)
 
-Click the `amd64` in yellow background with red text, and the page will jump to the download page:
+Click the `amd64` link (red text on a yellow background), and the page jumps to the download page:
 
 > **Tip**
 >
@@ -120,7 +120,7 @@ In the above list: the first line is the file name, file size, and file build da
 
 It should be noted that the DVD image contains only some of the offline packages, not all of them; the specific list can be found in the source-code file **release/scripts/pkg-stage.sh**, which defines the list of preinstalled packages included in the DVD image.
 
-FreeBSD's installation media all provide no graphical interface by default; it must be installed and configured separately after the system is installed. Although the DVD image contains more packages, because the graphical interface has complex dependencies and the package versions on the DVD may be older, you may still encounter dependency conflicts or version mismatches when installing a graphical interface, so the DVD image is not recommended.
+None of FreeBSD's installation media provide a graphical interface by default; it must be installed and configured separately after the system is installed. Although the DVD image contains more packages, because graphical interfaces have complex dependencies and the package versions on the DVD may be older, you may still encounter dependency conflicts or version mismatches when installing one, so the DVD image is not recommended.
 
 ## Development Versions and Non-amd64 Architectures
 
@@ -132,7 +132,7 @@ To use a development branch, or to download the image for a non-amd64 architectu
 
 > **Warning**
 >
-> Users of development versions should have the time and willingness to follow development developments and browse the mailing lists and the issue-tracking system. Users are also required to have a certain ability to explore and practice. Otherwise, use a RELEASE version.
+> Users of development versions should have the time and willingness to browse development activity and the the mailing lists and the issue-tracking system. Users are also required to have some ability to explore and practice. Otherwise, use a RELEASE version.
 
 | Installer | VM | SD Card | Documentation |
 | --------- | -- | ------- | ------------- |
@@ -156,7 +156,7 @@ Once the main type of installation image is selected, the specific download list
 | CURRENT development version (professional users only) | Virtual machine | <https://download.freebsd.org/snapshots/amd64/amd64/ISO-IMAGES/16.0/> |
 | CURRENT development version (professional users only) | Physical machine | File names ending in `-amd64-memstick.img` or `-amd64-memstick.img.xz` |
 
-Because versions iterate, the actual situation may have changed; please look it up yourself and choose an appropriate RELEASE version for the production environment.
+Because versions change over time, the actual situation may have changed; please check for yourself and choose an appropriate RELEASE version for the production environment.
 
 ### References
 
@@ -172,7 +172,7 @@ After downloading the FreeBSD image, you need to burn it to a USB drive before i
 
 When creating a USB installation medium, it is recommended to use images in the `-img` or `-img.xz` format. The `.iso` image uses hybrid boot mode, which supports booting from both an optical drive and a USB drive, but it may not fully conform to the UEFI specification, and writing it directly to a USB drive may cause boot errors. See FreeBSD Project. FreeBSD -.iso files not support written to USB drive[EB/OL]. [2026-03-25]. <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=236786>. This bug report records the compatibility problem of writing ISO images directly to USB devices. Readers are advised to prefer images ending in `iso` when installing from optical media, virtual machines, or cloud platforms; for physical-machine USB installation, prefer `img` images.
 
-However, there are exceptions. Some hosts' UEFI firmware supports booting from a USB drive burned with a `.iso` image (for example, some older Hasee computers), but not all hosts support this way (for example, some Xiaomi computers may fail to boot).
+However, there are exceptions. Some hosts' UEFI firmware supports booting from a USB drive burned with a `.iso` image (for example, some older Hasee computers), but not all hosts support this method (for example, some Xiaomi computers may fail to boot).
 
 Because device types vary, even if a test passes on one host, FreeBSD's two ISO images may still have compatibility problems. If you encounter boot problems, first try burning the `img` image with Rufus.
 
@@ -252,7 +252,7 @@ When compiling and installing, make sure the source code is present in the **/us
 
 > **Tip**
 >
-> If the Realtek network card still has problems such as dropped streams or intermittent connections, try using the Port **net/realtek-re-kmod198** instead of **realtek-re-kmod**.
+> If the Realtek network card still has problems such as connection drops or intermittent connectivity, try using the Port **net/realtek-re-kmod198** instead of **realtek-re-kmod**.
 
 Related file structure:
 
@@ -299,7 +299,7 @@ Intel network cards are also a common type of network adapter, and FreeBSD suppo
 
 #### 2.5 G
 
-The Intel i225-V and i226-V 2.5 G network cards can be driven by default, without additional configuration. Tested and passing on the I226-V rev04 model, using the `igc` driver, with the network card shown in the `igc0` style.
+The Intel i225-V and i226-V 2.5 G network cards work by default, without additional configuration. Tested and working on the I226-V rev04 model, using the `igc` driver; the network card appears as `igc0`.
 
 References:
 
@@ -326,16 +326,16 @@ USB network cards are highly portable and convenient to use, suitable for tempor
 | Type | Brand/Model | Chipset/Parameters | Notes |
 | ---- | ----------- | ------------------ | ----- |
 | USB Ethernet card | UGREEN USB Fast Ethernet Card CR110 | AX88772A 100M | / |
-| USB Ethernet card | UGREEN USB Gigabit Ethernet Card CM209 | AX88179A 1000M | Dropped streams before 15.0-RELEASE |
+| USB Ethernet card | UGREEN USB Gigabit Ethernet Card CM209 | AX88179A 1000M | Connection drops before 15.0-RELEASE |
 | Type-C Ethernet card | UGREEN Type-C to Fast Ethernet Card 30287 | AX88772A 100M | / |
-| Type-C Ethernet card | UGREEN Type-C to Gigabit Ethernet Card CM199 | AX88179A 1000M | Dropped streams before 15.0-RELEASE. Testing on a Raspberry Pi 5 shows that under 15.0-RELEASE the AX88179A and RTL8156B network cards can now run continuously and stably without dropping streams, with the longest continuous run exceeding 72 hours |
+| Type-C Ethernet card | UGREEN Type-C to Gigabit Ethernet Card CM199 | AX88179A 1000M | Connection drops before 15.0-RELEASE. Testing on a Raspberry Pi 5 shows that under 15.0-RELEASE the AX88179A and RTL8156B network cards can now run continuously and stably without connection drops, with the longest continuous run exceeding 72 hours |
 | USB wireless network card | COMFAST CF-WU810N (discontinued) | RTL8188EUS 2.4 G 150 M | Driven by `rtwn` |
 | USB wireless network card | COMFAST CF-912AC | RTL8812AU 2.4 G & 5 G 1200 M | Driven by `rtwn` |
 | USB wireless network card | COMFAST CF-915AC | RTL8811AU 2.4 G & 5 G 600 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
 | USB wireless network card | UGREEN N300 M | RTL8192EU 2.4 G 300 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
 | USB wireless network card | UGREEN AC 1300 M-Dual Band | RTL8812AU 2.4 G & 5 G 1300 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
-| USB Ethernet card | UGREEN USB 2.5 G Network Card CM275 | RTL8156 2.5 G | Dropped streams before 15.0-RELEASE |
-| Type-C Ethernet card | UGREEN Type-C to 2.5 G Network Card | RTL8156 2.5 G | Dropped streams before 15.0-RELEASE |
+| USB Ethernet card | UGREEN USB 2.5 G Network Card CM275 | RTL8156 2.5 G | Connection drops before 15.0-RELEASE |
+| Type-C Ethernet card | UGREEN Type-C to 2.5 G Network Card | RTL8156 2.5 G | Connection drops before 15.0-RELEASE |
 
 VendorID and ProductID are the two standard identifiers of USB/PCI devices; the driver uses these two IDs to identify and match hardware.
 

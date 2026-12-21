@@ -43,7 +43,7 @@ Some manufacturers recommend upgrading the motherboard BIOS/firmware only when n
 
 ## Boot Hangs on Some Service
 
-When installing an older version, the system boot may stay for a long time on services such as sendmail; when a static IP address needs to be configured, the system may instead keep trying DHCP.
+When installing an older version, the system may hang for a long time during boot on services such as sendmail; when a static IP address needs to be configured, it may instead keep trying DHCP.
 
 In this case, try pressing **Ctrl** + **C** to interrupt that service, allowing the system to continue booting.
 

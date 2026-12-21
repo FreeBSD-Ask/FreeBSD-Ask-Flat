@@ -18,7 +18,7 @@ This USB drive has a capacity of 64 GB.
 
 ## Restoring a USB Boot Drive with DiskGenius
 
-First, the method for restoring a USB drive with DiskGenius. DiskGenius is a disk-management tool whose official website is <https://www.diskgenius.cn/>. The free version of this software meets the needs of the operations described in this section.
+First, the method for restoring a USB drive with DiskGenius is described. DiskGenius is a disk-management tool whose official website is <https://www.diskgenius.cn/>. The free version of this software meets the needs of the operations described in this section.
 
 ### Downloading DiskGenius
 
@@ -90,7 +90,7 @@ Right-click the blank area and choose “Create New Partition”.
 
 ![DiskGenius](../.gitbook/assets/diskgenius-10.png)
 
-Set the parameters as follows: choose `exFAT` as the file system (good generality, all mainstream operating systems support read/write, and it is not limited by the 4 GB single-file size limit), check “Align to the following number of sectors,” and choose “4096 sectors” (to achieve 4K alignment).
+Set the parameters as follows: choose `exFAT` as the file system (broad compatibility: all mainstream operating systems support reading and writing it, and it is not limited by the 4 GB single-file size limit), check “Align to the following number of sectors,” and choose “4096 sectors” (to achieve 4K alignment).
 
 ![DiskGenius](../.gitbook/assets/diskgenius-11.png)
 
@@ -214,7 +214,7 @@ At this point, the software has automatically assigned the drive letter `E` to t
 
 ## Restoring with the diskpart Command
 
-Besides graphical tools, you can also use Windows's built-in command-line tool diskpart to restore the USB drive. To restore the USB drive with the command-line tool, first open PowerShell as administrator, then choose the corresponding steps according to the USB drive's partition-table type.
+Besides graphical tools, you can also use the built-in Windows command-line tool diskpart to restore the USB drive. To restore the USB drive with the command-line tool, first open PowerShell as administrator, then choose the corresponding steps according to the USB drive's partition-table type.
 
 MBR (Master Boot Record) and GPT (GUID Partition Table) are the two common disk partition-table formats, compared as follows:
 
@@ -234,7 +234,7 @@ Open PowerShell: right-click the Windows icon and choose “Windows PowerShell (
 
 ### MBR Partition Table
 
-First, the method for restoring a USB drive with an MBR partition table.
+First, the method for restoring a USB drive with an MBR partition table is described.
 
 ```powershell
 PS C:\WINDOWS\system32> diskpart # enter diskpart

@@ -119,8 +119,8 @@ This step sets the system hostname.
 
 ### References
 
-- FreeBSD Project. Bug 286847: If the hostname is not set for the host, the value “Amnesiac” should be written to rc.conf.[EB/OL]. [2026-03-25]. <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=286847>. This bug report proposes writing a default value when the hostname is empty; this bug report was found by the author.
-- FreeBSD Project. freebsd-src/libexec/getty/main.c[EB/OL]. [2026-03-25]. <https://github.com/freebsd/freebsd-src/blob/80c12959679ab203459dc20eb9ece3a7328b7de5/libexec/getty/main.c#L178>. This code segment contains the login-prompt display logic, the source code of `Amnesiac`.
+- FreeBSD Project. Bug 286847: If the hostname is not set for the host, the value “Amnesiac” should be written to rc.conf.[EB/OL]. [2026-03-25]. <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=286847>. This bug report proposes writing a default value when the hostname is empty; this bug was discovered by the author.
+- FreeBSD Project. freebsd-src/libexec/getty/main.c[EB/OL]. [2026-03-25]. <https://github.com/freebsd/freebsd-src/blob/80c12959679ab203459dc20eb9ece3a7328b7de5/libexec/getty/main.c#L178>. This code segment contains the login-prompt display logic; `Amnesiac` appears in the source code.
 - FreeBSD Project. bsdinstall: Warn if hostname is empty[EB/OL]. [2026-03-25]. <https://github.com/freebsd/freebsd-src/pull/1700>. This PR adds a warning for an empty hostname.
 
 ## Selecting the Installation Type
@@ -129,7 +129,7 @@ After setting the hostname, select the system installation type. FreeBSD 15 prov
 
 > **Note**
 >
-> In FreeBSD 14, the installer does not offer the package (PkgBase) installation method and supports only the traditional distribution-set installation. The installation screen title then is “Select Components,” and you go directly to the component-selection step.
+> In FreeBSD 14, the installer does not offer the package (PkgBase) installation method and supports only the traditional distribution-set installation. In that case, the installation screen is titled “Select Components,” and you go directly to the component-selection step.
 
 ![Selecting the Installation Type](../.gitbook/assets/select-components-15.png)
 
@@ -147,9 +147,9 @@ PkgBase is a new installation method; note the following points.
 
 `Would you like to fetch packages from the Internet, or use some packages included on this installation medium?`
 
-The PkgBase scheme originated with the TrueOS project (formerly PC-BSD, sponsored by iXsystems, which independently maintained a FreeBSD-based PkgBase binary repository around 2019–2020, providing an important reference for the subsequent official adoption of the scheme by FreeBSD). The TrueOS core project later stopped development, but the PkgBase-related work was taken over by FreeBSD project maintainers and continues to evolve. PkgBase aims to manage the base system (kernel and user space) in package form, split into independent binary packages manageable by the `pkg` tool.
+The PkgBase scheme originated with the TrueOS project (formerly PC-BSD, sponsored by iXsystems); around 2019–2020, the project independently maintained a FreeBSD-based PkgBase binary repository, providing an important reference for the subsequent official adoption of the scheme by FreeBSD. The TrueOS core project later stopped development, but the PkgBase-related work was taken over by FreeBSD project maintainers and continues to evolve. PkgBase aims to manage the base system (kernel and user space) in package form, split into independent binary packages manageable by the `pkg` tool.
 
-This design approach is fairly close to common Linux distributions. Note that PkgBase has a certain tension between system stability and ease of use:
+This design approach is fairly close to that of common Linux distributions. Note that PkgBase has a certain tension between system stability and ease of use:
 
 - It may affect stability: the risk of damaging the base system increases (this problem has drawn increasing attention as feedback increased after widespread community use);
 - It improves ease of use: it lowers the cost of switching between different FreeBSD version branches; developers can more conveniently update between branches such as stable and current, and ordinary users no longer have to endure the long wait of the freebsd-update tool.
@@ -210,7 +210,7 @@ Besides the package installation method, you can also choose the traditional dis
 
 > **Warning**
 >
-> **Do not** select components other than `kernel-dbg`, `lib32`, and `src`; these components need to be downloaded and installed from the network, which may be slow. Install them separately after the system installation if needed.
+> **Do not** select components other than `kernel-dbg`, `lib32`, and `src`; these components need to be downloaded and installed over the network, which may be slow. Install them separately after the system installation if needed.
 >
 > If a prompt to select a mirror site appears during installation, it is usually because you selected extra components that need to be downloaded from the network; please avoid this operation.
 
@@ -228,7 +228,7 @@ Besides the package installation method, you can also choose the traditional dis
 
 After selecting the installation method and components, allocate disk space for the system.
 
-FreeBSD 15.0-RELEASE supports choosing UFS or ZFS as the root file system. In older versions, the `bsdinstall` tool supported only UFS; FreeBSD Project. Revision 256361: bsdinstall: add ZFS support[EB/OL]. [2026-03-25]. <https://svn.freebsd.org/viewvc/base?view=revision&revision=256361>. This revision records that bsdinstall gained ZFS support, and `bsdinstall` began to support ZFS. With the manual installation method, booting from ZFS was already supported as early as the FreeBSD 8.0-CURRENT development stage (see delphij. Is ZFS as / a good idea?[EB/OL]. [2026-03-25]. <https://blog.delphij.net/posts/2008/11/zfs-1/>). This blog discusses the technical feasibility of early FreeBSD ZFS root-partition booting.
+FreeBSD 15.0-RELEASE supports choosing UFS or ZFS as the root file system. In older versions, the `bsdinstall` tool supported only UFS; FreeBSD Project. Revision 256361: bsdinstall: add ZFS support[EB/OL]. [2026-03-25]. <https://svn.freebsd.org/viewvc/base?view=revision&revision=256361>. This revision records the addition of ZFS support to `bsdinstall`. Under manual installation, booting from ZFS was already supported as early as the FreeBSD 8.0-CURRENT development stage (see delphij. Is using ZFS for / a good idea?[EB/OL]. [2026-03-25]. <https://blog.delphij.net/posts/2008/11/zfs-1/>). This blog discusses the technical feasibility of early FreeBSD ZFS root-partition booting.
 
 ![Disk Partitioning Menu](../.gitbook/assets/disk-partition-menu-15.png)
 
@@ -302,11 +302,11 @@ Only older computers (such as those before 2013) should consider the `GPT (BIOS)
 
 > **Tip**
 >
-> If you set this option to `GPT (UEFI)` rather than another, the subsequent partitioning and system-update processes will be simpler.
+> If you set this option to `GPT (UEFI)` rather than any other value, the subsequent partitioning and system-update processes will be simpler.
 
 > **Note**
 >
-> Set the swap-partition size (`Swap Size`) carefully. If the system is used as a desktop environment and needs hibernation, the swap space should be at least 1× the physical memory; if it is a pure server environment with more than 16 GB of memory, 4-8 GB of swap is usually enough; if memory is more than 64 GB and kernel crash dumps are not needed, swap can be smaller or even zero. Older systems with small physical memory that need to run large applications may appropriately increase it as the case requires. This is because ZFS and UFS file systems are hard to shrink once created, while using the `dd` command to create a swap file or adjusting later may bring performance overhead or complexity.
+> Set the swap-partition size (`Swap Size`) carefully. If the system is used as a desktop environment and needs hibernation, the swap space should be at least 1× the physical memory; if it is a pure server environment with more than 16 GB of memory, 4-8 GB of swap is usually enough; if memory is more than 64 GB and kernel crash dumps are not needed, swap can be smaller or even zero. Older systems with little physical memory that need to run large applications may increase it as appropriate. ZFS and UFS file systems are hard to shrink once created, and creating a swap file with the `dd` command or resizing swap later may introduce performance overhead or complexity.
 
 > **Tip**
 >
@@ -373,7 +373,8 @@ Taking an NVMe hard disk as an example, the disk structure after enabling geli d
 | freebsd-zfs | / | **/dev/nda0p2**, **/dev/nda0p2.eli** |
 | freebsd-swap | | **/dev/nda0p3**, **/dev/nda0p3.eli** |
 
-The EFI system partition is the same as in a normal installation, with no special changes. At boot, the system prompts for the password to decrypt and mount the root partition. If you need to mount this encrypted partition in the LiveCD environment, the operation is fairly convenient (no key file is needed, only the password). Assuming the root partition is **/dev/nda0p2**, run the following command:
+The EFI system partition is the same as in a normal installation, with no special changes. At boot, the system prompts for the password to decrypt and mount the root partition.
+If you need to mount this encrypted partition in the LiveCD environment, the operation is fairly convenient (no key file is needed, only the password). Assuming the root partition is **/dev/nda0p2**, run the following command:
 
 ```sh
 # geli attach /dev/nda0p2
@@ -454,7 +455,7 @@ Extracting and installing the relevant distribution files:
 
 ![Extracting and Installing](../.gitbook/assets/extract-install.png)
 
-## Setting the root Password
+## Setting the Root Password
 
 After disk partitioning is complete, set a password for the system administrator account.
 
@@ -478,7 +479,7 @@ After setting the root password, configure the network so that the system can co
 
 ### Ethernet Card
 
-First, the configuration method for an Ethernet card.
+First, the configuration method for an Ethernet card is described.
 
 ![Selecting the Network Interface](../.gitbook/assets/select-network-if-15.png)
 
@@ -536,7 +537,7 @@ Usually you can keep the DNS settings assigned by DHCP, or specify them manually
 
 > **Note**
 >
-> Traditional DNS queries are transmitted in plaintext and may be intercepted or tampered with by third parties (such as DNS hijacking or DNS pollution). It is recommended to prefer providers that support encrypted DNS protocols (DoH or DoT) to protect the privacy and security of DNS queries. For domestic users accessing domestic websites, Alibaba Cloud or Tencent DNS usually has lower latency; when accessing international websites, Cloudflare or Google DNS may perform better.
+> Traditional DNS queries are transmitted in plaintext and may be intercepted or tampered with by third parties (such as DNS hijacking or DNS poisoning). It is recommended to prefer providers that support encrypted DNS protocols (DoH or DoT) to protect the privacy and security of DNS queries. For domestic users accessing domestic websites, Alibaba Cloud or Tencent DNS usually has lower latency; when accessing international websites, Cloudflare or Google DNS may perform better.
 
 Use the **arrow keys** to switch options and press **Enter** to confirm.
 
@@ -544,7 +545,7 @@ Use the **arrow keys** to switch options and press **Enter** to confirm.
 
 > **Warning**
 >
-> Because of the known Bug 289202 (missing China regulatory domain), using the installer's wireless-network configuration function is currently not recommended. If a network connection is needed, prioritize completing the installation through an Ethernet card; it is recommended to configure the wireless network separately after the system installation is complete and rebooted, referring to the wireless-network chapter of this book (especially for cards such as Broadcom). Otherwise the installer may be unresponsive for a long time or trigger a kernel error (panic).
+> Because of the known Bug 289202 (missing China regulatory domain), using the installer's wireless-network configuration function is currently not recommended. If a network connection is needed, prioritize completing the installation through an Ethernet card; it is recommended to configure the wireless network separately after the system installation is complete and rebooted, referring to the wireless-network chapter of this book (especially for cards such as Broadcom). Otherwise the installer may become unresponsive for a long time or trigger a kernel error (panic).
 
 ![Selecting the Wireless Network Interface](../.gitbook/assets/wifi-select-interface.png)
 
@@ -616,7 +617,7 @@ Usually you can keep the DNS settings assigned by DHCP, or specify them manually
 
 - FreeBSD Project. Regulatory Domain Support[EB/OL]. [2026-03-25]. <https://wiki.freebsd.org/WiFi/RegulatoryDomainSupport>. This page introduces the status of FreeBSD wireless regulatory-domain support.
 - FreeBSD Project. freebsd-src/lib/lib80211/regdomain.xml[EB/OL]. [2026-03-25]. <https://github.com/freebsd/freebsd-src/blob/main/lib/lib80211/regdomain.xml>. This file defines the 802.11 wireless regulatory-domain configuration; the location of regdomain.xml in the source code.
-- FreeBSD Project. regdomain.xml -- 802.11 wireless regulatory definitions[EB/OL]. [2026-03-25]. <https://man.freebsd.org/cgi/man.cgi?query=regdomain&sektion=5>. This manual page explains the wireless regulatory-domain configuration-file format; for the corresponding codes, see the **/etc/regdomain.xml** file in the system.
+- FreeBSD Project. regdomain.xml -- 802.11 wireless regulatory definitions[EB/OL]. [2026-03-25]. <https://man.freebsd.org/cgi/man.cgi?query=regdomain&sektion=5>. This manual page explains the wireless regulatory-domain configuration-file format; for the corresponding codes, see the **/etc/regdomain.xml** file on the system.
 - Alibaba Cloud. Alibaba Cloud Public DNS[EB/OL]. [2026-03-25]. <https://www.alidns.com/>. This service provides public DNS resolution.
 - Tencent Cloud. DNSPod Public DNS[EB/OL]. [2026-06-10]. <https://www.dnspod.cn/Products/Public.DNS>. The free public DNS recursive resolution service provided by Tencent.
 - Cloudflare. Cloudflare DNS[EB/OL]. [2026-06-10]. <https://1.1.1.1/>. The public DNS service provided by Cloudflare with a focus on privacy and speed.
@@ -732,7 +733,7 @@ Automatically detects and installs the required hardware firmware.
 
 > **Warning**
 >
-> It is recommended to uncheck all items at this step, that is, not to install any firmware. Online installation may fail or take too long because of network problems, and this step does not affect the system's basic boot and core functions. After canceling firmware installation, hardware such as wireless network cards and GPUs will not work properly on the system's first boot; after the installation is complete and the network is connected, install the firmware through the `fwget` command;
+> It is recommended to uncheck all items at this step, that is, not to install any firmware. Online installation may fail or take too long because of network problems, and this step does not affect the system's basic boot and core functions. If you skip firmware installation, hardware such as wireless network cards and GPUs will not work properly on the system's first boot; after the installation is complete and the network is connected, install the firmware through the `fwget` command;
 >
 > In FreeBSD 14 physical-machine installations, this step may display a list of firmware to install (such as graphics-card firmware); likewise uncheck them, and use the `fwget` command after the installation is complete.
 
