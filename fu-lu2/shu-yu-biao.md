@@ -70,7 +70,7 @@ This glossary collects the technical terms used in this book, arranged in the or
 | DHCP | 动态主机配置协议 | Dynamic Host Configuration Protocol, the protocol that automatically assigns network configuration such as IP addresses to hosts |
 | SSH | 安全外壳协议 | Secure Shell, the protocol used for secure remote login |
 | DNS | 域名系统 | Domain Name System, the distributed naming system that maps domain names to IP addresses |
-| Virtualisation | 虚拟化 | The technology of abstracting a computer's physical resources into logical resources so that multiple operating systems or applications run independently on the same physical hardware |
+| Virtualization | 虚拟化 | The technology of abstracting a computer's physical resources into logical resources so that multiple operating systems or applications run independently on the same physical hardware |
 | Virtual Machine | 虚拟机 | A complete computer system emulated through virtualization technology |
 | VirtIO | / | A virtualization I/O framework that provides standardized, high-performance I/O interfaces for virtual machines |
 | Serial Console | 串口控制台 | Serial Console, an interface for system administration and debugging through a serial port |

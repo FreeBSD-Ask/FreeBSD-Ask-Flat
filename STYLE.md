@@ -1,58 +1,58 @@
-# 翻译风格指南（STYLE）
+# Translation Style Guide (STYLE)
 
-> 本文件为英文版翻译的强制风格基线。审校二环节（术语与专名校）以此为准。
+> This file is the mandatory style baseline for the English translation. The second review stage (terminology and proper nouns) is judged against it.
 
-## 1. 语言
+## 1. Language
 
-- 美式英语（localization、license、behavior、analyze）。
-- 标题、一级标题、章节标题用 Title Case。
-- 句末只用半角标点；英文文本中夹入的中文引文保留原中文（书名、篇名、引文），首次出现时加英文译注。
-- 中文与英文/数字之间保留一个半角空格（沿用源库 md-padding 习惯）。
+- American English (localization, license, behavior, analyze).
+- Use Title Case for headings, H1s, and section titles.
+- Use half-width punctuation at the end of sentences; Chinese quotations embedded in English text keep their original Chinese (book titles, article titles, quotations), with an English gloss or note on first occurrence.
+- Keep one half-width space between Chinese and Latin letters or digits (following the source repository's md-padding convention).
 
-## 2. 格式
+## 2. Formatting
 
-- Markdown 基础语法；MD013 关闭，一段一行。
-- 代码块标注语言（`sh`、`c`、`conf` 等）；命令块与示例输出分开。
-- 裸 URL 写作 `<https://example.com>`。
-- 强调用 `*italic*` 与 `**bold**`。
-- 文件末尾单个换行，无连续空行，行尾无空格。
-- 表格 MD060 compact + aligned_delimiter；CJK 字符按 2、ASCII 按 1 计算列宽。
+- Basic Markdown syntax; MD013 is off, one paragraph per line.
+- Annotate code blocks with a language (`sh`, `c`, `conf`, etc.); keep command blocks separate from example output.
+- Write bare URLs as `<https://example.com>`.
+- Use `*italic*` and `**bold**` for emphasis.
+- A single newline at the end of the file, no consecutive blank lines, no trailing spaces.
+- Tables use MD060 compact + aligned_delimiter; compute column widths with CJK characters as 2 and ASCII as 1.
 
-## 3. 术语（详见 GLOSSARY.md）
+## 3. Terminology (see GLOSSARY.md for details)
 
-- FreeBSD 专名保留英文原词：jail、ports、pkg、ZFS、OpenZFS、bhyve、Capsicum、DTrace、Netgraph、ipfw、pf、pfSense 等。
-- 中文术语在英文文本中首次出现时给出英文对应：如 "Jail（监狱/容器）" 只用于必要处，正文以英文术语为主。
-- 命令名、文件名、选项不加反引号当其为裸命令（如 `mv`、`cp`）；带选项/参数/路径时加反引号。
-- root 提示符 `#`、普通用户 `$`，不用 sudo 代替（讲解 sudo 本身时除外）。
-- 版本号一律写明：FreeBSD 15、KDE 6、X.Org、Wayland 等。
+- Keep FreeBSD proper names in their original English form: jail, ports, pkg, ZFS, OpenZFS, bhyve, Capsicum, DTrace, Netgraph, ipfw, pf, pfSense, and so on.
+- When a Chinese term first appears in English text, give its English equivalent: for example "Jail（监狱/容器）" is used only where necessary; the body text relies mainly on English terms.
+- Do not put command names, file names, or options in backticks when they are bare commands (such as `mv`, `cp`); use backticks when they carry options, parameters, or paths.
+- The root prompt is `#` and the ordinary user prompt is `$`; do not substitute sudo, except when explaining sudo itself.
+- Always state version numbers: FreeBSD 15, KDE 6, X.Org, Wayland, and so on.
 
-## 4. 文学性文本（前言、致读者、绪论、后记）
+## 4. Literary Texts (prefaces, To the Reader, introduction, afterword)
 
-- 学术性意译：意义优先，保留原文修辞、论证节奏与长句结构。
-- 不删减、不扩写；不「现代化」重写。
-- 古典引文（如《晋书》《列子》、尼采、尼采、海德格尔等）译出并注明出处（书名、篇名、作者），必要时加译注。
-- 中文成语、典故按语境意译，首次出现可加 `(Chinese idiom, literally "…")` 式译注。
+- Academic paraphrase: meaning first, preserving the original rhetoric, argumentative rhythm, and long-sentence structure.
+- Do not cut or expand; do not rewrite to “modernize.”
+- Translate classical quotations (such as the *Book of Jin*, the *Liezi*, Nietzsche, Heidegger, and so on) and cite the source (book, chapter, author), adding a translator's note where necessary.
+- Render Chinese idioms and allusions according to context; on first occurrence a note of the form `(Chinese idiom, literally "…")` may be added.
 
-## 5. 本地化与中国特有内容
+## 5. Localization and China-Specific Content
 
-- 忠实保留事实、链接、名称：QQ 群、微信群、CFC（Chinese FreeBSD Community）、境内镜像、人民币价格、中文资源链接。
-- 首次出现时加简短译注，如 QQ group (a Chinese messaging platform)、WeChat (a Chinese messaging app)。
-- 不改编、不删除、不替换为境外等价物。
+- Faithfully keep facts, links, and names: QQ groups, WeChat groups, CFC (Chinese FreeBSD Community), domestic mirrors, prices in renminbi, and Chinese resource links.
+- Add a brief translator's note on first occurrence, such as QQ group (a Chinese messaging platform), WeChat (a Chinese messaging app).
+- Do not adapt, delete, or replace them with foreign equivalents.
 
-## 6. 译注
+## 6. Translator's Notes
 
-- 必要处使用 `> **Note:**` 或括号内短注。
-- 源文错误、过时内容不静默改写，用译注说明（"This section refers to an outdated practice; see …"）。
-- 理论未实测内容保留原文警告标签，翻译为 `> **Warning:** The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an issue so this tag can be removed.`
+- Use `> **Note:**` or a short parenthetical note where necessary.
+- Do not silently rewrite source errors or outdated content; explain them in a note ("This section refers to an outdated practice; see …").
+- Keep the original warning tag for theoretical, untested content, translated as `> **Warning:** The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an issue so this tag can be removed.`
 
-## 7. 语气
+## 7. Tone
 
-- 全书语气温和而坚定；面向零基础读者，不假定使用背景。
-- 减少原文引用，改写并删除冗余。
-- 章节标题在 SUMMARY.md 与 H1 中逐字一致。
+- The tone of the whole book is gentle but firm; it targets readers with no background and assumes none.
+- Reduce quotations from the source, rewrite them, and delete redundancy.
+- Chapter titles must match word for word in SUMMARY.md and the H1.
 
-## 8. 禁止
+## 8. Prohibited
 
-- 不使用 Gitee 等无法保证长期可访问的境内平台链接。
-- 不臆造数据、版本、价格。
-- 不改动代码、命令、配置的输出内容（仅翻译注释与说明文字）。
+- Do not use links to domestic platforms that cannot guarantee long-term access, such as Gitee.
+- Do not invent data, versions, or prices.
+- Do not change the output of code, commands, or configurations (translate only comments and explanatory text).
