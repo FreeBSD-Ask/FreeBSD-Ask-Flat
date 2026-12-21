@@ -4,7 +4,7 @@ In the environment of macOS 15.7.3 and Parallels Desktop 26.3.3 (57507), FreeBSD
 
 > **Warning**
 >
-> This section is based on Apple M1, so you should choose the FreeBSD of the aarch64 architecture.
+> This section is based on Apple M1, so you should choose the aarch64 build of FreeBSD.
 
 ## Configuring the Virtual Machine
 
@@ -50,7 +50,7 @@ Begin installing the FreeBSD system.
 
 ![Installing the FreeBSD System](../.gitbook/assets/parallels-8.png)
 
-A preview of the effect after installing the desktop environment:
+A preview of the desktop environment after installation:
 
 ![Desktop Interface](../.gitbook/assets/parallels-9.png)
 
@@ -58,6 +58,6 @@ After installing the desktop environment, the system runs normally, but the reso
 
 ## Verifying CPU Usage
 
-After manually installing the Port **sysutils/htop** and observing, CPU usage is normal, with no additional adjustment needed.
+After manually installing the Port **sysutils/htop**, observation shows that CPU usage is normal, with no additional adjustment needed.
 
 ![htop](../.gitbook/assets/parallels-10.png)

@@ -136,7 +136,7 @@ Or compile and install with the Ports system:
 > # pkg install open-vm-tools-nox11
 > ```
 
-After installation, the virtual machine's screen can usually be auto-scaled without extra configuration.
+After installation, the virtual machine's screen usually adapts automatically without extra configuration.
 
 > **Note**
 >
@@ -204,7 +204,7 @@ Install the virtual-machine enhancement tools (Open VM Tools) first.
 
 > **Note**
 >
-> In this example, the virtual-machine name shows as “Windows 11” because that virtual machine is configured as a Windows 11 and FreeBSD dual system; this is normal.
+> In this example, the virtual-machine name shows as “Windows 11” because that virtual machine is configured as a Windows 11 and FreeBSD dual-boot setup; this is normal.
 
 List the currently available VMware shared folders:
 

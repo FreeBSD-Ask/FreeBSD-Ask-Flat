@@ -4,7 +4,7 @@ In the environment of macOS 15.7.3 and VMware Fusion Professional 26H1 (25388279
 
 > **Note**
 >
-> macOS 14 is not recommended; it may cause the keyboard to be unable to input because of compatibility problems, which requires special attention.
+> Using macOS 14 is not recommended: compatibility problems may prevent keyboard input, so take particular care.
 
 ## Downloading FreeBSD
 

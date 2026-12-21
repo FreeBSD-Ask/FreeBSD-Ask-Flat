@@ -1,6 +1,6 @@
 # 6.3 Installing FreeBSD with Hyper-V
 
-Hyper-V is an enterprise-class hypervisor developed by Microsoft (Microsoft) for Windows and Windows Server, and is a built-in component of the system. This section introduces the complete flow of installing and configuring FreeBSD in Hyper-V.
+Hyper-V is an enterprise-class hypervisor developed by Microsoft for Windows and Windows Server, and is a built-in component of the system. This section introduces the complete flow of installing and configuring FreeBSD in Hyper-V.
 
 ## An Introduction to Hyper-V
 
@@ -37,7 +37,7 @@ Hyper-V is divided into two virtual-machine architectures: Gen 1 (first generati
 | Gen 1 | IDE + SCSI | Supports only MBR |
 | Gen 2 | SCSI only | Supports only UEFI (including Secure Boot and PXE support) |
 
-The virtual machine created quickly by default is a Gen 2 architecture.
+A virtual machine created with Quick Create uses Gen 2 by default.
 
 > **Note**
 >
@@ -67,7 +67,7 @@ This section is tested and demonstrated based on the following software and hard
 
 > **Note**
 >
-> Hyper-V is not supported on Windows Home edition or Chinese Home edition.
+> Hyper-V is not supported on Windows Home or Windows Home China editions.
 
 Enable the Hyper-V feature component in the Windows system. Right-click the Windows logo and choose “Terminal (Administrator)” or “Windows PowerShell (Administrator)” from the pop-up menu. Enter the following command:
 

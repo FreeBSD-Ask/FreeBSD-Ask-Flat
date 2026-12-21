@@ -6,7 +6,7 @@ FreeBSD runs stably as a virtual machine in VirtualBox. The demonstration enviro
 
 > **Note**
 >
-> VirtualBox currently maintains two parallel branches: 7.1.x and 7.2.x. The 7.2 series was first released in August 2025, added Windows/Arm platform support, and is the current mainstream version; the 7.1.x series still continues to receive maintenance updates. In FreeBSD Ports, `emulators/virtualbox-ose` (6.1.x) has been marked DEPRECATED, with an expiration date of 2026-12-31; `emulators/virtualbox-ose-72` is recommended.
+> VirtualBox currently maintains two parallel branches: 7.1.x and 7.2.x. The 7.2 series was first released in August 2025, added support for the Windows/Arm platform, and is the current mainline version; the 7.1.x series still continues to receive maintenance updates. In FreeBSD Ports, `emulators/virtualbox-ose` (6.1.x) has been marked DEPRECATED, with an expiration date of 2026-12-31; `emulators/virtualbox-ose-72` is recommended.
 
 ## Downloading VirtualBox
 
@@ -93,7 +93,7 @@ In terms of virtual networking, VirtualBox provides NAT, bridged (Bridged), inte
 
 > **Tip**
 >
-> VirtualBox's bridged mode can achieve network intercommunication in all directions.
+> VirtualBox's bridged mode provides network connectivity in both directions.
 
 Bridging is a convenient way for the host and the virtual machine to intercommunicate; the virtual machine can obtain an IP address on the same network segment as the host. For example, if the host IP is **192.168.5.123**, the virtual machine IP will be **192.168.5.x**.
 
@@ -109,7 +109,7 @@ If you cannot access the Internet, set DNS to **223.5.5.5**. For the specific op
 
 Unlike VMware, in VirtualBox's default NAT mode, the host and the virtual machine cannot directly intercommunicate. The virtual machine can access the host's special address **10.0.2.2** and the services running on it, but the host cannot access the virtual machine's ports, and the networks of the virtual machines are also isolated from each other.
 
-When bridged mode cannot take effect, you can switch to the dual-network-card scheme. If you want to control the FreeBSD system inside the virtual machine through the host (such as Windows 11), you need to configure two network cards: one in NAT mode for connecting to the Internet; the other in host-only mode for intercommunicating with the host.
+When bridged mode does not work, you can switch to the dual-network-card scheme. If you want to control the FreeBSD system inside the virtual machine through the host (such as Windows 11), you need to configure two network cards: one in NAT mode for connecting to the Internet; the other in host-only mode for intercommunicating with the host.
 
 First set the NAT-mode network card for the Internet connection:
 
@@ -148,9 +148,9 @@ The network topology of the dual-network-card scheme is shown in the figure belo
 VirtualBox's virtual-machine enhancement tools (Guest Additions) are a group of drivers and system services running inside the virtual machine, providing the following support:
 
 - Shared clipboard.
-- Integrated mouse pointer.
+- Mouse pointer integration.
 - Host time synchronization.
-- Window scaling.
+- Window resizing.
 - Seamless mode.
 
 > **Note**
@@ -224,7 +224,7 @@ Shared folders are used to transfer files between the host and the virtual machi
 
 ![Editing a Shared Folder](../.gitbook/assets/virtualbox-file.png)
 
-Note that the “Folder Name” is the file name that the operating system (the FreeBSD virtual machine) will see, and it must not contain spaces.
+Note that the “Folder Name” is the name that the operating system (the FreeBSD virtual machine) will see, and it must not contain spaces.
 
 View the folder to be mounted in the FreeBSD virtual machine:
 
