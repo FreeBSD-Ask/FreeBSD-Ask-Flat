@@ -22,7 +22,7 @@ This is the picture of the UNIX directory: all directories in the system rest on
 
 ![File System Fundamentals](../.gitbook/assets/windows-file-explorer.png)
 
-Street trees are different: each grows independently. Even if two trees stand right next to each other, they remain independent individuals. Street trees are like Windows directories, each with its own drive letter—**C:\Program Files (x86)\Google\Update**, **D:\BaiduNetdiskDownload\Tools List**, **E:\123\app**: the `C`, `D`, and `E` drives are isolated from one another and do not interfere. Formatting the `D` drive does not affect the files stored on the `E` drive. Even if you format the `C` drive in PE (it may not show up as the `C` drive), the files on the `E` drive are unaffected.
+Street trees are different: each grows independently. Even if two trees stand right next to each other, they remain independent individuals. Street trees are like Windows directories, each with its own drive letter—**C:\Program Files (x86)\Google\Update**, **D:\BaiduNetdiskDownload\工具列表**, **E:\123\app**: the `C`, `D`, and `E` drives are isolated from one another and do not interfere. Formatting the `D` drive does not affect the files stored on the `E` drive. Even if you format the `C` drive in PE (it may not show up as the `C` drive), the files on the `E` drive are unaffected.
 
 Windows's “drive letters” are not fixed. In the PE environment, the `C` drive may appear as another drive letter (such as `X`); a running Windows can also assign drive letters arbitrarily.
 
@@ -121,7 +121,7 @@ Example: the **/etc/fstab** file under a standard UFS installation.
 ### References
 
 - SARTRE J P. Philosophical Essays of Sartre[M]. Translated by PAN Peiqing. Hefei: Anhui Literature and Art Publishing House, 1998. ISBN: 7-5396-1632-6.
-- HE Yan, annotated; XING Bing, annotated. The Analects with Commentaries and Subcommentaries[M]. Beijing: China Zhi Gong Publishing House, 2016. ISBN: 978-7-5145-0846-8.
+- HE Yan, commentary; XING Bing, subcommentary. The Analects with Commentaries and Subcommentaries[M]. Beijing: China Zhi Gong Publishing House, 2016. ISBN: 978-7-5145-0846-8.
 - Microsoft. PARTITION_INFORMATION_GPT[EB/OL]. [2026-04-18]. <https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-partition_information_gpt>. The GPT partition type GUID definitions, in which the Microsoft Basic Data type is EBD0A0A2-B9E5-4433-87C0-68B6B72699C7.
 - Microsoft. Supporting Mount Manager Requests in a Storage Class Driver[EB/OL]. [2026-04-18]. <https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/supporting-mount-manager-requests-in-a-storage-class-driver>. The Windows Mount Manager persistently stores the mapping of drive letters and partitions in the registry **HKLM\SYSTEM\MountedDevices**.
 - GBIF. Bambusoideae Luerss.[EB/OL]. [2026-04-18]. <https://www.gbif.org/species/113642445>. Many species in the bamboo subfamily have the gregarious flowering trait; they often die from resource exhaustion after flowering, and bamboos grow by clonal growth through an underground rhizome system, with individuals of the same clone sharing resources.
