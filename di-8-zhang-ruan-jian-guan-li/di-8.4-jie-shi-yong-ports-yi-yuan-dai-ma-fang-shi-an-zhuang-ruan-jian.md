@@ -146,7 +146,7 @@ python: /usr/ports/lang/python
 
 The method for viewing package dependencies is as follows. You can view dependencies whether the software is installed or not.
 
-When the package is installed:
+When the package is already installed:
 
 ```sh
 # pkg info -d screen
@@ -154,7 +154,7 @@ screen-4.9.0_6:
 	indexinfo-0.3.1
 ```
 
-When the package is not installed:
+When the package is not yet installed:
 
 ```sh
 root@ykla:/usr/ports/sysutils/htop # make all-depends-list
@@ -191,7 +191,7 @@ Software compiled and installed with Ports can also be packaged into binary pack
 
 Before updating, synchronize and update the Ports Git first.
 
-Then list the outdated Port software:
+List the outdated Ports:
 
 ```sh
 # pkg version -l '<'
@@ -273,7 +273,7 @@ Now take installing python3 as an example to demonstrate how to compile and inst
 
 Here `BATCH=yes` (batch) means building with the default parameters.
 
-### How to Set All Required Dependencies
+### How to Configure All Required Dependencies
 
 Before compiling software, you sometimes need to set the configuration options of all dependencies first.
 
@@ -291,7 +291,7 @@ Do not use Ports to compile the dependencies; use Ports only to compile the pack
 # make install-missing-packages
 ```
 
-Taking `chinese/fcitx` as an example:
+The example uses `chinese/fcitx`:
 
 ```sh
 # cd /usr/ports/chinese/fcitx

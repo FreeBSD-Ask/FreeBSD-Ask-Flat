@@ -20,8 +20,8 @@ The following table summarizes the basic information about each type of software
 | Software source | Introduction | Notes |
 | --------------- | ------------ | ----- |
 | pkg | A package manager similar to those of traditional Linux, used to install binary packages | No configuration is needed if you do not need to install software in binary form. `pkg` is not installed by default; entering `pkg` and pressing Enter prompts installation. **All pkg packages except PkgBase are actually built directly from Ports** |
-| Ports framework | Fetches the Port source-code directories (it does not contain the source code itself, only the description files, patch sets, and Makefiles for third-party software). Ports is the collection of Ports, maintained uniformly in the `freebsd-ports` repository | Gentoo's package manager Portage (the command is `emerge`) borrowed exactly from this, used to help users compile and install third-party software from source. In other words, Ports (the Port collection) is similar to Gentoo's [ebuild database](https://mirrors.ustc.edu.cn/help/gentoo.html) |
-| Ports source | The Makefile in a Port defines the addresses of several software source packages; this software source is used to fetch those source codes (because fetching from the official upstream is sometimes slow) | Equivalent to Gentoo's [Distfiles source](https://mirrors.ustc.edu.cn/help/gentoo.html). If you do not need to compile software from source, you can leave it unconfigured |
+| Ports framework | Fetches the Port directories (which contain no source code, only description files, patch sets, and Makefiles for third-party software). Ports is the collection of Ports, maintained uniformly in the `freebsd-ports` repository | Gentoo's package manager Portage (the command is `emerge`) borrowed exactly from this, used to help users compile and install third-party software from source. In other words, Ports (the Port collection) is similar to Gentoo's [ebuild database](https://mirrors.ustc.edu.cn/help/gentoo.html) |
+| Ports source | The Makefile in each Port defines the source-code URLs for the software; this source is used to fetch that source code (because fetching from the upstream can be slow) | Equivalent to Gentoo's [Distfiles source](https://mirrors.ustc.edu.cn/help/gentoo.html). If you do not need to compile software from source, you can leave it unconfigured |
 | freebsd-update | Used to update the base system (kernel + user space) | Supports ALPHA, BETA, RC, and RELEASE versions; the STABLE/CURRENT branches do not provide binary updates |
 | PkgBase | Packages the FreeBSD base system (kernel + user space) into pkg packages and manages the base system with pkg(8); it is a new way FreeBSD provides to install and update the base system | Introduced as a technical preview in FreeBSD 15.0: virtual machines and cloud images use PkgBase by default, while physical machines still use the traditional method by default. 14.x can be manually enabled for evaluation and testing. During installation you can choose to use PkgBase (the FreeBSD-base source) in bsdinstall(8); the original freebsd-update(8) and distribution-set methods remain supported during the 15.x lifecycle (they are planned to be removed in FreeBSD 16, when PkgBase will become the standard method). Use `pkg upgrade` for base-system upgrades/maintenance. For production environments, continue to evaluate its stability. You need to configure the FreeBSD-base source (see below). See the [PkgBase Wiki](https://wiki.freebsd.org/PkgBase). PkgBase is actually built from the `freebsd-src` repository and is completely unrelated to Ports. The FreeBSD base system is always self-contained, independent of Ports |
 | kernel modules (kmods) | The kernel-module source (including wireless network-card drivers, Ethernet-card drivers, DRM graphics drivers, etc.), used to solve ABI incompatibility problems that may exist between minor versions | See: Possible solution to the drm-kmod kernel mismatch after upgrade from Bapt[EB/OL]. [2026-03-26]. <https://forums.freebsd.org/threads/possible-solution-to-the-drm-kmod-kernel-mismatch-after-upgrade-from-bapt.96058/#post-682984>, CFT: repository for kernel modules[EB/OL]. [2026-03-26]. <https://lists.freebsd.org/archives/freebsd-ports/2024-December/006997.html>. You can use the `fwget` command to automatically install the required firmware |
@@ -121,8 +121,8 @@ The quarterly branch is similar to Debian's Stable version: it fixes package ver
 
 - FreeBSD Project. Ports/QuarterlyBranch[EB/OL]. [2026-03-25]. <https://wiki.freebsd.org/Ports/QuarterlyBranch>. Explains the creation rules and maintenance strategy of the Ports quarterly branches.
 - FreeBSD Project. pkg -- package manager[EB/OL]. [2026-04-17]. <https://man.freebsd.org/cgi/man.cgi?query=pkg&sektion=8>. The FreeBSD package-manager manual page.
-- Debian. DebianStability[EB/OL]. [2026-03-26]. <https://wiki.debian.org/DebianStability>. That is, the meaning of stable.
-- Debian. Chapter 3. Choosing a Debian distribution[EB/OL]. [2026-03-26]. <https://www.debian.org/doc/manuals/debian-faq/choosing.en.html#s3.1.1>. According to this, it actually means fixed.
+- Debian. DebianStability[EB/OL]. [2026-03-26]. <https://wiki.debian.org/DebianStability>. Meaning “stable.”
+- Debian. Chapter 3. Choosing a Debian distribution[EB/OL]. [2026-03-26]. <https://www.debian.org/doc/manuals/debian-faq/choosing.en.html#s3.1.1>. In this context it actually means “fixed.”
 - Debian. Choosing a Debian release[EB/OL]. [2026-03-26]. <https://www.debian.org/doc/manuals/debian-faq/choosing.zh-cn.html>. The Chinese version of Chapter 3.
 - Debian. 2.2. Are there package upgrades in “stable”?[EB/OL]. [2026-03-26]. <https://www.debian.org/doc/manuals/debian-faq/getting-debian.en.html#updatestable>. This points out that the software receives no feature updates.
 - FreeBSD Project. pkg.freebsd.org[EB/OL]. [2026-03-26]. <https://pkg.freebsd.org/>. Not all architectures provide a pkg source either; this is related to the platform-support tier.
@@ -144,13 +144,13 @@ but fairly usable at this stage.
 Submitted by:   jkh
 ```
 
-“Submitted the new make macros written for Ports. Although far from complete, they are already usable at this stage.”
+“Submitted the new make macros written for Ports. Although far from complete, they are already usable.”
 
 > **Tip**
 >
 > The above example shows: for open-source projects, no matter which version-control system is used, preserving complete commit records is very important.
 
-NetBSD and OpenBSD also use Ports, but their implementations are not interchangeable.
+NetBSD and OpenBSD also use Ports, but their implementations are not mutually compatible.
 
 #### References
 
@@ -288,7 +288,7 @@ Makefile		pkg-plist-client	pkg-plist-plpython
 - ① The **/usr/ports** folder as a whole is called Ports; it includes dozens of different category directories, each containing several Ports.
 - ② The **/usr/ports/databases/postgresql18-server** folder as a whole is called a Port, composed of `distinfo` (the checksum file), `pkg-descr` (the software description file), `Makefile` (the main file, containing the build method, version number, and download method, etc.), `pkg-plist` (the installed-file list and their permissions and group information), `files` (generally patch files; this Port also contains the post-installation message file `pkg-message`), and so on.
 
-The reason it is called “Ports Collection” (the collection of ports; it should not be understood as the “collection of ports” in the network sense) is that the vast majority of this software is not controlled, managed, or maintained by FreeBSD. The main work of a Port submitter is to update the Port on FreeBSD to the latest version provided by the upstream developer and to delete Ports for software that upstream no longer maintains. If upstream does not accept BSD-specific PR patches, or if it is difficult to build directly through the existing Ports framework, the Port maintainer also needs to fork a branch to maintain it themselves.
+The reason it is called the “Ports Collection” (a collection of ported software, not of network ports) is that the vast majority of this software is not controlled, managed, or maintained by FreeBSD. The main work of a Port submitter is to update the Port on FreeBSD to the latest version provided by the upstream developer and to delete Ports for software that upstream no longer maintains. If upstream does not accept BSD-specific PR patches, or if it is difficult to build directly through the existing Ports framework, the Port maintainer also needs to fork a branch to maintain it themselves.
 
 ## The Flow of Building pkg Packages from Ports
 
@@ -310,7 +310,7 @@ The figure below shows the detailed flow of building software packages from Port
 
 > **Tip**
 >
-> The Ports download path is **/usr/ports/distfiles/**.
+> Ports downloads its distfiles to **/usr/ports/distfiles/**.
 
 ```sh
 /usr/ports/
@@ -333,7 +333,7 @@ To help readers better configure PkgBase sources, the PkgBase information of the
 
 The update frequencies above are based on the freebsd-base(7) manual page: development branches (CURRENT and STABLE) are built twice a day, and RELEASE branches are released with errata and security updates. The main branch provides only base_latest and does not provide base_weekly (see Baptiste Daroussin's explanation on the freebsd-pkgbase mailing list).
 
-If the official source is slow to download, you can consider switching to a domestic mirror. You only need to replace the `https://pkg.freebsd.org` part.
+If the official source is slow, you can consider switching to a mainland Chinese mirror. You only need to replace the `https://pkg.freebsd.org` part.
 
 ## Exercises
 

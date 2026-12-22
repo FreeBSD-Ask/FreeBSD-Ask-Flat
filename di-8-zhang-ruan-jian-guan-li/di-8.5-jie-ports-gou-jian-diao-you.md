@@ -29,7 +29,7 @@ Or view the number of CPU cores available to the system:
 hw.ncpu: 16
 ```
 
-The output value can be used as the value of `MAKE_JOBS_NUMBER`.
+The resulting value can be used as the value of `MAKE_JOBS_NUMBER`.
 
 Search for the Intel processor model plus `ARK` to jump to Intel's official website and check the number of threads.
 
@@ -73,7 +73,7 @@ How ccache works
                   └──► cache hit (skip compilation)
 ```
 
-ccache3 is a commonly used version.
+ccache3 is a commonly used variant.
 
 ### Installing ccache3
 
@@ -143,7 +143,7 @@ cache size                           0.0 kB
 max cache size                      10.0 GB
 ```
 
-After using it for a while, you can view ccache's statistics to understand the cache hit situation.
+After some time of use, you can view ccache's statistics to see how well the cache is being hit.
 
 - Display ccache statistics after compiling Ports for a while:
 

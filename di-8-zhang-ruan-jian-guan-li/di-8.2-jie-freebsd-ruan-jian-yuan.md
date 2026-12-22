@@ -346,7 +346,7 @@ USTC-base: {
 
 ## Ports Source (Distfiles)
 
-For how to obtain Ports itself (via Git or an archive file), see the other chapters. This source is used to download the source code of the software in the Ports framework (called Ports).
+For how to obtain Ports itself (via Git or an archive file), see the other chapters. This source is used to download the source code of the software in the Ports framework (each such software package is called a Port).
 
 > **Warning**
 >

@@ -35,7 +35,7 @@ md0
 # mount -t cd9660 /dev/md0 /dist # the ISO cannot be mounted directly; it reports block device required
 ```
 
-Note that `-t cd9660` is used to mount the ISO format.
+Note that `-t cd9660` specifies the ISO 9660 file system when mounting.
 
 ### Using the DVD Device Directly (Such as an ISO Image Mounted Directly Through a Virtual Machine)
 
@@ -124,7 +124,7 @@ Proceed with this action? [y/N]:
 
 ## Ejecting the DVD and Releasing Resources
 
-When the memory disk is no longer used, its resources should be released back to the system. First unmount the file system, then use `mdconfig` to detach the disk from the system and release its resources. Continuing this example:
+When the memory disk is no longer needed, its resources should be released back to the system. First unmount the file system, then use `mdconfig` to detach the disk from the system and release its resources. Continuing this example:
 
 ```sh
 # umount /dist

@@ -46,7 +46,7 @@ For more information on available commands and options see 'pkg help'.
 >
 > If you need to check the specific situation of a software package in FreeBSD, you can use a search engine to search “freebsd ports package name,” or look it up directly on [FreshPorts](https://www.freshports.org/).
 
-Take installing Chromium as an example:
+The following example installs Chromium:
 
 ```sh
 $ pkg ins chromium # install the chromium browser with regular-user privileges
@@ -204,7 +204,7 @@ Proceed with deinstalling packages? [y/N]: # enter y and press Enter to complete
 
 > **Tip**
 >
-> The pkg download path is **/var/cache/pkg/**.
+> pkg downloads packages to **/var/cache/pkg/**.
 
 ```sh
 /
@@ -307,7 +307,7 @@ Filename: usr/local/lib/libxcb-icccm.so.4.0.0
 
 ### Cannot Find in pkg the Packages Mentioned in This Book
 
-When installing packages explicitly mentioned in the textbook with pkg and being told they do not exist, the reasons can generally be summarized into the following two:
+If pkg reports that a package explicitly mentioned in this book does not exist, the cause is generally one of the following two:
 
 - Case one: the Port does not actually exist in Ports. Possible reasons include an error in the textbook content, the Port having been removed from the Ports collection, or the Port having been renamed.
 - Case two: the Port does exist in Ports, but FreeBSD's pkg packages are built periodically (in sync with Ports' own updates), so there is often a temporary lack of the corresponding pkg binary package.

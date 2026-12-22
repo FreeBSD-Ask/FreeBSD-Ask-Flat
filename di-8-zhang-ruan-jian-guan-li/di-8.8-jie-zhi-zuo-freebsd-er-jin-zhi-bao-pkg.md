@@ -236,7 +236,7 @@ Note the credential problem. By default, `actions/checkout` writes the repositor
 
 ### Commands in Build Scripts Shadowed by Same-Named Programs
 
-If some directory in the build tree (for example a Node.js project's `node_modules/.bin`) is ahead of `PATH` and contains an executable with the same name as a system command, the script no longer calls the system command. A typical example is the bundler `pkg` in the Node.js ecosystem, which shares its name with FreeBSD's package manager pkg(8). In that case, call the system tool by absolute path:
+If some directory in the build tree (for example a Node.js project's `node_modules/.bin`) precedes the system directories in `PATH` and contains an executable with the same name as a system command, the script no longer calls the system command. A typical example is the bundler `pkg` in the Node.js ecosystem, which shares its name with FreeBSD's package manager pkg(8). In that case, call the system tool by absolute path:
 
 ```sh
 # /usr/sbin/pkg query -e '%n = nginx' '%n %v'

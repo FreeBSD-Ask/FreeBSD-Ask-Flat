@@ -26,6 +26,10 @@ The latest official reply obtained in February 2025 further clarified the projec
 >
 > At one point someone tried to offer a machine in Nanjing. That then turned into a virtual machine and the conversation went nowhere. We can't use a virtual machine. We need real hardware. With real storage. And real transit.
 
+> **Note**
+>
+> In the reply above, “machines under our control” means machines on which the project holds root access, and “real hardware” means bare metal.
+
 ### Analysis of Possible Reasons for Not Opening Up
 
 #### Security Factors
