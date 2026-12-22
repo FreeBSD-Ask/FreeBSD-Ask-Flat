@@ -246,7 +246,7 @@ There are many possible situations for an interrupted execution; the above is on
 
 As can be seen, the command line produces a prompt only when execution is interrupted; if execution completes, no prompt is produced at all. This UNIX design philosophy aims to keep terminal output concise.
 
-## Where shell Commands Come From
+## Where Shell Commands Come From
 
 ### Linux
 
