@@ -67,7 +67,7 @@ wlan0: flags=8802<BROADCAST,SIMPLEX,MULTICAST> metric 0 mtu 1500
 	nd6 options=29<PERFORMNUD,IFDISABLED,AUTO_LINKLOCAL>
 ```
 
-Under normal circumstances, the output should contain the `wlan0` interface.
+Normally, the output should contain the `wlan0` interface.
 
 ### Scanning Wireless Networks
 
@@ -129,7 +129,7 @@ The first command restarts the network-interface service, and the second obtains
 
 ### Using WPA2 Authentication
 
-Connecting to an encrypted wireless network requires a Wi-Fi Protected Access (WPA) profile. WPA2 is the wireless security protocol FreeBSD can currently use normally, providing data encryption and identity authentication. For WPA3/SAE, the FreeBSD base system's `wpa_supplicant` can support SAE negotiation configuration through the `CONFIG_SAE=y` compile option, but the kernel net80211 protocol stack has not completed SAE authentication support, so the actual client connection fails because the available key management type is empty (`available key_mgmt 0x0`) (as of the end of 2025, measurements by multiple users on FreeBSD 14.3 and 15.0 have confirmed this situation). The FreeBSD Foundation has listed updating the net80211 protocol stack as in-progress work.
+Connecting to an encrypted wireless network requires a Wi-Fi Protected Access (WPA) profile. WPA2 is the wireless security protocol FreeBSD can currently use normally, providing data encryption and identity authentication. For WPA3/SAE, the FreeBSD base system's `wpa_supplicant` can support SAE negotiation configuration through the `CONFIG_SAE=y` compile option, but the kernel net80211 protocol stack has not completed SAE authentication support, so the actual client connection fails because the available key management type is empty (`available key_mgmt 0x0`) (as of the end of 2025, tests by multiple users on FreeBSD 14.3 and 15.0 have confirmed this situation). The FreeBSD Foundation has listed updating the net80211 protocol stack as in-progress work.
 
 The authentication process in a wireless network is managed by wpa_supplicant(8). You can use the wpa_passphrase(8) tool to convert the SSID and a plaintext password into a secure PSK configuration entry, avoiding writing the plaintext password directly into the configuration file. In addition, wpa_cli(8) provides an interactive command-line management interface to wpa_supplicant, usable for runtime debugging and status queries. Create the **/etc/wpa_supplicant.conf** configuration file with the following content:
 
@@ -206,7 +206,7 @@ wlan0: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
 
 ## An Overview of the Intel Wireless Adapter Drivers
 
-Intel (Intel) adapters are among the most widely used wireless adapters currently. The chips supported by the iwlwifi driver are a superset of those supported by iwm: iwlwifi currently ports only the mvm sub-driver of the Linux upstream driver, covering all chips supported by iwm as well as newer Wi-Fi 6E/7 chips. The Linux upstream iwlwifi driver also contains the MLD/MLO extension features (for Wi-Fi 7 MLO multi-link operation), but new Wi-Fi 7 features such as MLO are still under development on FreeBSD.
+Intel adapters are among the most widely used wireless adapters currently. The chips supported by the iwlwifi driver are a superset of those supported by iwm: iwlwifi currently ports only the mvm sub-driver of the Linux upstream driver, covering all chips supported by iwm as well as newer Wi-Fi 6E/7 chips. The Linux upstream iwlwifi driver also contains the MLD/MLO extension features (for Wi-Fi 7 MLO multi-link operation), but new Wi-Fi 7 features such as MLO are still under development on FreeBSD.
 
 Add the following configuration to the **/etc/rc.conf** file:
 
@@ -263,7 +263,7 @@ Then use Ports to install the firmware for the Broadcom wireless device (no bina
 # make install clean
 ```
 
-You can first obtain a network connection through USB network sharing or Ethernet to install it, or download the required dependencies in advance to a specified directory.
+You can first obtain a network connection through USB or Ethernet network sharing to install it, or download the required dependencies in advance to a specified directory.
 
 Add the following configuration to the **/etc/rc.conf** file, binding the physical wireless device `bwi0` to the `wlan0` interface:
 
@@ -349,7 +349,7 @@ FULLER L. FreeBSD Broadcom Wi-Fi Improvements[EB/OL]. [2026-03-26]. <https://web
 
 ```sh
 # cd /usr/src/  # this is the FreeBSD kernel-source installation directory
-# cd sys/amd64/conf/  # switch to the FreeBSD kernel configuration-file directory; note to choose the corresponding architecture
+# cd sys/amd64/conf/  # switch to the FreeBSD kernel configuration-file directory; be sure to choose the directory for your architecture
 # cp GENERIC MYKERNEL  # copy the default kernel configuration file GENERIC to a custom kernel MYKERNEL
 # echo "options BWN_GPL_PHY" >> MYKERNEL  # add the BWN_GPL_PHY option to the MYKERNEL kernel configuration file
 # cd /usr/src  # this is the FreeBSD kernel-source installation directory
@@ -357,7 +357,7 @@ FULLER L. FreeBSD Broadcom Wi-Fi Improvements[EB/OL]. [2026-03-26]. <https://web
 # make -j4 installkernel KERNCONF=MYKERNEL  # install the kernel compiled with the MYKERNEL configuration, with 4 parallel jobs
 ```
 
-In the above commands, **/usr/src/** is the FreeBSD kernel-source directory; note to choose the corresponding configuration-file directory according to the actual architecture.
+In the above commands, **/usr/src/** is the FreeBSD kernel-source directory; be sure to choose the configuration-file directory that matches your architecture.
 
 Then add the following configuration to the **/boot/loader.conf** file:
 

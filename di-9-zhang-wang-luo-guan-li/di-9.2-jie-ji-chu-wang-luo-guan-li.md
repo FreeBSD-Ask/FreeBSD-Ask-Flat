@@ -187,11 +187,11 @@ If ICMP reply packets are received normally, the network is connected.
 
 One common use of FreeBSD is virtual site hosting, that is, one server appearing as multiple servers on the network. This is done by assigning multiple network addresses to a single interface.
 
-A network interface can be configured with one primary IP address and any number of secondary IP addresses, which are equally effective in underlying network communication.
+A network interface can be configured with one primary IP address and any number of secondary IP addresses, which carry equal weight at the underlying network level.
 
 > **Tip**
 >
-> An “alias” address is only a traditional term carried over for early operating systems to ease management; for a physical network card there is no difference. In fact, IPv6 itself supports multiple addresses.
+> The “alias” address is just a traditional term inherited from early operating systems for ease of management; for a physical network card there is no difference. In fact, IPv6 itself supports multiple addresses.
 
 These aliases are usually implemented by adding alias entries to **/etc/rc.conf**, as follows:
 

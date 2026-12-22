@@ -14,7 +14,7 @@ FreeBSD network configuration involves several core commands and configuration f
 
 ## Network Model Basics
 
-A computer network is a system that connects multiple computers and their peripheral devices, which are geographically distributed and have independent functions, through communication lines. Under the management and coordination of the network operating system, network-management software, and network communication protocols, this network realizes resource sharing and information transfer.
+A computer network is a system that links multiple independently functioning computers and their peripheral devices at different locations through communication lines. Under the management and coordination of the network operating system, network-management software, and network communication protocols, this network realizes resource sharing and information transfer.
 
 FreeBSD's network subsystem is implemented on the TCP/IP protocol suite and follows the layered architecture of the Internet protocol suite.
 
@@ -121,13 +121,13 @@ Key indicators:
 | Indicator | Description |
 | --------- | ----------- |
 | **UP** | Indicates the interface has been enabled by the administrator (is in the up state); both `em0` and `wlan0` are currently enabled |
-| **inet** (IPv4 address) | The wired interface `em0`'s address is updated to **192.168.5.22**; the wireless interface `wlan0`'s address is **192.168.5.23** |
+| **inet** (IPv4 address) | The wired interface `em0`'s address is now **192.168.5.22**; the wireless interface `wlan0`'s address is **192.168.5.23** |
 | **inet6** (IPv6 address) | `em0` currently has two IPv6 addresses: the link-local address `fe80::20c:29ff:fe84:f86%em0` and the global dynamic address `240e:341:207:a600:2d60:b653:3a68:8605` |
 | **netmask** (subnet mask) | The masks of `em0` and `wlan0` are both `0xffffff00`, which is equivalent to the standard **255.255.255.0** |
-| **broadcast** (broadcast address) | The valid broadcast address of the network segment the two interfaces are currently on is both **192.168.5.255** |
+| **broadcast** (broadcast address) | Both interfaces are on the same network segment, whose valid broadcast address is **192.168.5.255** |
 | **ether** (MAC address) | The physical address of the wired interface `em0` is `00:0c:29:84:0f:86`; the physical address of the wireless interface `wlan0` is `20:0d:b0:c4:ab:59` |
 | **media** (physical medium) | `em0` shows Ethernet autoselect mode (`Ethernet autoselect (1000baseT <full-duplex>)`); `wlan0` shows wireless high-speed mode (`IEEE 802.11 Wireless Ethernet VHT mode 11ac`) |
-| **status** (link status) | `em0`'s status is `active`, meaning the network cable is connected and the carrier signal is normal; `wlan0`'s status is `associated`, meaning it has successfully associated with the wireless base station (the SSID shows externally as `test_5G`) |
+| **status** (link status) | `em0`'s status is `active`, meaning the network cable is connected and the carrier signal is normal; `wlan0`'s status is `associated`, meaning it has successfully associated with the wireless base station (the SSID appears as `test_5G`) |
 
 In addition, the key indicators of `wlan0` are as follows:
 
@@ -175,6 +175,7 @@ $ netstat -rn
 Routing tables
 
 Internet:	# IPv4
+# Path                Gateway            Flags         Interface  Expire
 Destination        Gateway            Flags         Netif Expire
 default            192.168.179.2      UGS             em0   # default route, via the em0 interface
 localhost          link#3             UH              lo0   # loopback address, using the lo0 interface
@@ -213,7 +214,7 @@ The entries of this example are as follows:
 
   In the IPv6 section, the default route specifies the next hop with the link-local address **fe80::5%em1**; this next hop is usually the router provided by the ISP. The flag is UG, and all unmatched IPv6 traffic is sent through the em1 interface. Link-local addresses are an IPv6 feature, used only for local-link communication, and are not equivalent to publicly reachable addresses.
 
-  This machine has dual-stack networking capability; its IPv4 and IPv6 egress depend on different network cards (em0 and em1) respectively.
+  This machine has dual-stack networking capability; its IPv4 and IPv6 egress rely on different network cards (em0 and em1).
 
 - **localhost**: the second route. The interface specified for `localhost` in the `Netif` column is **lo0**, also called the loopback device. All traffic sent to this destination stays inside the local machine and is not sent over the network.
 
@@ -246,7 +247,7 @@ The entries of this example are as follows:
 
 ### Tracing Route Information
 
-After an address space is allocated to a network, the service provider configures its own routing table to ensure that all traffic is sent to that site's link. How does an external site determine which ISP it should send packets for that network to?
+After an address space is allocated to a network, the service provider configures its own routing table to ensure that all traffic is sent to that site's link. How does an external site determine which ISP to send packets to for that network?
 
 The Internet tracks all allocated address space through the global routing system and defines its connection nodes to the Internet backbone (the core lines that carry Internet traffic). Every backbone router keeps a copy of the main routing table, directing traffic for a specific network to the corresponding backbone operator, and then passing it level by level through a series of service providers to the target network.
 

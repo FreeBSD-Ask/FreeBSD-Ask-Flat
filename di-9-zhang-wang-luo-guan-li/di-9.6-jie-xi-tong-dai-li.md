@@ -50,7 +50,7 @@ $ export HTTP_PROXY=http://192.168.X.X:7890
 >
 > The IP address and port number **192.168.X.X:7890** in the example need to be replaced with the actual proxy endpoint.
 
-Cancel the HTTP proxy environment variable that has been set:
+Unset the HTTP proxy environment variable that has been set:
 
 ```sh
 $ unset HTTP_PROXY
