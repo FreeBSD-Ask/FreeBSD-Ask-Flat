@@ -150,7 +150,7 @@ Writing:
 - When installing software, give both the pkg and the Ports methods, unless pkg is clearly not advised (such as some kernel modules).
 - The root prompt is `#`, the ordinary user is `$`; do not substitute sudo, except when explaining sudo itself.
 - Add a half-width space between Chinese and Latin characters and numbers.
-- Untested content carries a tag: "警告：以下内容为理论，未经实际测试，仅供参考，如可使用请提交 issue 以移除本标签。"
+- Untested content carries a tag: "**Warning:** The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an issue so this tag can be removed."
 - Reduce original quotations; rewrite and delete redundancy.
 - The tone of the whole book is gentle but firm.
 - Literary-story chapters must not be cut beyond typos and typesetting.
