@@ -30,7 +30,7 @@ Linus Torvalds's master's thesis was [*Linux: A Portable Operating System*](http
 
 > We discussed the hardware-portability problems exposed when porting the Linux operating system to a variety of CPU and bus architectures. We also discussed software-interface portability, particularly binary compatibility with other operating systems that could share the same hardware platform. The paper describes the approach Linux takes and gives a more detailed introduction to several of the architectures.
 >
-> Translation of the Chinese abstract.
+> The thesis abstract.
 
 > **Tip**
 >
