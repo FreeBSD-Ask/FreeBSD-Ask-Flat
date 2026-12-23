@@ -127,9 +127,9 @@ These constraints follow: format problems will not be blocked automatically on P
 ## Commit and PR
 
 - Always commit to the main branch; PRs are auto-assigned to ykla and generate a GitBook preview site, updated on every push.
-- When adding a subsection, thoroughly rewriting, or deleting a chapter, record the change under the current season's section in `CHANGELOG.md`. The format is `- YYYY.M.D` (month and day not zero-padded) plus a second-level indented entry, each stating the change first and then the reason introduced by "原因:"; when the reason is self-evident it may be omitted.
-- `CHANGELOG.md` entries record only changes and reasons, not sources, author signatures, review processes, or implementation parameters and version numbers; when a file path or command must be indicated, inline code may be used, and a PR or bug may be cited as evidence with `参见 [#number](link)` or a link.
-- Chapter names are enclosed in English quotation marks; when a later change invalidates an earlier entry (for example, "正文待补" has been filled in), revise the original entry rather than keeping it stale.
+- When adding a subsection, thoroughly rewriting, or deleting a chapter, record the change under the current season's section in `CHANGELOG.md`. The format is `- YYYY.M.D` (month and day not zero-padded) plus a second-level indented entry, each stating the change first and then the reason introduced by "Reason:"; when the reason is self-evident it may be omitted.
+- `CHANGELOG.md` entries record only changes and reasons, not sources, author signatures, review processes, or implementation parameters and version numbers; when a file path or command must be indicated, inline code may be used, and a PR or bug may be cited as evidence with `see [#number](link)` or an appended link.
+- Chapter names are enclosed in English quotation marks; when a later change invalidates an earlier entry (for example, a "pending rewrite" has since been completed), revise the original entry rather than keeping it stale.
 - Commit messages state the change in Chinese, with a PR number if applicable, such as `增补 (#2368)` or `第 13.9 节改用 Budgie 替代 CDE (#2364)`; the `CI:` and `chore:` prefixes belong to automatic commits, and human commits do not add them.
 - Commit format fixes and content changes separately to avoid a full-repo `--fix` burying the content diff.
 - The repository is large; if clone or pull fails, adjust http.postBuffer and the network proxy per `CONTRIBUTING.md`.

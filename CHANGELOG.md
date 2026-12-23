@@ -2,6 +2,9 @@
 
 ## Q4 2026
 
+- 2026.12.23
+  - Unified terminology across the whole book: `PkgBase` in Sections 19.3 and 19.5 (paths and key names such as `pkgbase-15` unchanged); `boot loader` in Sections 19.5 and 21.5 and in the glossary (command-line options and file names such as `--bootloader-id` and `bootloader.bin` unchanged); `Wi-Fi` in Sections 9.1, 16.2, and 18.1; `Internet` in Sections 3.4, 11.4, 18.3, 18.8, and 22.1 and in the four prefaces; `email` in Section 34.4; `Fast File System` for FFS in Section 43.4. Reason: each of these terms appeared with two spellings in the same book; the retained spellings follow the FreeBSD manual pages and the trademark holders, and the rules are now listed in `STYLE.md`
+  - Corrected the Chinese editorial wording left in `AGENTS.md`
 - 2026.11.28
   - Fixed the dead links in the November 2026 link-check report (see [#2384](https://github.com/FreeBSD-Ask/FreeBSD-Ask/issues/2384)): updated the MANIFEST example in the Tencent Cloud chapter and the virtual-machine image and RISC-V image examples in the QEMU installation chapter to the current release; pointed the mfsBSD checksums and links at the image directory; switched the HMCL platform-support documentation to the upstream's current filename; replaced the iTWire citation with an Internet Archive snapshot
   - Section 43.4 now cites the RADclock project home page via the `ffclock(4)` manual page, and the OpenWrt discussion note states that the original site is gone; removed the inaccessible GitLab reference from Section 36.9; removed the delisted Prism Launcher offline-login-bypass link from Section 38.3; updated the kernel-source-acquisition example in Section 43.6; corrected the port-specification example in Section 18.3. Reason: the references were all dead, the official mirror site no longer archives source tarballs of development branches, and the original examples did not match the client's actual behavior

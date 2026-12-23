@@ -175,7 +175,7 @@ We hope that the reader:
 >
 >> Passwords must be provided in full (not partially), and the entire submitted password must be verified (for example, passwords must not be truncated).
 >
->> "In recent years, although many experts have repeatedly criticized the drawbacks of current password rules, banks, internet platforms, and government agencies largely still cling to these outdated, ineffective, and even harmful rules." (GoUpSec. "Is 'changing your password regularly' the stupidest password rule?"[EB/OL]. (2024-09-27)[2026-04-04]. <https://www.goupsec.com/news/17579.html>.)
+>> "In recent years, although many experts have repeatedly criticized the drawbacks of current password rules, banks, Internet platforms, and government agencies largely still cling to these outdated, ineffective, and even harmful rules." (GoUpSec. "Is 'changing your password regularly' the stupidest password rule?"[EB/OL]. (2024-09-27)[2026-04-04]. <https://www.goupsec.com/news/17579.html>.)
 >
 > Question: Does the "knowledge" we take for granted really have a solid and reliable foundation? What we cling to—is it a legacy of inheritance, or is it a bad custom? How does one draw the line between the two?
 

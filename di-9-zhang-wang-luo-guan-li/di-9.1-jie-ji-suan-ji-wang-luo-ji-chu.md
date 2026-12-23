@@ -108,7 +108,7 @@ This example shows the following devices:
 
 - `em0`: an Ethernet interface.
 - `lo0`: the local loopback interface, used for internal communication on the local machine; it is not a physical network card. It can be used for performance analysis, software testing, and local communication.
-- `wlan0`: a generic WiFi 802.11 link-layer interface, used to connect to a wireless network.
+- `wlan0`: a generic Wi-Fi 802.11 link-layer interface, used to connect to a wireless network.
 
   > **Tip**
   >

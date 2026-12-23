@@ -25,6 +25,7 @@
 - Do not put command names, file names, or options in backticks when they are bare commands (such as `mv`, `cp`); use backticks when they carry options, parameters, or paths.
 - The root prompt is `#` and the ordinary user prompt is `$`; do not substitute sudo, except when explaining sudo itself.
 - Always state version numbers: FreeBSD 15, KDE 6, X.Org, Wayland, and so on.
+- Fixed spellings: `Internet` (capital I), `Wi-Fi` (the Wi-Fi Alliance trademark, never `WiFi`), `boot loader` (two words; FreeBSD manual pages use it, and `bootloader` is kept only in command-line options and file names such as `--bootloader-id` and `bootloader.bin`), `PkgBase` (the base-system packaging project; `pkgbase` is kept only in paths and key names such as `pkgbase-15`), `email` (no hyphen), `Fast File System` for FFS, and `real-time` for the adjective except where the FreeBSD manual page itself spells it `realtime`, as in the `mac_priority(4)` policy name and its `realtime` group.
 
 ## 4. Literary Texts (prefaces, To the Reader, introduction, afterword)
 

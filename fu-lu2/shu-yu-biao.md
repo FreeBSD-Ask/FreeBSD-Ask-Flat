@@ -63,7 +63,7 @@ This glossary collects the technical terms used in this book, arranged in the or
 | BIOS | 基本输入输出系统 | Basic Input/Output System, the traditional firmware-interface standard for computers |
 | GPT | 全局唯一标识分区表 | GUID Partition Table, a disk-partitioning standard |
 | MBR | 主引导记录 | Master Boot Record, the traditional disk-partitioning standard |
-| Bootloader | 引导加载程序 | Bootloader, the program executed at computer startup that initializes hardware devices and loads the operating-system kernel into memory |
+| Boot Loader | 引导加载程序 | Boot loader, the program executed at computer startup that initializes hardware devices and loads the operating-system kernel into memory |
 | Partition | 分区 | The act of dividing a physical disk into several logical storage areas |
 | Swap | 交换 | Swap, the mechanism by which the operating system writes pages not currently used in memory to disk swap space to free physical memory |
 | Mount | 挂载 | Mount, the act of associating a file system with a directory in the directory tree so that its contents become accessible |
@@ -195,7 +195,7 @@ This glossary collects the technical terms used in this book, arranged in the or
 | Unbound | / | A validating recursive DNS server |
 | Kyua | / | The automated test framework used by the FreeBSD base system to run regression tests; originally developed for NetBSD and later adopted into the FreeBSD base system |
 | RAM Disk | 内存盘 | RAM Disk, a technique that simulates a disk device in memory, where data is stored in memory and lost on power off; FreeBSD provides RAM disks through mdconfig and the md(4) driver. mfsBSD is a minimal FreeBSD distribution that runs from a RAM disk |
-| GRUB | / | Grand Unified Bootloader, a general-purpose multi-system bootloader |
+| GRUB | / | Grand Unified Bootloader, a general-purpose multi-system boot loader |
 | init | / | The initialization process with PID 1 in Unix systems, responsible for initialization work after the system starts |
 | Debugger | 调试器 | Debugger, a tool used to detect and locate program errors |
 | Version Control | 版本控制 | Version Control, the systems and methods used to manage the change history of files or code |
