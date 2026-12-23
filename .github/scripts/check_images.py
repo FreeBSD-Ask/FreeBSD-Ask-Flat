@@ -6,9 +6,15 @@ from pathlib import Path
 repo_root = os.getcwd()
 assets_dir = os.path.join(repo_root, '.gitbook', 'assets')
 
+# Directories that hold no manuscript: version control, translation work notes,
+# temporary scripts, and build trees. Their Markdown files quote image paths in
+# prose, which would otherwise be reported as real references.
+EXCLUDED_DIRS = {'.git', '.work', '.github', 'node_modules', 'script', 'scripts', 'tools', 'public'}
+
 # Collect all Markdown files.
 md_files = []
-for root, _, files in os.walk(repo_root):
+for root, dirs, files in os.walk(repo_root):
+    dirs[:] = [d for d in dirs if d not in EXCLUDED_DIRS]
     for file in files:
         if file.lower().endswith('.md'):
             md_files.append(Path(root) / file)
