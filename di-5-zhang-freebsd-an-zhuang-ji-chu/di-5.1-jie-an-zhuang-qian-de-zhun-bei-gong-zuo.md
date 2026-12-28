@@ -307,7 +307,11 @@ References:
 
 #### Gigabit, Fast Ethernet, and Other Ethernet Cards
 
-In addition to 2.5 G network cards, Intel has many other models of Ethernet cards. The i210 and i211 network cards are driven by the `igb` driver and usually can be used without additional configuration, but they have not been actually tested.
+In addition to 2.5 G network cards, Intel has many other models of Ethernet cards. > **Warning:**
+>
+> The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an issue so this tag can be removed.
+>
+The i210 and i211 network cards are driven by the `igb` driver and usually can be used without additional configuration.
 
 For the support list and more, see:
 
@@ -331,9 +335,9 @@ USB network cards are highly portable and convenient to use, suitable for tempor
 | Type-C Ethernet card | UGREEN Type-C to Gigabit Ethernet Card CM199 | AX88179A 1000M | Connection drops before 15.0-RELEASE. Testing on a Raspberry Pi 5 shows that under 15.0-RELEASE the AX88179A and RTL8156B network cards can now run continuously and stably without connection drops, with the longest continuous run exceeding 72 hours |
 | USB wireless network card | COMFAST CF-WU810N (discontinued) | RTL8188EUS 2.4 G 150 M | Driven by `rtwn` |
 | USB wireless network card | COMFAST CF-912AC | RTL8812AU 2.4 G & 5 G 1200 M | Driven by `rtwn` |
-| USB wireless network card | COMFAST CF-915AC | RTL8811AU 2.4 G & 5 G 600 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
-| USB wireless network card | UGREEN N300 M | RTL8192EU 2.4 G 300 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
-| USB wireless network card | UGREEN AC 1300 M-Dual Band | RTL8812AU 2.4 G & 5 G 1300 M | Driven by `rtwn`; theoretically supported, not actually tested; whether supported or not, please submit an issue |
+| USB wireless network card | COMFAST CF-915AC | RTL8811AU 2.4 G & 5 G 600 M | Driven by `rtwn`; theoretically supported, not actually tested; for reference only — if it works for you, please submit an issue |
+| USB wireless network card | UGREEN N300 M | RTL8192EU 2.4 G 300 M | Driven by `rtwn`; theoretically supported, not actually tested; for reference only — if it works for you, please submit an issue |
+| USB wireless network card | UGREEN AC 1300 M-Dual Band | RTL8812AU 2.4 G & 5 G 1300 M | Driven by `rtwn`; theoretically supported, not actually tested; for reference only — if it works for you, please submit an issue |
 | USB Ethernet card | UGREEN USB 2.5 G Network Card CM275 | RTL8156 2.5 G | Connection drops before 15.0-RELEASE |
 | Type-C Ethernet card | UGREEN Type-C to 2.5 G Network Card | RTL8156 2.5 G | Connection drops before 15.0-RELEASE |
 

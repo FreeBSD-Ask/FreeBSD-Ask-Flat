@@ -104,8 +104,7 @@
   - "13.2 Rocky Linux Compatibility Layer": completely rewrote "Installing the Rocky Linux 10 Compatibility Layer via Shell Script"; now directly references the WSL compatibility layer
 - 2026.6.1
   - Added chapter "Chapter 7: FreeBSD System Updates", split from other chapters
-  - Submitted [Port lang/python version display incorrect, should use Mk/bsd.default-versions.mk
- #659](https://github.com/FreshPorts/freshports/issues/659)
+  - Submitted [Port lang/python version display incorrect, should use Mk/bsd.default-versions.mk #659](https://github.com/FreshPorts/freshports/issues/659)
 - 2026.5.31
   - Updated from the Handbook: "19.8 ZFS Tuning"
   - Updated from the Handbook: "10.7 Document Viewers"
@@ -921,8 +920,8 @@
   - Added "Section 17.12 Tomcat"
   - Added "Section 17.13 Caddy"
 - 2025.2.24
-   "Section 6.2 ZFS" added "ZFS Compression"
-   "Section 23.5 Grub and Other Bootloaders" added "UEFI and efibootmgr"
+  - "Section 6.2 ZFS" added "ZFS Compression"
+  - "Section 23.5 Grub and Other Bootloaders" added "UEFI and efibootmgr"
   - "Section 3.2 FreeBSD Software Mirror Switching Method" added "kernel modules (kmods) source: For FreeBSD 14.2 and later (excluding 15.0-CURRENT)"
   - Split "Section 2.13 Configuring rEFInd (for Dual Boot)" from "Section 2.10 Manual Dual-Boot Installation (FreeBSD Installed First)"
 - 2025.2.23
