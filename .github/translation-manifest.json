@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": {
     "repo": "FreeBSD-Ask/FreeBSD-Ask",
-    "commit": "a0393d85",
-    "synced_at": "2026-12-23"
+    "commit": "1c6e7cc7",
+    "synced_at": "2026-12-28"
   },
   "files": {
     "AGENTS.md": {
