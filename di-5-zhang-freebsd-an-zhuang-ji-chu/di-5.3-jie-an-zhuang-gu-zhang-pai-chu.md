@@ -49,4 +49,4 @@ In this case, try pressing **Ctrl** + **C** to interrupt that service, allowing 
 
 ### References
 
-- FreeBSD Project. FreeBSD 14.0-RELEASE Release Notes[EB/OL]. [2026-04-17]. <https://www.freebsd.org/releases/14.0R/relnotes/>. From FreeBSD 14.0, the default mail transfer agent (MTA) was replaced from sendmail with dma (DragonFly Mail Agent); sendmail no longer starts by default, resolving the boot-hang problem of older versions.
+- FreeBSD Project. FreeBSD 14.0-RELEASE: Release Notes[EB/OL]. [2026-04-17]. <https://www.freebsd.org/releases/14.0R/relnotes/>. From FreeBSD 14.0, the default mail transfer agent (MTA) was replaced from sendmail with dma (DragonFly Mail Agent); sendmail no longer starts by default, resolving the boot-hang problem of older versions.

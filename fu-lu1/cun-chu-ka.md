@@ -14,7 +14,7 @@ The picture shows a microSD (Micro Secure Digital) card, commonly used in device
 >
 > Only the oldest Raspberry Pi models use standard SD cards; standard full-size SD cards are now mainly used in cameras.
 
-microSD is also commonly called a TF card (TF was SanDisk's original trade name TransFlash, later adopted by the SD Association and renamed microSD; the two are the same physical product), and it is also often called a phone memory card.
+microSD is also commonly called a TF card (TF was/SanDisk's original trade name TransFlash, later adopted by the SD Association and renamed microSD; the two are the same physical product), and it is also often called a phone memory card.
 
 This SanDisk microSD card is labeled with the following information:
 
@@ -72,7 +72,7 @@ Testing showed that the MOVE SPEED 128 GB A2 U3 V30 memory card dropped out afte
 
 ## How to Test Memory Cards and Hard Drives?
 
-`CrystalDiskInfo` can be used to view a hard drive's S.M.A.R.T. information and basic parameters; `CrystalDiskMark` can be used to test the read/write speed of hard drives and memory cards (use a USB 3.0 or higher card reader).
+`CrystalDiskInfo` can be used to view a hard drive's. S.M.A.R.T. information and basic parameters; `CrystalDiskMark` can be used to test the read/write speed of hard drives and memory cards (use a USB 3.0 or higher card reader).
 
 The two programs above are developed by the same developer, but the [official website](https://crystalmark.info/en/) contains a lot of advertising, which may lead users to download non-official files by mistake.
 
