@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -66,9 +66,9 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 https://github.com/FreeBSD-Ask/FreeBSD-Ask.git "$RUNNER_TEMP/cn"
-          rustup toolchain install 1.88.0 --profile minimal
+          rustup toolchain install 1.101.0 --profile minimal
           set +e
-          cargo +1.88.0 run --release --locked \
+          cargo +1.101.0 run --release --locked \
             --manifest-path tools/ask-sync/Cargo.toml -- status \
             --source "$RUNNER_TEMP/cn" --target . \
             --manifest .github/translation-manifest.json --json --h1 \

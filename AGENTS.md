@@ -63,11 +63,11 @@ The format checks in CI are not merge gates; you must self-check before committi
 
 | Tool | Local version | Role |
 | ---- | ------------- | ---- |
-| markdownlint-cli2 | v0.24.1 (built-in markdownlint v0.42.1) | Syntax, blank lines, table structure; `--fix` repairs most issues |
-| md-padding | 1.10.0 | Adds spaces between CJK and Latin characters |
+| markdownlint-cli2 | v0.24.2 (built-in markdownlint v0.42.2) | Syntax, blank lines, table structure; `--fix` repairs most issues |
+| md-padding | 1.10.1 | Adds spaces between CJK and Latin characters |
 | autocorrect | Not in the local dependencies | Spaces and full-width punctuation; CI installs it temporarily via yarn, and the repository has no package.json |
 
-The version is whatever `markdownlint-cli2 --version` outputs. The markdownlint version inside that output is cli2's built-in dependency and is not necessarily the same as the separately installed markdownlint package; the global cli2 here is v0.24.1, the built-in markdownlint is v0.42.1, and the global markdownlint package is v0.42.0, so when comparing versions, note which one you are taking. The repository has no package.json, and these versions each upgrade independently and are not locked with the repository.
+The version is whatever `markdownlint-cli2 --version` outputs. The markdownlint version inside that output is cli2's built-in dependency and is not necessarily the same as the separately installed markdownlint package; the global cli2 here is v0.24.2 and the built-in markdownlint is v0.42.2, so when comparing versions, note which one you are taking. The repository has no package.json, and these versions each upgrade independently and are not locked with the repository.
 
 ```sh
 # Check

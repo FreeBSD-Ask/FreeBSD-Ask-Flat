@@ -9,12 +9,12 @@
     "AGENTS.md": {
       "source": "AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "150a6584d9ea375039e7c5687b552321d23a76450f618eef81cc20e0f2658796"
+      "sha256": "720624338c402928085d78e4e55b852e64866ed5ba58ede0d7dbef9b5c653a96"
     },
     "CHANGELOG.md": {
       "source": "CHANGELOG.md",
       "target": "CHANGELOG.md",
-      "sha256": "4ef6c176b912f638594ac6c3631b3a2ebdc38c301e0015c5371761ca2d35ca24"
+      "sha256": "bb4d5589a42148a1d939e4b4bdca0336cd5bd0ee9a6e66e0e00c5763f01344e9"
     },
     "CODE_OF_CONDUCT.md": {
       "source": "CODE_OF_CONDUCT.md",
@@ -39,7 +39,7 @@
     "SUMMARY.md": {
       "source": "SUMMARY.md",
       "target": "SUMMARY.md",
-      "sha256": "8ef7fcb2d972646f9fd4cc90e233f5fc132fb5e4f5452082dbe87bf6f2c159eb"
+      "sha256": "9f6093e5c5a02efecced3bc352133a077b8ffe2fc95998e55b638fb364bb2124"
     },
     "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md": {
       "source": "di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md",
@@ -986,6 +986,11 @@
       "target": "di-41-zhang-kai-fa-gong-ju/di-41.2-jie-vim-kai-fa-huan-jing.md",
       "sha256": "016a4b04f43244bb26b4022ac8bb51289a7d5b58164acafd8090cc912b756f87"
     },
+    "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md": {
+      "source": "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md",
+      "target": "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md",
+      "sha256": "16c86053ee17c0f30fc9abfe0f44f375826909a9b0c2506aa89e677cbc1ead9e"
+    },
     "di-41-zhang-kai-fa-gong-ju/di-41.4-jie-dtrace.md": {
       "source": "di-41-zhang-kai-fa-gong-ju/di-41.4-jie-dtrace.md",
       "target": "di-41-zhang-kai-fa-gong-ju/di-41.4-jie-dtrace.md",
@@ -1254,7 +1259,7 @@
     "mu-lu.md": {
       "source": "mu-lu.md",
       "target": "mu-lu.md",
-      "sha256": "352cad3cf1cdec4ba881352aa13b19067bf7075ead27f9984a4707ba2659a949"
+      "sha256": "73b459298df4af09191369de4773a37b5ac1cda985d2616cab332af1b1108a99"
     },
     "qian-yan/qian-yan1.md": {
       "source": "qian-yan/qian-yan1.md",
@@ -1290,11 +1295,6 @@
       "source": "qian-yan/zhi-xie.md",
       "target": "qian-yan/zhi-xie.md",
       "sha256": "7a967883a833b0dc04c88ae272090fac900eed06817d36f7272fe1f7e420e0d4"
-    },
-    "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md": {
-      "source": "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md",
-      "target": "di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md",
-      "sha256": "16c86053ee17c0f30fc9abfe0f44f375826909a9b0c2506aa89e677cbc1ead9e"
     }
   }
 }

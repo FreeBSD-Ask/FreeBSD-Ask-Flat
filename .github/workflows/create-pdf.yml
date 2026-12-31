@@ -24,14 +24,14 @@ jobs:
     steps:
       # ================= Repository checkout =================
       - name: Check out the FreeBSD-Ask-Flat repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: FreeBSD-Ask-Flat
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Check out the gitbook-pdf-export tool
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: FreeBSD-Ask/gitbook-pdf-export
           # Pin to a commit SHA: this code runs with contents: write permission;
@@ -50,7 +50,7 @@ jobs:
 
       - name: 🔍 Determine today's publish state
         id: publish_state
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const tag = process.env.RELEASE_TAG;
@@ -154,9 +154,9 @@ jobs:
       # ================= Environment =================
       - name: Set up Python
         if: steps.publish_state.outputs.skip != 'true'
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       - name: Install Python dependencies
         if: steps.publish_state.outputs.skip != 'true'
