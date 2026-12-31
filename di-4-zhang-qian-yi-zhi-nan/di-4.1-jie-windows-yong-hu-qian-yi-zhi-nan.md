@@ -323,7 +323,7 @@ SCP (Secure Copy) is a tool for securely transferring files between different de
 
 WinSCP is a graphical wrapper for the `scp` command and also supports multiple protocols such as FTP; it can transfer files between Windows and Linux or BSD systems.
 
-WinSCP official download address: <https://winscp.net/eng/download.php>
+WinSCP official download address: [https://winscp.net/eng/download.php](https://winscp.net/eng/download.php)
 
 Since OpenSSH 9.0, the `scp` command uses the SFTP protocol for file transfer by default. WinSCP uses SFTP by default. FreeBSD users can use WinSCP without any modification.
 
@@ -333,7 +333,7 @@ Xshell is a terminal tool for the Windows platform, supporting serial, SSH, and 
 
 Xshell download address (enter the username and email to get it):
 
-<https://www.netsarang.com/zh/free-for-home-school>
+[https://www.netsarang.com/zh/free-for-home-school](https://www.netsarang.com/zh/free-for-home-school)
 
 If prompted to re-authenticate, visit the above website to obtain the installer again.
 

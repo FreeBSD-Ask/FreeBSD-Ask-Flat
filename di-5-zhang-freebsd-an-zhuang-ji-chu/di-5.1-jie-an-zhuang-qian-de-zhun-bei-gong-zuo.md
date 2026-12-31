@@ -132,7 +132,7 @@ To use a development branch, or to download the image for a non-amd64 architectu
 
 > **Warning**
 >
-> Users of development versions should have the time and willingness to browse development activity and the the mailing lists and the issue-tracking system. Users are also required to have some ability to explore and practice. Otherwise, use a RELEASE version.
+> Users of development versions should have the time and willingness to browse development activity and the mailing lists and the issue-tracking system. Users are also required to have some ability to explore and practice. Otherwise, use a RELEASE version.
 
 | Installer | VM | SD Card | Documentation |
 | --------- | -- | ------- | ------------- |
@@ -307,11 +307,11 @@ References:
 
 #### Gigabit, Fast Ethernet, and Other Ethernet Cards
 
-In addition to 2.5 G network cards, Intel has many other models of Ethernet cards. > **Warning:**
+> **Warning**
 >
-> The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an issue so this tag can be removed.
->
-The i210 and i211 network cards are driven by the `igb` driver and usually can be used without additional configuration.
+> The following content is theoretical and has not been practically tested. It is provided for reference only; if you can use it, please submit an [issue](https://github.com/FreeBSD-Ask/FreeBSD-Ask-Flat/issues) so this tag can be removed.
+
+In addition to 2.5 G network cards, Intel has many other models of Ethernet cards. The i210 and i211 network cards are driven by the `igb` driver and usually can be used without additional configuration.
 
 For the support list and more, see:
 
