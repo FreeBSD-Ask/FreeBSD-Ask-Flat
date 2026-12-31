@@ -31,13 +31,10 @@ jobs:
           persist-credentials: false
 
       - name: Check out the Chinese source (read-only)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: FreeBSD-Ask/FreeBSD-Ask
-          path: .source
-          ref: ${{ inputs.source_ref || 'main' }}
-          fetch-depth: 1
-          persist-credentials: false
+        run: |
+          git clone --depth 1 https://github.com/FreeBSD-Ask/FreeBSD-Ask.git "$RUNNER_TEMP/cn"
+          git -C "$RUNNER_TEMP/cn" fetch --depth 1 origin "${{ inputs.source_ref || 'main' }}"
+          git -C "$RUNNER_TEMP/cn" checkout FETCH_HEAD
 
       - name: Install Rust 1.101.0
         run: |
@@ -49,24 +46,32 @@ jobs:
 
       - name: Record the source commit
         id: source
-        run: echo "sha=$(git -C .source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: echo "sha=$(git -C "$RUNNER_TEMP/cn" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Compare the source with the manifest
         id: compare
         run: |
+          set -euo pipefail
           set +e
           ./tools/ask-sync/target/release/ask-sync status \
-            --source .source \
+            --source "$RUNNER_TEMP/cn" \
             --target . \
             --manifest .github/translation-manifest.json \
             --json --cjk --h1 > "$RUNNER_TEMP/status.json"
           code=$?
           set -e
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/status.json"
+          changed=$(jq '.changed | length' "$RUNNER_TEMP/status.json")
+          added=$(jq '.added | length' "$RUNNER_TEMP/status.json")
+          removed=$(jq '.removed | length' "$RUNNER_TEMP/status.json")
+          missing=$(jq '.missing_targets | length' "$RUNNER_TEMP/status.json")
+          updates=$((changed + added + removed + missing))
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "has_updates=$([ "$updates" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "Updates: changed=$changed added=$added removed=$removed missing=$missing"
 
       - name: Report updates in an issue
-        if: steps.compare.outputs.exit_code != '0'
+        if: steps.compare.outputs.has_updates == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
@@ -76,12 +81,14 @@ jobs:
             const status = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
             const commit = process.env.SOURCE_COMMIT;
             const base = `https://github.com/FreeBSD-Ask/FreeBSD-Ask/blob/${commit}`;
+            const knownUntracked = new Set(['GLOSSARY.md', 'STYLE.md', 'TRANSLATION.md']);
+            const untracked = (status.untracked_targets || []).filter((p) => !knownUntracked.has(p));
             const section = (label, items) => {
               if (!items || items.length === 0) return '';
               return `### ${label} (${items.length})\n\n` +
                 items.map((p) => `- [${p}](${base}/${encodeURI(p)})`).join('\n') + '\n\n';
             };
-            const body = [
+            let body = [
               'The Chinese source repository has changed since the last synchronisation.',
               '',
               `- Source commit: [\`${commit}\`](https://github.com/FreeBSD-Ask/FreeBSD-Ask/commit/${commit})`,
@@ -90,7 +97,7 @@ jobs:
               section('Changed source files', status.changed),
               section('Removed upstream', status.removed),
               section('Missing English targets', status.missing_targets),
-              section('Untracked English targets', status.untracked_targets),
+              section('Untracked English targets', untracked),
               status.added && status.added.length
                 ? `### New upstream files (${status.added.length})\n\n` +
                   status.added.map((p) => `- \`${p}\``).join('\n') + '\n\n'
@@ -108,6 +115,9 @@ jobs:
               '',
               'See `TRANSLATION.md` for the full workflow.',
             ].join('\n');
+            if (body.length > 60000) {
+              body = body.slice(0, 59000) + '\n\n…(truncated)\n';
+            }
 
             const title = 'Chinese source updates detected';
             const issues = await github.paginate(github.rest.issues.listForRepo, {
