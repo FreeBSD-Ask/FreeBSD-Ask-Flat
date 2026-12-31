@@ -358,7 +358,7 @@
 
 * [41.1 The code-server and clangd Development Environment](di-41-zhang-kai-fa-gong-ju/di-41.1-jie-code-server-he-clangd-kai-fa-huan-jing.md)
 * [41.2 The Vim Development Environment](di-41-zhang-kai-fa-gong-ju/di-41.2-jie-vim-kai-fa-huan-jing.md)
-* [41.3 Debugging FreeBSD with IDA Pro](di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-diao-shi-freebsd.md)
+* [41.3 Debugging FreeBSD with IDA Pro](di-41-zhang-kai-fa-gong-ju/di-41.3-jie-shi-yong-ida-pro-tiao-shi-freebsd.md)
 * [41.4 DTrace](di-41-zhang-kai-fa-gong-ju/di-41.4-jie-dtrace.md)
 
 ## Chapter 42: Embedded Platforms and Development Environments
