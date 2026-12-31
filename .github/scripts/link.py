@@ -13,13 +13,10 @@ from datetime import datetime
 from urllib.parse import urlparse
 from tqdm import tqdm
 
-# Suppress HTTPS warnings.
-requests.packages.urllib3.disable_warnings()
-
 # ================= Basic configuration =================
 
 CACHE_FILE = "archive_cache.json"
-MAX_WORKERS = 3 
+MAX_WORKERS = 3
 THREAD_DELAY = (3, 7)
 
 USER_AGENTS = [
@@ -54,22 +51,24 @@ SKIP_DOMAINS = {
     "rewards.bing.com",
     "creativecommons.org",
     "contrib.nn.ci",
+    "contrib.rocks",
 }
 
 STOP_EVENT = threading.Event()
 CACHE_LOCK = threading.Lock()
 PRINT_LOCK = threading.Lock()
 LIST_LOCK = threading.Lock()
-TASK_LOCK = threading.Lock() 
+TASK_LOCK = threading.Lock()
 
 ACTIVE_TASKS = {}
 SESSION_SUCCESS = []
 SESSION_FAILED = []
-SESSION_UPDATED_FILES = [] 
+SESSION_UPDATED_FILES = []
 
 # New: global progress variables.
 TOTAL_FILES = 0
 PROCESSED_FILES = 0
+SCAN_ROOT = None
 
 # ================= UI & logging =================
 
@@ -92,12 +91,12 @@ def ui_monitor_thread():
             with LIST_LOCK:
                 total = TOTAL_FILES
                 done = PROCESSED_FILES
-            
+
             percent = (done / total * 100) if total > 0 else 0
             bar_len = 30
             filled = int(bar_len * percent / 100)
             bar = "█" * filled + "░" * (bar_len - filled)
-            
+
             lines.append(f"┃ Total progress: [{bar}] {percent:>5.1f}% ({done}/{total} files)")
 
             # 2. Active tasks.
@@ -140,17 +139,34 @@ def ui_monitor_thread():
 
 def find_markdown_links(text):
     links = []
-    pattern = re.compile(r'\[([^\]]+)\]\((https?://)') 
-    for m in pattern.finditer(text):
-        start, url_start, depth = m.start(), m.start(2), 1
-        i = url_start
-        while depth > 0 and i < len(text):
-            if text[i] == '(': depth += 1
-            elif text[i] == ')': depth -= 1
-            i += 1
+    i = 0
+    n = len(text)
+    while i < n:
+        start = text.find("[", i)
+        if start < 0:
+            break
+        close = text.find("]", start + 1)
+        if close < 0:
+            break
+        # Equivalent to the old regex: non-empty link text, ] followed by (.
+        if close == start + 1 or close + 1 >= n or text[close + 1] != "(":
+            i = start + 1
+            continue
+        url_start = close + 2
+        if not (text.startswith("http://", url_start) or text.startswith("https://", url_start)):
+            i = start + 1
+            continue
+        depth = 1
+        k = url_start
+        while k < n and depth > 0:
+            if text[k] == '(': depth += 1
+            elif text[k] == ')': depth -= 1
+            k += 1
         if depth == 0:
-            url = text[url_start:i - 1]
-            links.append({"start": start, "end": i, "text": m.group(1), "url": url})
+            links.append({"start": start, "end": k, "text": text[start + 1:close], "url": text[url_start:k - 1]})
+            i = k
+        else:
+            i = start + 1
     return links
 
 def should_skip_url(url):
@@ -159,6 +175,35 @@ def should_skip_url(url):
         host = urlparse(url).netloc.lower()
         return not host or "." not in host or host in SKIP_DOMAINS
     except: return True
+
+ARCHIVE_RESULT_HOSTS = {
+    "web.archive.org": "wayback",
+    "archive.is": "archive_ph",
+    "archive.today": "archive_ph",
+    "archive.ph": "archive_ph",
+    "megalodon.jp": "megalodon",
+}
+
+def is_archive_result(service_type, url):
+    """Validate that an archive result URL belongs to the expected service host."""
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return False
+    if parsed.scheme not in ("http", "https") or ARCHIVE_RESULT_HOSTS.get(host) != service_type:
+        return False
+    if service_type == "wayback":
+        return parsed.path.startswith("/web/")
+    if service_type == "archive_ph":
+        return re.match(r"^/(?:[A-Za-z0-9]+|wb/\d+/)", parsed.path) is not None
+    if service_type == "megalodon":
+        return re.search(r"\d{4}-\d{4}", parsed.path) is not None
+    return False
+
+def is_archive_result_any(url):
+    """Validate a cached URL against any known archive service host."""
+    return any(is_archive_result(t, url) for t in set(ARCHIVE_RESULT_HOSTS.values()))
 
 def load_cache():
     with CACHE_LOCK:
@@ -188,15 +233,18 @@ def request_archive(service, url, tid):
         try:
             headers = {"User-Agent": random.choice(USER_AGENTS), "Referer": url}
             if service["type"] == "wayback":
-                r = requests.get(service["api"] + url, headers=headers, timeout=service["timeout"], verify=False)
-                if "web.archive.org/web/" in r.url: return r.url
+                r = requests.get(service["api"] + url, headers=headers, timeout=service["timeout"])
+                if is_archive_result("wayback", r.url): return r.url
+                last_err = f"HTTP {r.status_code}" if not 200 <= r.status_code < 300 else "response did not contain an archive URL"
             elif service["type"] == "archive_ph":
-                r = requests.post(f"https://{random.choice(service['domains'])}/submit/", data={"url": url}, headers=headers, timeout=service["timeout"], verify=False)
+                r = requests.post(f"https://{random.choice(service['domains'])}/submit/", data={"url": url}, headers=headers, timeout=service["timeout"])
                 m = re.search(r'https?://(?:archive\.is|archive\.today|archive\.ph)/(?:[A-Za-z0-9]+|wb/\d+/)', r.text)
-                if m: return m.group(0)
+                if m and is_archive_result("archive_ph", m.group(0)): return m.group(0)
+                last_err = f"HTTP {r.status_code}" if not 200 <= r.status_code < 300 else "response did not contain an archive URL"
             elif service["type"] == "megalodon":
-                r = requests.post(service["api"], data={"url": url, "agree": "1"}, headers=headers, timeout=service["timeout"], verify=False)
-                if "megalodon.jp" in r.url and re.search(r'\d{4}-\d{4}', r.url): return r.url
+                r = requests.post(service["api"], data={"url": url, "agree": "1"}, headers=headers, timeout=service["timeout"])
+                if is_archive_result("megalodon", r.url): return r.url
+                last_err = f"HTTP {r.status_code}" if not 200 <= r.status_code < 300 else "response did not contain an archive URL"
         except Exception as e: last_err = type(e).__name__
         time.sleep(random.uniform(*THREAD_DELAY))
     return last_err
@@ -206,37 +254,49 @@ def process_url_task(url):
     tid = threading.get_ident() % 1000
     with TASK_LOCK: ACTIVE_TASKS[tid] = {"url": url, "start_time": time.time(), "service": "Wait"}
     try:
-        h = hashlib.md5(url.encode()).hexdigest()
+        h = hashlib.sha256(url.encode()).hexdigest()
         cache = load_cache()
-        if h in cache and cache[h].get("archive_url"):
-            res = cache[h]["archive_url"]
-            with LIST_LOCK: SESSION_SUCCESS.append((url, res))
-            return res
+        cached = cache.get(h)
+        cached_url = cached.get("archive_url") if isinstance(cached, dict) else None
+        # Cache entries may be from an older version or hand-edited; only write back
+        # URLs that pass validation.
+        if cached_url and is_archive_result_any(cached_url):
+            with LIST_LOCK: SESSION_SUCCESS.append((url, cached_url))
+            return cached_url
         services = ARCHIVE_SERVICES[:]
         random.shuffle(services)
+        errors = []
         for s in services:
             res = request_archive(s, url, tid)
-            if isinstance(res, str) and res.startswith("http"):
+            if isinstance(res, str) and res.startswith("http") and is_archive_result(s["type"], res):
                 save_cache_item(h, {"archive_url": res, "service": s["name"]})
                 with LIST_LOCK: SESSION_SUCCESS.append((url, res))
                 return res
-        with LIST_LOCK: SESSION_FAILED.append((url, "Fail"))
+            errors.append(f"{s['name']}: {res}")
+        with LIST_LOCK: SESSION_FAILED.append((url, "; ".join(errors)))
         return None
     finally:
         with TASK_LOCK: ACTIVE_TASKS.pop(tid, None)
 
 def process_file(path):
     global PROCESSED_FILES
+    # Open the resolved real path and recheck before opening to avoid a
+    # symlink swap after validation.
+    real_path = os.path.realpath(path)
+    if SCAN_ROOT and not is_within(SCAN_ROOT, real_path):
+        with LIST_LOCK: PROCESSED_FILES += 1
+        return
     try:
-        with open(path, "r", encoding="utf-8") as f: content = f.read()
-    except: 
+        # Path is confined to the scan root by is_within; local CLI, argv is controlled by the caller.
+        with open(real_path, "r", encoding="utf-8") as f: content = f.read()  # codeql[py/path-injection]
+    except:
         with LIST_LOCK: PROCESSED_FILES += 1
         return
 
     links = find_markdown_links(content)
-    todo = [l for l in links if not any(k in l["text"].lower() for k in SKIP_KEYWORDS) 
-            and "[Archive](" not in content[l["end"]:l["end"]+40] and not should_skip_url(l["url"])]
-    
+    todo = [l for l in links if not any(k in l["text"].lower() for k in SKIP_KEYWORDS)
+            and "[备份](" not in content[l["end"]:l["end"]+40] and not should_skip_url(l["url"])]
+
     if not todo:
         with LIST_LOCK: PROCESSED_FILES += 1
         return
@@ -253,39 +313,97 @@ def process_file(path):
     for l in todo:
         archived = results.get(l["url"])
         if archived:
-            new_content = new_content[:l["end"]] + f" [Archive]({archived})" + new_content[l["end"]:]
+            new_content = new_content[:l["end"]] + f" [备份]({archived})" + new_content[l["end"]:]
             count += 1
 
     if count > 0:
-        with open(path, "w", encoding="utf-8") as f: f.write(new_content)
+        write_path = safe_write_path(SCAN_ROOT, real_path)
+        if write_path is None:
+            with LIST_LOCK: PROCESSED_FILES += 1
+            return
+        # Write through a file descriptor; O_NOFOLLOW rejects a final symlink on POSIX.
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+        if hasattr(os, "O_NOFOLLOW"): flags |= os.O_NOFOLLOW
+        try:
+            # Path is confined to the scan root by safe_write_path; local CLI, argv is controlled by the caller.
+            fd = os.open(write_path, flags)  # codeql[py/path-injection]
+        except OSError:
+            # On open failure (permissions, symlink race, etc.), skip this file and continue.
+            with LIST_LOCK: PROCESSED_FILES += 1
+            return
+        with os.fdopen(fd, "w", encoding="utf-8") as f: f.write(new_content)
         with LIST_LOCK:
-            SESSION_UPDATED_FILES.append(os.path.basename(path))
-        safe_log(f"Updated: {os.path.basename(path)} (+{count})", "32")
+            SESSION_UPDATED_FILES.append(os.path.basename(write_path))
+        safe_log(f"Updated: {os.path.basename(write_path)} (+{count})", "32")
 
-    # Finished processing this file; increment the progress counter.
+    # File processed; advance the progress counter.
     with LIST_LOCK:
         PROCESSED_FILES += 1
 
 # ================= Recursively collect files =================
 
+def is_within(root, path):
+    """Return whether path resolves inside root."""
+    try:
+        root_real = os.path.realpath(root)
+        path_real = os.path.realpath(path)
+        common = os.path.commonpath([root_real, path_real])
+        return os.path.normcase(common) == os.path.normcase(root_real)
+    except ValueError:
+        return False
+
+def safe_write_path(root, path):
+    """Return a resolved write path inside root; return None if outside or unresolvable."""
+    if not root:
+        return None
+    try:
+        root_real = os.path.realpath(root)
+        path_real = os.path.realpath(path)
+        rel = os.path.relpath(path_real, root_real)
+    except ValueError:
+        return None
+    if rel == ".." or rel.startswith(".." + os.sep) or os.path.isabs(rel):
+        return None
+    return os.path.join(root_real, rel)
+
 def collect_md_files(path):
+    """Collect .md files under the scan root without following symlinks.
+
+    Resolve real paths and verify they are under the scan root; skip paths
+    outside the root. This corresponds to CodeQL PathNormalization and
+    SafeAccessCheck, and also prevents escaping the root through .. or symlinks.
+    """
     md_files = []
-    if os.path.isfile(path) and path.endswith(".md"):
-        md_files.append(path)
-    elif os.path.isdir(path):
-        for entry in os.scandir(path):
+    if not SCAN_ROOT:
+        return md_files
+    real_path = os.path.realpath(path)
+    # The root itself has the root path as a prefix; children must have the
+    # root path plus a separator, so sibling directories like /a/bc are excluded.
+    prefix = SCAN_ROOT if real_path == SCAN_ROOT else SCAN_ROOT + os.sep
+    if not real_path.startswith(prefix):
+        return md_files
+    if os.path.isfile(real_path) and real_path.endswith(".md"):
+        md_files.append(real_path)
+    elif os.path.isdir(real_path):
+        for entry in os.scandir(real_path):
+            # Do not follow symlinks, so reads/writes cannot escape the scan root.
+            if entry.is_symlink(): continue
             md_files.extend(collect_md_files(entry.path))
     return md_files
 
-# ================= Main function =================
+# ================= Main =================
 
 def main():
-    global TOTAL_FILES
+    global TOTAL_FILES, SCAN_ROOT
     if len(sys.argv) != 2:
         print("Usage: python link.py <file or directory>")
-        return
+        return 2
 
     target = sys.argv[1]
+    if not is_within(os.getcwd(), target):
+        print("Error: the target path must be inside the current working directory.")
+        return 1
+    SCAN_ROOT = os.path.realpath(target)
 
     # Recursively collect files.
     all_files = collect_md_files(target)
@@ -293,7 +411,7 @@ def main():
     TOTAL_FILES = len(all_files)
     if TOTAL_FILES == 0:
         print("Error: no .md files found.")
-        return
+        return 1
 
     ui = threading.Thread(target=ui_monitor_thread, daemon=True)
     ui.start()
@@ -308,7 +426,13 @@ def main():
         STOP_EVENT.set()
         time.sleep(1)
         print("\n" + "="*50)
-        print(f"Done! Processed {PROCESSED_FILES} files.")
+        if SESSION_FAILED:
+            print(f"Warning: {len(SESSION_FAILED)} URLs could not be archived:")
+            for failed_url, err in SESSION_FAILED:
+                print(f"  - {failed_url} ({err})")
+            print(f"::warning::{len(SESSION_FAILED)} URLs could not be archived; see the list above")
+        print(f"Done. Processed {PROCESSED_FILES} files.")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

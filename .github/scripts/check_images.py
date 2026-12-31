@@ -1,5 +1,4 @@
 import os
-import re
 from pathlib import Path
 
 # Directories to check.
@@ -9,7 +8,7 @@ assets_dir = os.path.join(repo_root, '.gitbook', 'assets')
 # Directories that hold no manuscript: version control, translation work notes,
 # temporary scripts, and build trees. Their Markdown files quote image paths in
 # prose, which would otherwise be reported as real references.
-EXCLUDED_DIRS = {'.git', '.work', '.github', 'node_modules', 'script', 'scripts', 'tools', 'public'}
+EXCLUDED_DIRS = {'.git', '.work', '.workbuddy', '.github', 'node_modules', 'script', 'scripts', 'tools', 'public'}
 
 # Collect all Markdown files.
 md_files = []
@@ -19,11 +18,57 @@ for root, dirs, files in os.walk(repo_root):
         if file.lower().endswith('.md'):
             md_files.append(Path(root) / file)
 
-# Regular expression matching image references.
-image_pattern = re.compile(
-    r'!\[.*?\]\(\s*([^\)\s]*)(?:\s+["\'].*?["\'])?\s*\)',
-    re.IGNORECASE
-)
+
+def extract_image_targets(text):
+    """Extract Markdown image targets, handling escapes and balanced brackets."""
+    targets = []
+    i = 0
+    n = len(text)
+    while i < n:
+        start = text.find("![", i)
+        if start < 0:
+            break
+        j = start + 2
+        depth = 1
+        while j < n and depth > 0:
+            ch = text[j]
+            if ch == "\\":
+                j += 2
+                continue
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+            j += 1
+        if depth != 0 or j >= n or text[j] != "(":
+            i = start + 2
+            continue
+        k = j + 1
+        while k < n and text[k] in " \t\r\n":
+            k += 1
+        if k < n and text[k] == "<":
+            end = text.find(">", k + 1)
+            if end < 0:
+                i = start + 2
+                continue
+            target = text[k + 1:end].strip()
+            close = text.find(")", end + 1)
+        else:
+            tstart = k
+            while k < n and text[k] not in " \t\r\n)":
+                if text[k] == "\\" and k + 1 < n:
+                    k += 2
+                    continue
+                k += 1
+            target = text[tstart:k]
+            close = text.find(")", k)
+        if close < 0 or not target:
+            i = start + 2
+            continue
+        targets.append(target)
+        i = close + 1
+    return targets
+
 
 # Collect the image paths that are actually used.
 used_images = set()
@@ -32,8 +77,8 @@ for md_file in md_files:
     md_path = Path(md_file)
     content = md_path.read_text(encoding='utf-8')
 
-    for match in image_pattern.findall(content):
-        img_path = match.strip().replace('\\', '/')
+    for target in extract_image_targets(content):
+        img_path = target.strip().replace('\\', '/')
         if any(img_path.startswith(p) for p in ('http://', 'https://', '//')):
             continue
 

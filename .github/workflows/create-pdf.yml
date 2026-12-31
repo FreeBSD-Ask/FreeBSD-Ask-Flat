@@ -1,5 +1,10 @@
 name: 🔗 Create and Publish PDF & EPUB
 
+permissions:
+  contents: write        # Push tags, create and update releases
+  issues: read           # Read issues for the changelog
+  pull-requests: read    # Read pull requests for the changelog
+
 on:
   schedule:
     - cron: '30 15 * * 0'  # Runs at 15:30 UTC every Sunday
@@ -7,74 +12,181 @@ on:
 
 jobs:
   build:
+    # Only allow publishing from the default branch, so a manual run cannot
+    # move the date tag or release to content from another branch.
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: create-pdf-publish
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     steps:
-      # ================= Font installation =================
-      - name: Install fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ttf-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
-
-      - name: Set timezone
-        run: |
-          sudo timedatectl set-timezone Asia/Shanghai
-          timedatectl
-
       # ================= Repository checkout =================
       - name: Check out the FreeBSD-Ask-Flat repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: FreeBSD-Ask-Flat
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       - name: Check out the gitbook-pdf-export tool
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: FreeBSD-Ask/gitbook-pdf-export
+          # Pin to a commit SHA: this code runs with contents: write permission;
+          # Dependabot does not manage repository: checkouts, so update the SHA
+          # manually and run the upstream tests when upgrading.
+          ref: ff9ebd1706efdfaef2f22cd1a516084f22621661
           path: pdf-generator
+          persist-credentials: false
+
+      # ================= Publish state =================
+      - name: 🚀 Set the release date tag
+        id: set_tag
+        # Use Beijing time explicitly so the date matches the artifact names
+        # and the release tag regardless of the runner timezone.
+        run: echo "RELEASE_TAG=$(TZ=Asia/Shanghai date +'%Y.%m.%d')" >> $GITHUB_ENV
+
+      - name: 🔍 Determine today's publish state
+        id: publish_state
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            const tag = process.env.RELEASE_TAG;
+            try {
+              const { data: release } = await github.rest.repos.getReleaseByTag({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                tag
+              });
+              // Consider the release complete only when it is not a draft or
+              // prerelease, both assets are uploaded, the release notes exist,
+              // and the date tag exists and points to a commit in main's history.
+              // An interrupted upload leaves a starter asset; a deleted or moved
+              // tag is also treated as incomplete.
+              const pdf = release.assets.find(asset => asset.name === `${tag}.pdf`);
+              const epub = release.assets.find(asset => asset.name === `${tag}.epub`);
+              let tagOk = false;
+              try {
+                const { data: tagRef } = await github.rest.git.getRef({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: `tags/${tag}`
+                });
+                const { execSync } = require('child_process');
+                execSync(`git -C FreeBSD-Ask-Flat merge-base --is-ancestor ${tagRef.object.sha} HEAD`);
+                tagOk = true;
+              } catch (err) {
+                core.info(`Tag ${tag} validation failed: ${err.message}`);
+              }
+              const complete = !release.draft
+                && !release.prerelease
+                && pdf && pdf.state === 'uploaded'
+                && epub && epub.state === 'uploaded'
+                && !!release.body
+                && tagOk;
+              if (complete) {
+                core.setOutput('skip', 'true');
+                core.info(`Release ${tag} is already complete; skipping build and publish`);
+              } else {
+                core.setOutput('skip', 'false');
+                core.info(`Release ${tag} is incomplete (draft: ${release.draft}; prerelease: ${release.prerelease}; assets: ${release.assets.map(a => `${a.name}:${a.state}`).join(', ') || 'none'}; notes: ${release.body ? 'present' : 'empty'}); continuing to complete it`);
+              }
+            } catch (err) {
+              if (err.status === 404) {
+                core.setOutput('skip', 'false');
+                core.info(`Release ${tag} does not exist; running the full publish flow`);
+              } else {
+                throw err;
+              }
+            }
+
+      # ================= Build target =================
+      - name: 📌 Determine the build commit
+        if: steps.publish_state.outputs.skip != 'true'
+        working-directory: FreeBSD-Ask-Flat
+        run: |
+          # A pre-existing tag means a previous run stopped during publishing:
+          # verify the tag points into main's history, then check that commit
+          # out so the release assets always match the tag. Tags are never moved.
+          git fetch --tags --force
+          if git rev-parse -q --verify "refs/tags/${{ env.RELEASE_TAG }}" >/dev/null; then
+            if git merge-base --is-ancestor "${{ env.RELEASE_TAG }}" HEAD; then
+              git checkout "${{ env.RELEASE_TAG }}"
+              echo "Checking out commit from existing tag ${{ env.RELEASE_TAG }}"
+            else
+              echo "Tag ${{ env.RELEASE_TAG }} points outside main's history; refusing to publish, manual review required" >&2
+              exit 1
+            fi
+          else
+            echo "Tag does not exist yet; building from the checked-out commit"
+          fi
+          echo "BUILD_COMMIT=$(git rev-parse HEAD)" >> $GITHUB_ENV
+
+      # ================= Fonts =================
+      - name: Install fonts
+        if: steps.publish_state.outputs.skip != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
+
+      - name: Set timezone
+        if: steps.publish_state.outputs.skip != 'true'
+        run: |
+          sudo timedatectl set-timezone Asia/Shanghai
+          timedatectl
 
       # ================= Initial tag check =================
       - name: Check or create the initial tag
+        if: steps.publish_state.outputs.skip != 'true'
         working-directory: FreeBSD-Ask-Flat
         run: |
-          git config --global user.email "actions@github.com"
-          git config --global user.name "GitHub Actions"
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match "$TAG_PATTERN" 2>/dev/null || true)
-          if [ -z "$PREVIOUS_TAG" ] || [ "$PREVIOUS_TAG" = "HEAD" ]; then
-            echo "Warning: no matching previous tag found; using the default base tag 'v0.0.0'"
-            PREVIOUS_TAG="v0.0.0"
+          timedatectl
+          if ! git describe --tags --abbrev=0 2>/dev/null; then
+            echo "Creating initial tag v0.0.0"
+            git config --global user.email "actions@github.com"
+            git config --global user.name "GitHub Actions"
+            git tag v0.0.0
+            git push origin v0.0.0
           fi
-      # ================= Environment setup =================
+
+      # ================= Environment =================
       - name: Set up Python
-        uses: actions/setup-python@v7
+        if: steps.publish_state.outputs.skip != 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.14'
-          check-latest: true
 
       - name: Install Python dependencies
+        if: steps.publish_state.outputs.skip != 'true'
         run: |
           sudo apt-get install -y \
             libpango-1.0-0 \
             libpangoft2-1.0-0 \
             libpangocairo-1.0-0
-          pip install weasyprint mistune pygments EbookLib beautifulsoup4
+          # Use the hash-pinned lock file generated from pdf-generator's
+          # requirements.txt constraints (WeasyPrint is patched by mdconv, so
+          # versions are kept on the upstream minor series). Only binary wheels
+          # are allowed to avoid executing upstream setup scripts.
+          pip install --only-binary :all: --require-hashes -r .github/requirements-pdf.txt
+
       # ================= PDF generation =================
       - name: Generate the PDF document
+        if: steps.publish_state.outputs.skip != 'true'
         run: |
           cd pdf-generator
           python mdconv.py ../FreeBSD-Ask-Flat
-          mv build/final.pdf build/$(date +'%Y.%m.%d').pdf
-          mv build/final.epub build/$(date +'%Y.%m.%d').epub
+          # Use the same date source as RELEASE_TAG so the artifacts, tag and
+          # release asset names match.
+          mv build/final.pdf "build/${RELEASE_TAG}.pdf"
+          mv build/final.epub "build/${RELEASE_TAG}.epub"
         env:
           PYTHONPATH: ${{ github.workspace }}/pdf-generator
-      # ================= Release process =================
-      - name: 🚀 Set the release date tag
-        id: set_tag
-        run: echo "RELEASE_TAG=$(date +'%Y.%m.%d')" >> $GITHUB_ENV
 
+      # ================= Publish =================
       - name: 🔍 Fetch the previous tag
+        if: steps.publish_state.outputs.skip != 'true'
         working-directory: FreeBSD-Ask-Flat
         run: |
           git fetch --tags --force
@@ -90,22 +202,16 @@ jobs:
           echo "PREVIOUS_TAG=$PREVIOUS_TAG" >> $GITHUB_ENV
 
       - name: Debug - inspect the extracted tag values
+        if: steps.publish_state.outputs.skip != 'true'
         run: |
           echo "This release tag (RELEASE_TAG): ${{ env.RELEASE_TAG }}"
           echo "Previous release tag (PREVIOUS_TAG): ${{ env.PREVIOUS_TAG }}"
+          echo "Build commit (BUILD_COMMIT): ${{ env.BUILD_COMMIT }}"
           echo "------------------------------------------------------"
 
-      - name: 🏷️ Create the Git tag and push it
-        working-directory: FreeBSD-Ask-Flat
-        run: |
-          timedatectl
-          git config --global user.email "yklaxds@gmail.com"
-          git config --global user.name "ykla"
-          git tag ${{ env.RELEASE_TAG }}
-          git push origin ${{ env.RELEASE_TAG }}
-
       - name: 📜 Generate the incremental changelog
-        uses: janheinrichmerker/action-github-changelog-generator@v2.4
+        if: steps.publish_state.outputs.skip != 'true'
+        uses: janheinrichmerker/action-github-changelog-generator@e60b5a2bd9fcd88dadf6345ff8327863fb8b490f # v2.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           sinceTag: ${{ env.PREVIOUS_TAG }}
@@ -114,40 +220,62 @@ jobs:
 
       - name: 📥 Read the changelog content
         id: read_changelog
+        if: steps.publish_state.outputs.skip != 'true'
         run: |
           timedatectl
           CHANGES=$(cat CHANGELOG.md | sed 's/\"/\\"/g')
-          echo "CHANGES_CONTENT<<EOF" >> $GITHUB_ENV
-          echo "$CHANGES" >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          # Use a random delimiter for the multiline environment variable:
+          # a fixed delimiter would end early if CHANGELOG.md contains the
+          # delimiter on its own line.
+          DELIM="CHANGES_$(openssl rand -hex 8)"
+          {
+            echo "CHANGES_CONTENT<<$DELIM"
+            echo "$CHANGES"
+            echo "$DELIM"
+          } >> "$GITHUB_ENV"
 
       - name: ✨ Create the GitHub Release
-        uses: ncipollo/release-action@v1.21.0
+        if: steps.publish_state.outputs.skip != 'true'
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         id: create_release
         with:
           tag: ${{ env.RELEASE_TAG }}
           name: ${{ env.RELEASE_TAG }}
+          # Pin the build commit so the tag, build, and assets share one source.
+          commit: ${{ env.BUILD_COMMIT }}
+          # Write the release notes together with the release to avoid a window
+          # where the release exists without notes.
+          body: ${{ env.CHANGES_CONTENT }}
           artifacts: |
             pdf-generator/build/${{ env.RELEASE_TAG }}.pdf
             pdf-generator/build/${{ env.RELEASE_TAG }}.epub
           token: ${{ secrets.GITHUB_TOKEN }}
           makeLatest: true
+          # An incomplete release (missing assets, interrupted upload, draft or
+          # prerelease) still reaches this step; allowUpdates completes it.
+          # replacesArtifacts defaults to true, so same-named assets are replaced.
+          allowUpdates: true
 
-      - name: 📝 Update the release notes (with the changelog)
-        uses: actions/github-script@v9
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const { data: release } = await github.rest.repos.getReleaseByTag({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              tag: process.env.RELEASE_TAG
-            });
-            console.log(`Found release ID: ${release.id}`);
-            await github.rest.repos.updateRelease({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              release_id: release.id,
-              body: process.env.CHANGES_CONTENT
-            });
-            console.log('Release body updated.');
+      - name: 🏷️ Verify the Git tag
+        if: steps.publish_state.outputs.skip != 'true'
+        working-directory: FreeBSD-Ask-Flat
+        run: |
+          timedatectl
+          git config --global user.email "yklaxds@gmail.com"
+          git config --global user.name "ykla"
+          git fetch --tags --force
+          # The release step creates the tag via the GitHub API at the build
+          # commit; verify it after publishing, create it if missing, and stop
+          # for manual review if it points somewhere else.
+          if git rev-parse -q --verify "refs/tags/${{ env.RELEASE_TAG }}" >/dev/null; then
+            if [ "$(git rev-list -1 "${{ env.RELEASE_TAG }}")" = "${{ env.BUILD_COMMIT }}" ]; then
+              echo "Tag ${{ env.RELEASE_TAG }} exists and points to the build commit"
+            else
+              echo "Tag ${{ env.RELEASE_TAG }} does not point to the build commit; keeping the tag and stopping for manual review" >&2
+              exit 1
+            fi
+          else
+            echo "Tag ${{ env.RELEASE_TAG }} does not exist; creating and pushing it"
+            git tag "${{ env.RELEASE_TAG }}" "${{ env.BUILD_COMMIT }}"
+            git push origin "${{ env.RELEASE_TAG }}"
+          fi

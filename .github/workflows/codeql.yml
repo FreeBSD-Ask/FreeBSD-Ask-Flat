@@ -1,0 +1,67 @@
+name: 🔗 CodeQL Security Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Every Sunday at 01:30 UTC.
+    - cron: '30 1 * * 0'
+  workflow_dispatch:
+
+permissions:
+  actions: read          # Read workflow run metadata
+  contents: read         # Check out the repository
+  security-events: write # Upload CodeQL results
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    # GITHUB_TOKEN is read-only for pull requests from forks and for
+    # dependabot[bot] PRs, so analysis results cannot be uploaded; skip those.
+    if: >-
+      github.event_name != 'pull_request'
+      || (
+        github.event.pull_request.head.repo.full_name == github.repository
+        && github.event.pull_request.user.login != 'dependabot[bot]'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Languages supported by CodeQL in this repository: GitHub Actions
+        # workflows and Python (scripts under .github/scripts and tools/ask-sync
+        # is Rust, which is not analyzed here). Markdown, JSON, and TOML are not
+        # supported by CodeQL.
+        language:
+          - actions
+          - python
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # threat-models is not an init input; pass it through config. Code
+          # scanning defaults to remote, so add local explicitly to include
+          # untrusted local sources (additive, not a replacement).
+          config: |
+            threat-models: local
+            queries:
+              - uses: security-extended
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"

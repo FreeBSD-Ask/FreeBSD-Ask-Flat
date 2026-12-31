@@ -162,11 +162,13 @@ This project is hosted mainly on GitBook (that is, `https://book.bsdcn.org`);
 > FreeBSD-Ask-main
 │  .gitattributes  # makes GitHub recognize markdown correctly, highlight it correctly, and show the programming-language (Languages) statistics correctly
 │  .gitignore # some rules that keep git from uploading particular types of files or directories, such as node_modules
-│  CHANGELOG-ARCHIVE.md # an ordinary file recording all significant changes of the past
+│  AGENTS.md # conventions for AI agents and automated collaborators
 │  CHANGELOG.md # an ordinary file recording the significant changes of the current quarter. When you submit a new subsection or a complete rewrite, record it here
 │  CODE_OF_CONDUCT.md # for compliance, the code of conduct
 │  CONTRIBUTING.md # the contributing guide (this document itself)
-│  LICENSE # the license
+│  COPYRIGHT # copyright and license notice for the FreeBSD Documentation Project
+│  LICENSE # content license (CC BY 4.0)
+│  LICENSE.code # code license (BSD 2-Clause)
 │  mu-lu.md # synchronized automatically by the GitHub Action mulu.yml
 │  README.md # the home page
 │  SECURITY.md # for compliance, the security reporting policy
@@ -187,28 +189,30 @@ This project is hosted mainly on GitBook (that is, `https://book.bsdcn.org`);
 │  │  dependabot.yml # checks whether the Actions called by GitHub Action have updates, and submits PRs
 │  │  lychee.toml # called by links.yml
 │  │
-│  ├─ISSUE_TEMPLATE  # GitHub issue and PR templates
-│  │      bug_report.md  # GitHub issue template
-│  │      feature_request.md  # GitHub PR template
+│  ├─ISSUE_TEMPLATE  # GitHub issue templates
+│  │      bug_report.md  # GitHub issue template (bug report)
+│  │      feature_request.md  # GitHub issue template (feature request)
+│  │      config.yml  # issue template configuration
 │  │
 │  ├─scripts # GitHub Action related, called by the yml scripts
 │  │      check_images.py # called by check-images.yml
-│  │      update_ga4_readme.py # called by update-ga4.yml
-│  │      update_progress.sh # called by Update-commit-progress.yml
+│  │      link.py # called by link-arch.yml
 │  │
 │  └─workflows # GitHub Actions, used to automate some simple tasks
 │          Auto-Assign.yml # automatically assigns people to handle issues and PRs
+│          audit.yml # read-only format audit (markdownlint, line endings, SUMMARY)
 │          AutoCorrect.yml # markdown format correction, submits a PR automatically
 │          check-images.yml # checks how images are called and whether they are referenced correctly; generates an issue if they are not
+│          codeql.yml # CodeQL security analysis
 │          create-pdf.yml # used to generate the e-book PDF and EPUB in the GitHub release
 │          file-name-check.yml # checks whether the file references in the SUMMARY.md table of contents are correct; generates an issue if they are not
+│          link-arch.yml # archives external links and submits a PR
 │          links.yml # link checking, checks whether the URLs called in the text are reachable
 │          markdown-lint2.yml # markdown format checking
 │          md-padding.yml # markdown spacing checking and fixing
 │          mulu.yml # the mirror file generated from SUMMARY.md
 │          sync-headers.yml # updates the H1 headings of all markdown files from SUMMARY.md. If you want to change a # heading, you must change it here, or it will be overwritten by this script
-│          Update-commit-progress.yml # progress-checking tool; every 3533 commits counts as one version, used for insertion into README.md
-│          update-ga4.yml # Google statistics, used for insertion into README.md
+│          translation-sync.yml # checks the Chinese source against the translation manifest and opens an issue on changes
 │
 ├─di-1-zhang-freebsd-chu-jian # the section directory of Chapter 1
 │      di-1.1-jie-shen-me-shi-unix.md # the files of Chapter 1

@@ -7,7 +7,7 @@ This repository is the English edition of *FreeBSD Ask*, translated from the Chi
 - Source repository: `FreeBSD-Ask/FreeBSD-Ask`
 - Edition: the fourth Chinese edition (development version)
 - Source commit of the current translation: see `.github/translation-manifest.json`
-- Translation status: see [`.work/PROGRESS.md`](.work/PROGRESS.md) in the working copy (not tracked; it is created during translation sessions)
+- Translation status: see `.work/PROGRESS.md` in the working copy (not tracked; it is created during translation sessions)
 
 The English edition mirrors the Chinese source file for file. Directory and file names are kept exactly as in the source (pinyin), so links, bookmarks, and cross-references remain stable. Only the content and the headings are translated.
 
@@ -17,6 +17,17 @@ The English edition mirrors the Chinese source file for file. Directory and file
 - [GLOSSARY.md](GLOSSARY.md): terminology, with the original Chinese term for reference.
 - Every article must pass the six-pass review described below before it is committed.
 - The first heading of every article must match its entry in [SUMMARY.md](SUMMARY.md) exactly; CI enforces this.
+- The English edition has its own issue tracker: links to issues in English articles point to `https://github.com/FreeBSD-Ask/FreeBSD-Ask-Flat/issues`.
+- Navigation anchors are localized with the translated headings (for example, `#基本认证` becomes `#basic-authentication`).
+
+## Localization exceptions
+
+The following differences from the Chinese source are intentional and approved:
+
+1. `di-3.2-jie-bsd-xu-ke-zheng-gai-lan.md`: the Chinese edition includes an additional “non-official translation” code block for each license (Chinese translation of the English license text). The English edition omits those five blocks because the license text is already in English; the original English blocks are kept verbatim.
+2. The Chinese edition's `GA_STATS`, `GA_BADGES`, and `CHINESE_CHAR_COUNT` marker blocks in `README.md`, and the `count-chinese.yml` and `update-ga4.yml` workflows, are specific to the Chinese website statistics and are not applicable to the English edition.
+3. Issue links in warning tags point to the English edition's issue tracker rather than the Chinese repository's tracker.
+4. Natural-language text inside code blocks (command output, timeline labels, UI text) may be translated; commands, configuration syntax, and identifiers remain unchanged.
 
 ## Six-pass review
 
@@ -61,7 +72,7 @@ cargo run --release --manifest-path tools/ask-sync/Cargo.toml -- manifest \
 - `missing_targets` — manifest entries whose English file is missing;
 - `untracked_targets` — English files the manifest does not know about.
 
-The workflow `.github/workflows/translation-sync.yml` runs this comparison manually (`workflow_dispatch`). When differences are found it creates or updates a GitHub issue listing the affected files.
+The workflow `.github/workflows/translation-sync.yml` runs this comparison on a schedule and on manual dispatch. When differences are found it creates or updates a GitHub issue listing the affected files.
 
 ## Updating the translation
 
@@ -75,14 +86,15 @@ The workflow `.github/workflows/translation-sync.yml` runs this comparison manua
 
 | Workflow | Trigger | Behavior |
 | -------- | ------- | -------- |
-| `translation-sync.yml` | manual | Compare the Chinese source with the manifest; open an issue when it changes |
-| `markdown-lint2.yml` | manual | Run markdownlint; open a pull request when it fails |
+| `translation-sync.yml` | daily schedule and manual | Compare the Chinese source with the manifest; open or update an issue when it changes |
+| `codeql.yml` | push, pull request, weekly schedule, manual | Run CodeQL analysis for Actions and Python |
+| `markdown-lint2.yml` | manual | Run markdownlint; open a pull request with fixes when changes are produced |
 | `AutoCorrect.yml` | manual | Fix spacing around CJK text; open a pull request |
 | `md-padding.yml` | manual | Add spaces between CJK and Latin characters; open a pull request |
-| `links.yml` | monthly and manual | Check links with lychee; open an issue on failure |
+| `links.yml` | monthly and manual | Check links with lychee; open or update an issue on failure |
 | `link-arch.yml` | manual | Archive external links and open a pull request |
 | `file-name-check.yml` | push | Verify that every `SUMMARY.md` entry exists |
-| `check-images.yml` | push to `.gitbook/assets` | Compare image references with the files present |
+| `check-images.yml` | push to `.gitbook/assets` or Markdown, manual | Compare image references with the files present |
 | `mulu.yml` | push to `SUMMARY.md` | Regenerate `mu-lu.md` from `SUMMARY.md` |
 | `sync-headers.yml` | push | Keep each article's first heading in sync with `SUMMARY.md` |
 | `create-pdf.yml` | weekly and manual | Build and publish the PDF and EPUB |

@@ -1,27 +1,39 @@
 name: "🔗 Check Markdown Image References"
 
+permissions:
+  contents: read   # Check out the repository
+  issues: write    # Create image check report issues
+
 on:
   push:
     paths:
       - '.gitbook/assets/**'
+      - '**/*.md'
   workflow_dispatch:
+
+concurrency:
+  group: check-images
+  cancel-in-progress: false
 
 jobs:
   check-images:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.10'
+          python-version: '3.14'
 
       - name: Run image check script
         id: image-check
         run: |
-          pip install regex
+          pip install --only-binary :all: regex==2026.11.25
           python .github/scripts/check_images.py
 
           # Determine whether the report exists and is non-empty.
@@ -31,11 +43,28 @@ jobs:
             echo "report_exists=0" >> $GITHUB_OUTPUT
           fi
 
+      - name: Find an existing image check report issue
+        id: find_issue
+        if: steps.image-check.outputs.report_exists == '1'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          script: |
+            // Reuse an open report to avoid creating a duplicate issue on every run.
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'report,automation'
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === 'Image reference check report');
+            core.setOutput('number', existing ? String(existing.number) : '');
+
       - name: Create Issue
         if: steps.image-check.outputs.report_exists == '1'
-        uses: peter-evans/create-issue-from-file@v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           title: "Image reference check report"
           content-filepath: ./image-report.md
-          labels: report, automation
+          issue-number: ${{ steps.find_issue.outputs.number }}
+          labels: report,automation

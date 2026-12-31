@@ -1,18 +1,26 @@
 name: 🔄 Update Table of Contents from SUMMARY.md
 
+permissions:
+  contents: write   # Commit and push mu-lu.md
+
 on:
   push:
     paths:
       - 'SUMMARY.md'
   workflow_dispatch:
 
+concurrency:
+  group: repo-autocommit
+  cancel-in-progress: false
+
 jobs:
   update-mu-lu:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ssh-key: ${{ secrets.DEPLOY_KEY }}
           fetch-depth: 0
@@ -53,7 +61,7 @@ jobs:
 
       - name: Commit and push changes
         if: steps.process.outputs.changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v7
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7
         with:
           commit_message: "Update mu-lu.md from SUMMARY.md [skip ci]"
           file_pattern: "mu-lu.md"

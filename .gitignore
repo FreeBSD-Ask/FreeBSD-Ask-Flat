@@ -239,3 +239,11 @@ $RECYCLE.BIN/
 ### 翻译工作区（本地审校记录，不入库）
 /.work/
 tools/ask-sync/target/
+
+### CI 生成物
+ga-stats.json
+image-report.md
+lychee/
+status.json
+mu-lu-2.md
+/.github/scripts/__pycache__

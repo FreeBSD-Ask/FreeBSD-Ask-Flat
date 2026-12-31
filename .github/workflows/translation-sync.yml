@@ -1,6 +1,10 @@
 name: 🔄 Check Chinese Source Updates
 
 on:
+  schedule:
+    # Daily at 03:17 UTC.
+    - cron: '17 3 * * *'
+  repository_dispatch:
   workflow_dispatch:
     inputs:
       source_ref:
@@ -12,26 +16,36 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: translation-sync
+  cancel-in-progress: false
+
 jobs:
   check-source:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out the English edition
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Check out the Chinese source (read-only)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: FreeBSD-Ask/FreeBSD-Ask
           path: .source
-          ref: ${{ inputs.source_ref }}
+          ref: ${{ inputs.source_ref || 'main' }}
           fetch-depth: 1
+          persist-credentials: false
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust 1.85.0
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          rustup default 1.85.0
 
       - name: Build ask-sync
-        run: cargo build --release --manifest-path tools/ask-sync/Cargo.toml
+        run: cargo +1.85.0 build --release --locked --manifest-path tools/ask-sync/Cargo.toml
 
       - name: Record the source commit
         id: source
@@ -45,19 +59,21 @@ jobs:
             --source .source \
             --target . \
             --manifest .github/translation-manifest.json \
-            --json > status.json
+            --json --cjk --h1 > "$RUNNER_TEMP/status.json"
           code=$?
           set -e
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          cat status.json
+          cat "$RUNNER_TEMP/status.json"
 
       - name: Report updates in an issue
         if: steps.compare.outputs.exit_code != '0'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const fs = require('fs');
-            const status = JSON.parse(fs.readFileSync('status.json', 'utf8'));
+            const path = require('path');
+            const statusPath = path.join(process.env.RUNNER_TEMP, 'status.json');
+            const status = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
             const commit = process.env.SOURCE_COMMIT;
             const base = `https://github.com/FreeBSD-Ask/FreeBSD-Ask/blob/${commit}`;
             const section = (label, items) => {
@@ -79,6 +95,10 @@ jobs:
                 ? `### New upstream files (${status.added.length})\n\n` +
                   status.added.map((p) => `- \`${p}\``).join('\n') + '\n\n'
                 : '',
+              status.cjk
+                ? `### Files with remaining CJK lines (${Object.keys(status.cjk).length})\n\n` +
+                  Object.entries(status.cjk).map(([p, n]) => `- \`${p}\`: ${n}`).join('\n') + '\n\n'
+                : '',
               'Retranslate the affected articles, run the six-pass review, then refresh the manifest:',
               '',
               '```sh',
@@ -90,13 +110,12 @@ jobs:
             ].join('\n');
 
             const title = 'Chinese source updates detected';
-            const { data: issues } = await github.rest.issues.listForRepo({
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
-              per_page: 100,
             });
-            const existing = issues.find((issue) => issue.title === title);
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
             if (existing) {
               await github.rest.issues.update({
                 owner: context.repo.owner,

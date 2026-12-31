@@ -1,52 +1,90 @@
 name: 🔗 Check SUMMARY.md Table of Contents
 
+permissions:
+  contents: read   # Check out the repository
+  issues: write    # Create table-of-contents check issues
+
 on:
   push:
     paths:
       - '**/*.md'
 
+concurrency:
+  group: summary-check
+  cancel-in-progress: false
 
 jobs:
   check-summary:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Validate SUMMARY.md entries and create issue if mismatch
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const fs = require('fs');
             const summaryPath = 'SUMMARY.md';
             if (!fs.existsSync(summaryPath)) {
-              core.setFailed("SUMMARY.md not found in the repository.");
+              core.setFailed('SUMMARY.md not found in the repository.');
+              return;
             }
             const content = fs.readFileSync(summaryPath, 'utf8');
-            // Extract .md file paths from SUMMARY.md.
-            const regex = /\(([^)]+\.md)\)/g;
-            let match;
+            // Parse only table-of-contents entries at the start of a line so that
+            // example links in the prose are not treated as entries.
+            const entries = [];
+            for (const line of content.split(/\r?\n/)) {
+              const match = line.match(/^\*\s+\[[^\]]+\]\(([^)]+)\)\s*$/);
+              if (!match) {
+                continue;
+              }
+              const filePath = match[1].split('#')[0].trim();
+              if (filePath.endsWith('.md')) {
+                entries.push(filePath);
+              }
+            }
+            const seen = new Set();
             const missingEntries = [];
-            while ((match = regex.exec(content)) !== null) {
-              const filePath = match[1];
+            const duplicateEntries = [];
+            for (const filePath of entries) {
+              if (seen.has(filePath)) {
+                duplicateEntries.push(filePath);
+              }
+              seen.add(filePath);
               if (!fs.existsSync(filePath)) {
                 missingEntries.push(filePath);
               }
             }
-            if (missingEntries.length > 0) {
-              const body = `The following entries in SUMMARY.md have no corresponding files:\n\n` +
-                           missingEntries.map(e => `- ${e}`).join('\n');
+            if (missingEntries.length > 0 || duplicateEntries.length > 0) {
+              let body = '';
+              if (missingEntries.length > 0) {
+                body += `The following entries in SUMMARY.md have no corresponding files:\n\n` +
+                        missingEntries.map(e => `- ${e}`).join('\n') + '\n\n';
+              }
+              if (duplicateEntries.length > 0) {
+                body += `The following entries appear more than once in SUMMARY.md:\n\n` +
+                        duplicateEntries.map(e => `- ${e}`).join('\n') + '\n';
+              }
               const issueTitle = 'SUMMARY.md mismatch: missing files';
-              // Check whether an open issue with this title already exists.
-              const { data: issues } = await github.rest.issues.listForRepo({
+              const issues = await github.paginate(github.rest.issues.listForRepo, {
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 state: 'open',
                 labels: 'summary-check'
               });
-              const exists = issues.some(issue => issue.title === issueTitle);
-              if (exists) {
-                console.log("An open issue about the SUMMARY.md mismatch already exists.");
+              const existing = issues.find(issue => !issue.pull_request && issue.title === issueTitle);
+              if (existing) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body: body
+                });
+                console.log(`Updated the SUMMARY.md mismatch issue #${existing.number}.`);
               } else {
                 await github.rest.issues.create({
                   owner: context.repo.owner,
@@ -55,8 +93,8 @@ jobs:
                   body: body,
                   labels: ['summary-check']
                 });
-                console.log("Created an issue about the SUMMARY.md mismatch.");
+                console.log('Created an issue about the SUMMARY.md mismatch.');
               }
             } else {
-              console.log("All SUMMARY.md entries are valid.");
+              console.log(`All SUMMARY.md entries are valid (${entries.length} entries).`);
             }

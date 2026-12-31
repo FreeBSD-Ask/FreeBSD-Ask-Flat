@@ -108,19 +108,21 @@ The pipes in body rows do not participate in the alignment check and only need a
 
 | Workflow | Trigger | Behavior |
 | -------- | ------- | -------- |
-| `markdown-lint2.yml` | workflow_dispatch only | Runs markdownlint and writes the fix back, opening a PR on failure |
-| `AutoCorrect.yml` | repository_dispatch, workflow_dispatch | Fixes spacing and full-width punctuation, opens a PR |
-| `md-padding.yml` | repository_dispatch, workflow_dispatch | Adds CJK spaces, opens a PR |
-| `links.yml` | Monthly on the 15th at 18:00 UTC, repository_dispatch, manual | lychee checks all links, opens an issue on failure |
+| `audit.yml` | push, pull request, manual | Read-only format audit: markdownlint (no fix), encoding/line-ending/final-newline and SUMMARY path checks, plus `ask-sync check`; never auto-fixes |
+| `markdown-lint2.yml` | workflow_dispatch only | Runs markdownlint with fix and opens a PR when changes are produced (excludes `.github/` and `.gitbook/`) |
+| `AutoCorrect.yml` | repository_dispatch, workflow_dispatch | Runs autocorrect over all Markdown (excluding `.github/` etc.), fixes then lints, and opens a PR on change |
+| `md-padding.yml` | repository_dispatch, workflow_dispatch | Adds CJK spaces and opens a PR on change |
+| `links.yml` | Monthly on the 15th at 18:00 UTC, repository_dispatch, manual | lychee checks all links; creates or updates an issue on failure |
 | `link-arch.yml` | workflow_dispatch only | Runs `.github/scripts/link.py`, commits external links to the Wayback Machine, archive.today, and Megalodon, retrieves archived addresses, writes them back, and opens a PR on change |
-| `file-name-check.yml` | push (`**/*.md`) | Verifies that the files referenced by `SUMMARY.md` exist, opening an issue (label summary-check) when missing |
-| `check-images.yml` | push (`.gitbook/assets/**`), manual | `check_images.py` compares image references with the files present, opening an issue (label report) when missing or unused |
-| `mulu.yml` | push (`SUMMARY.md`) | Generates `mu-lu.md` and auto-commits |
-| `sync-headers.yml` | push, after `mulu.yml` completes | Overwrites each chapter's first-level heading from `SUMMARY.md` and auto-commits |
-| `create-pdf.yml` | Weekly on Sunday at 15:30 UTC, manual | Tags `YYYY.MM.DD`, builds and publishes the PDF and EPUB |
+| `file-name-check.yml` | push (`**/*.md`) | Parses table-of-contents entries at the start of lines, checks that files exist and entries are unique, and creates or updates an issue (label summary-check) when missing or duplicated |
+| `check-images.yml` | push (`.gitbook/assets/**` or `**/*.md`), manual | `check_images.py` compares image references with the files present, opening an issue (label report) when missing or unused |
+| `mulu.yml` | push (`SUMMARY.md`) | Generates `mu-lu.md` and auto-commits (serialized with other auto-commit workflows) |
+| `sync-headers.yml` | push, after `mulu.yml` completes | Overwrites each chapter's first-level heading from `SUMMARY.md` with an out-of-tree guard and auto-commits (serialized) |
+| `create-pdf.yml` | Weekly on Sunday at 15:30 UTC, manual | main branch only; hash-pinned dependencies; tags `YYYY.MM.DD`, builds and publishes the PDF and EPUB |
+| `codeql.yml` | push, pull request, weekly schedule, manual | CodeQL analysis for Actions and Python |
 | `Auto-Assign.yml` | issue, pull request events | Auto-assigns ykla |
-| `dependabot.yml` | daily | Checks Action versions and opens PRs |
-| `translation-sync.yml` | manual | Compares the Chinese source with the manifest and opens an issue when it changes |
+| `dependabot.yml` | daily | Checks Action and Cargo versions and opens PRs |
+| `translation-sync.yml` | daily schedule and manual | Compares the Chinese source with the manifest and creates or updates an issue when it changes |
 
 These constraints follow: format problems will not be blocked automatically on PRs; changes involving `README.md`, `mu-lu.md`, and first-level headings must be driven from the source file; the workflows' automatic commits rewrite the working tree, so avoid modifying the same files concurrently with them.
 

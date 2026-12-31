@@ -2,8 +2,6 @@ name: 🔗 Auto-assign issue & PR
 
 permissions:
   contents: read    # Read repository contents (including configuration files)
-  issues: write     # Write issues
-  pull-requests: write  # Write pull requests
 on:
   issues:
     types: [opened, reopened]
@@ -14,9 +12,13 @@ on:
 jobs:
   assign-issue:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read   # Read .github/auto_assign.yml
+      issues: write    # Write issues
     if: github.event_name == 'issues' || github.event_name == 'workflow_dispatch'
     steps:
-      - uses: pozil/auto-assign-issue@v4.1.0
+      - uses: pozil/auto-assign-issue@d6e511896e5f1d2408e74db74416647d8ff80c8c # v4.1.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           assignees: ykla
@@ -24,10 +26,14 @@ jobs:
 
   assign-pr:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read        # Read .github/auto_assign.yml
+      pull-requests: write  # Write pull requests
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Auto Assign PR
-        uses: kentaro-m/auto-assign-action@v2.0.2
+        uses: kentaro-m/auto-assign-action@0a2c53d3721e4c5cfcce6afd4014aecc337979f6 # v2.0.2
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           configuration-path: '.github/auto_assign.yml'

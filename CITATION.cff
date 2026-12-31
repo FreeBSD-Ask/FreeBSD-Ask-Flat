@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it using the following information."
+type: book
+title: "FreeBSD Ask (FreeBSD from Getting Started to Running Away)"
+authors:
+  - name: "FreeBSD Chinese Community (CFC)"
+    alias: "FreeBSD-Ask"
+version: "4.0-dev"
+date-released: "2026-12-31"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/FreeBSD-Ask/FreeBSD-Ask-Flat"
+url: "https://book.bsdcn.org"
+abstract: "FreeBSD Ask is an open-source FreeBSD tutorial written by the FreeBSD Chinese Community, covering installation, desktops, system administration, networking, security, virtualization, development, and the kernel."
+keywords:
+  - FreeBSD
+  - BSD
+  - operating system
+  - tutorial

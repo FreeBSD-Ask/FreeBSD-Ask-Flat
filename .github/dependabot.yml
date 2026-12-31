@@ -9,3 +9,14 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
+    # Wait 7 days after a release before opening a PR, reducing the risk of a
+    # compromised release entering the workflow immediately.
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "cargo"
+    directory: "/tools/ask-sync"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

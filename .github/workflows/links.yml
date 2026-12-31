@@ -1,30 +1,79 @@
 name: 🔗 Link Check
 
+permissions:
+  contents: read   # Check out the repository
+  issues: write    # Create link check report issues
+
 on:
   repository_dispatch:
   workflow_dispatch:
   schedule:
     - cron: "00 18 15 * *"
 
+concurrency:
+  group: linkChecker
+  # Serialize checks and issue creation so overlapping runs do not create
+  # duplicate reports. GitHub concurrency groups are not FIFO; at most one
+  # waiting run is kept and a later run replaces it, so a replaced run is
+  # covered by the next scheduled or manual run (reports are split by ref,
+  # so correctness is unaffected).
+  cancel-in-progress: false
+
 jobs:
   linkChecker:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Link Checker
         id: lychee
-        uses: lycheeverse/lychee-action@v2
-        with: 
-          fail: true
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          # Do not fail the workflow; the next step decides whether to open an issue.
+          fail: false
           format: markdown
           output: ./lychee/out.md
           args: --config ./.github/lychee.toml './**/*.md'
 
-      - name: Create Issue From File
-        if: env.lychee_exit_code != 0
-        uses: peter-evans/create-issue-from-file@v6
+      # Reuse an existing open report issue instead of creating a new one on
+      # every run. The default branch uses a fixed title; other refs append
+      # the full ref so reports from different refs do not overwrite each other.
+      - name: Find an existing report issue
+        id: find_issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
-          title: Link Checker Report
+          script: |
+            // Reports for non-main refs append the full ref (refs/heads/... or
+            // refs/tags/...) so branches and same-named tags do not share a report.
+            // The title must stay below GitHub's 256-character limit; truncate
+            // long refs and append the short commit hash to keep them distinct.
+            const refLabel = context.ref.length > 180
+              ? `${context.ref.slice(0, 160)}…${context.sha.slice(0, 7)}`
+              : context.ref;
+            const reportTitle = context.ref === 'refs/heads/main'
+              ? 'Link Checker Report'
+              : `Link Checker Report (${refLabel})`;
+            core.setOutput('title', reportTitle);
+            // Paginate all issues so a report beyond the first page is not missed.
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'report,automated issue'
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === reportTitle);
+            core.setOutput('number', existing ? String(existing.number) : '');
+
+      # Create a new issue when issue-number is empty; otherwise update the existing one.
+      - name: Create Issue From File
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6
+        with:
+          title: ${{ steps.find_issue.outputs.title }}
           content-filepath: ./lychee/out.md
-          labels: report, automated issue
+          labels: report,automated issue
+          issue-number: ${{ steps.find_issue.outputs.number }}
