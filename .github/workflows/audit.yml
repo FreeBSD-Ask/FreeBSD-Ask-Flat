@@ -64,9 +64,23 @@ jobs:
 
       - name: Check the translation manifest
         run: |
+          set -euo pipefail
           git clone --depth 1 https://github.com/FreeBSD-Ask/FreeBSD-Ask.git "$RUNNER_TEMP/cn"
           rustup toolchain install 1.88.0 --profile minimal
+          set +e
           cargo +1.88.0 run --release --locked \
-            --manifest-path tools/ask-sync/Cargo.toml -- check \
+            --manifest-path tools/ask-sync/Cargo.toml -- status \
             --source "$RUNNER_TEMP/cn" --target . \
-            --manifest .github/translation-manifest.json
+            --manifest .github/translation-manifest.json --json --h1 \
+            > "$RUNNER_TEMP/status.json"
+          status_rc=$?
+          set -e
+          cat "$RUNNER_TEMP/status.json"
+          missing=$(jq '.missing_targets | length' "$RUNNER_TEMP/status.json")
+          h1_mismatches=$(jq '.h1_mismatches | length' "$RUNNER_TEMP/status.json")
+          h1_missing=$(jq '.h1_missing | length' "$RUNNER_TEMP/status.json")
+          if [ "$missing" -ne 0 ] || [ "$h1_mismatches" -ne 0 ] || [ "$h1_missing" -ne 0 ]; then
+            echo "Translation manifest integrity check failed: missing=$missing h1_mismatches=$h1_mismatches h1_missing=$h1_missing" >&2
+            exit 1
+          fi
+          echo "English targets present and headings in sync; source drift ($(jq '.changed | length' "$RUNNER_TEMP/status.json") changed files) is tracked by translation-sync.yml"
