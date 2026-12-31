@@ -65,8 +65,8 @@ jobs:
       - name: Check the translation manifest
         run: |
           git clone --depth 1 https://github.com/FreeBSD-Ask/FreeBSD-Ask.git "$RUNNER_TEMP/cn"
-          rustup toolchain install 1.85.0 --profile minimal
-          cargo +1.85.0 run --release --locked \
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 run --release --locked \
             --manifest-path tools/ask-sync/Cargo.toml -- check \
             --source "$RUNNER_TEMP/cn" --target . \
             --manifest .github/translation-manifest.json

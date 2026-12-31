@@ -2,7 +2,7 @@
 name = "ask-sync"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "Track the Chinese source of the FreeBSD Ask English edition"
 license = "BSD-2-Clause"
 publish = false
